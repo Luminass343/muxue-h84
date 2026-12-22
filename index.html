@@ -7,6 +7,22 @@
 @media(max-width:730px){#quick{padding:12px 8px;border-radius:16px}#quick h1{font-size:18px}#quickcount{padding:2px 6px;font-size:14px}#pages button{font-size:13px;flex-direction:column;gap:0}#pages img{width:34px;height:34px}#goto,.control{font-size:14px}#pan{border-radius:18px}.control span{width:100%}#pages{gap:3px}#quick .line{gap:4px}}
 .piece:not(.lit) svg{filter:brightness(0) saturate(0);opacity:.22}.piece.lit span{font-weight:800}.piece.lit span:before{display:inline-block;background:#267876;color:white;border-radius:50%;width:1.8cqw;font-size:1.4cqw;line-height:1.8cqw;margin-right:.35em}.piece span{white-space:nowrap}
 
+#skipIslands{margin:10px 0;background:#f3fbffde;border:1px solid #bcdcec;border-radius:15px;color:#255579;font-size:14px}
+#skipIslands summary{cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-weight:700;list-style:none}
+#skipIslands summary::-webkit-details-marker{display:none}
+#skipIslands summary:after{content:"";width:6px;height:6px;border:solid #4981a3;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 3px 0 4px}
+#skipIslands[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#skipCount{margin-left:auto;font-size:13px;color:#367495}
+#skipIslands p,#skipNote:not(:empty){margin:0 12px 10px;font-size:13px;line-height:1.55;color:#446782}
+#skipNote:not(:empty){color:#904d2d}
+#skipList{display:grid;grid-template-columns:repeat(auto-fit,minmax(101px,1fr));gap:6px;padding:0 10px}
+#skipList label{display:flex;align-items:center;gap:6px;background:white;border:1px solid #d2e7f2;border-radius:10px;font-size:14px;cursor:pointer;padding:8px 6px;justify-content:flex-start;color:#315471}
+#skipList input{margin:0;width:16px;height:16px;accent-color:#2277a8}
+#skipList label:has(:checked){background:#d6f1ff;border-color:#64aace;color:#115681;font-weight:bold}
+#clearSkip{display:block;margin:6px 6px 6px auto;background:transparent;color:#24688e;box-shadow:none;border:0;padding:7px 10px;font-size:13px}
+#clearSkip:disabled{opacity:.55;cursor:default}
+#options .skipTag{display:block;font-size:12px;color:#95502b}
+
 body{background:#a5cfe9}.sky,.sky>svg,.sky canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.sky{z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 26% 87%,#f0fcfff2,transparent 55%),radial-gradient(ellipse at 2% 29%,#9b97d5,transparent 54%),linear-gradient(115deg,#99abe0,#b7d6ea 50%,#8cd3f1)}main{width:min(1240px,91%)}header{color:#fffde3;text-shadow:0 1px 4px #4f619a;font-weight:900}header img{filter:drop-shadow(0 3px 1px #58729c45)}header button,header #storage,#goto{color:#fffbd9;background:#393441;border-radius:30px;padding:9px 20px;box-shadow:0 3px #ffffff64}#storage{margin-left:0}#motion{background:#354775e0}#quick{background:none;padding:0 6% 24px;position:relative}#quick h1{font-size:32px;color:#fffcdc;text-shadow:0 2px 3px #5467a8}#quickcount{border:4px solid #36447b;background:#278ba6;color:white;letter-spacing:1px}#goto{background:#394678}#quick>.line:first-child{justify-content:flex-start}.hours{display:inline-block;padding:5px 15px;background:#ecf9ffe6;font-weight:bold;color:#314777;border-radius:22px;margin:6px 0 18px}.binding{position:relative;isolation:isolate;box-shadow:0 10px #89acc1,0 18px #497fa2,0 21px 18px #3a5b8545;border-radius:4% 3% 5% 3%/9% 8% 7% 8%;background:#d4eeff}.binding:before,.binding:after{content:'';position:absolute;pointer-events:none;z-index:-1}.binding:before{inset:-2.4% .7% -1.5%;background:linear-gradient(#fffde8,#b4d9eb 6%,#b4d9eb);border-radius:5%/10%;transform:rotate(.45deg)}.binding:after{inset:0 -1.3% -3%;border:3px dashed #366799;border-radius:4%/8%;box-shadow:0 0 0 7px #538eaf;background:#548ead;z-index:-2}#pan{border-radius:inherit;box-shadow:none}#book{background:linear-gradient(#d4efff 55%,#d4efff30),repeating-conic-gradient(from 30deg,#e2f5ff 0 60deg,#d4efff 0 180deg) 0 0/7% 26%,#d4efff}#book:before,#book:after{content:"";position:absolute;width:7%;aspect-ratio:1;background:url(snow.webp) center/contain no-repeat;opacity:.2;filter:brightness(0) invert(1);pointer-events:none}#book:before{right:0;bottom:6%;width:14%}#book:after{left:6%;bottom:0;width:11%}.control{margin-top:38px;color:#253b65}.control #tip{background:#e6f6fff0;border-radius:24px;padding:7px 14px}.control button{background:#fffce4;border-radius:28px;box-shadow:0 3px #6485a9}.when{margin:12px 0;color:#236374;font-weight:bold}.hero,aside,article,dialog,footer{border:3px solid #e4f6ff;border-radius:30px;box-shadow:0 6px #6c96bb55}.hero{background:linear-gradient(125deg,#394583,#346d90)}aside,article,dialog,footer{background:#f8fcff}footer{padding:15px 22px;margin-bottom:35px}.piece.lit span:before{background:#436193}.piece:not(.lit) span{color:#69899d}.piece.lit svg{filter:drop-shadow(0 3px 3px #50789c30)}#pages .chosen{background:#d4efff;color:#374057}
 .folio{position:relative}
 #pages button{line-height:1.25;white-space:nowrap}
@@ -209,13 +225,17 @@ body:has(#spot[open]){overflow:hidden}
 <div class="track"><div><b id="count"></b> <span id="saved"></span></div><progress value="0" max="48"></progress><div id="reward"></div></div></section>
 <div class="layout"><div class="rail"><aside><div class="line"><h2>下一站去哪</h2><button id="map">看星图</button></div>
 
-<div class="when">全天可补 · 不限白天或夜晚</div><div id="route" aria-live="polite"></div><div id="places"></div><button id="more">查看全部星屿</button><p class="hint">点岛名看待补清单。可补种数按图鉴去重，单次刷新可能重复或出现非限定生物。<br>刷新数量参考<a href="https://www.bilibili.com/video/BV1syUTzKEC2/?t=103" target="_blank" rel="noopener">小铭同学qaQ233 的记录</a>，丰富、丰饶数据待补全。</p></aside>
+<div class="when">全天可补 · 不限白天或夜晚</div><details id="skipIslands">
+<summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/></g></svg>排除星屿<span id="skipCount"></span></summary>
+<p>已拿到挂画？勾选不想再去的岛。</p>
+<div id="skipList"></div><button type="button" id="clearSkip">全部取消</button>
+</details><div id="skipNote" role="status"></div><div id="route" aria-live="polite"></div><div id="places"></div><button id="more">查看全部星屿</button><p class="hint">点岛名看待补清单。可补种数按图鉴去重，单次刷新可能重复或出现非限定生物。<br>刷新数量参考<a href="https://www.bilibili.com/video/BV1syUTzKEC2/?t=103" target="_blank" rel="noopener">小铭同学qaQ233 的记录</a>。</p></aside>
 </div>
 <article><div class="line"><h2 id="title">我的收集册</h2><label><input type="checkbox" id="only"> 只看待补</label></div>
 <p id="help">点生物查看去哪找、顺路还能补什么。修改进度请点上方图鉴。</p>
 <div id="tabs"></div><div class="tools"><input type="search" id="search" placeholder="搜索生物、地点或星屿" aria-label="搜索生物、地点或星屿"><button id="reset">重置筛选</button></div>
 <div id="results"></div><div id="grid"></div>
-<div class="invitation"><span>欢迎加我好友，来我家玩呀！</span><span>家里有 8 人烧烤摊，可以一起聚会。</span>
+<div class="invitation"><span>欢迎加我好友，来我家玩呀！</span>
 <div class="contacts"><button type="button" class="contactCopy" id="copyUid" aria-label="复制游戏 UID 102086342">UID <b>102086342</b><span aria-live="polite">复制</span></button>
 <button type="button" class="contactCopy" id="copyStar" aria-label="复制星空码 APNDQ7F9">星空码 <b>APNDQ7F9</b><span aria-live="polite">复制</span></button></div></div></article></div>
 <footer><details><summary>活动说明与资料来源</summary>5、15、25、35 种依次可领 5、10、15、20 张万象礼券。48 种可领万象之书和限定称号。请在期限内回游戏领取。<br>生物全天、任意天气出没，除白金龟外均标全年。白金龟图鉴标夏季，已有 12 月收录记录。星屿预览含其他生物，按活动册核对。<br>玩家制作 · 2026.12.15　游戏图像归原权利人所有。<br>每次登岛用 1 枚星锚。路线先看前几站未覆盖的种数，种数相同时，将各类待补种数乘以该类常规刷新只数再相加，优先推荐总分高的岛。再同分优先单类岛，最后参考特产。「重复」指前面任一站也能补到。<br>单种生物详情优先按该类常规只数排列。参考小铭同学qaQ233《星海旅行规划方向》v1.2，未计入丰富、丰饶或稀有度概率，实际以游戏为准。<br>点特产图标查看名称，浅金底种子来自宝箱。<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowberry-islet">雪莓屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowspring-islet">雪泉屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/pinespring-islet">松泉屿</a>均有开出 10 颗的记录，未确认每次固定。种子图标参考 <a href="https://gamesdb.gg/petit-planet/zh/crops">GamesDB</a> 和木木。特产列出代表品类，部分品种受岛屿丰饶度影响。<a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall">星屿物产表</a> · 分布参照国服截图和 <a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall/creatures">AskPetitPlanet</a>，图标来自 <a href="https://xbgd.pid.im/">星布谷地图鉴</a>、<a href="https://mumu-petitplanet.com/zh-cn/season/creatures/">木木</a>。<a href="https://wiki.biligame.com/xbgd/「沐雪季」">活动规则</a></details></footer>
@@ -372,7 +392,7 @@ function rankIslands(pool,covered=new Set()){
 }
 function plan(pool){
  const covered=new Set(),steps=[]
- while(steps.length<3){
+ while(pool.length&&steps.length<3){
   const {island,fresh}=rankIslands(pool,covered)[0]
   if(!fresh.length)break
   fresh.forEach(a=>covered.add(a[4]))
@@ -382,8 +402,15 @@ function plan(pool){
 }
 function place(i,step,added){
  const a=entries(i),counts=[...i.types].map(k=>categories[k]+' '+a.filter(v=>v[1]==k).length).join(' · ')
- return '<div class="place '+(isle===i?'active':'')+'"><img loading="lazy" fetchpriority="low" src="'+i.pic+'.webp" alt=""><button class="visit" data-p="'+i.pic+'"><b>'+(step?step+' · ':'')+i.name+'</b><small>待补 '+counts+'</small></button><strong>可补 '+a.length+' 种'+(step>1?'<small>'+(a.length===added?'与前站不重复':'与前站重复 '+(a.length-added)+' 种')+'</small>':'')+'</strong>'+visitLine(i)+goods(i)+'</div>'
+ return '<div class="place '+(isle===i?'active':'')+'"><img loading="lazy" fetchpriority="low" src="'+i.pic+'.webp" alt=""><button class="visit" data-p="'+i.pic+'"><b>'+(step?step+' · ':'')+i.name+(skipped(i)?' · 已排除':'')+'</b><small>待补 '+counts+'</small></button><strong>可补 '+a.length+' 种'+(step>1?'<small>'+(a.length===added?'与前站不重复':'与前站重复 '+(a.length-added)+' 种')+'</small>':'')+'</strong>'+visitLine(i)+goods(i)+'</div>'
 }
+const skipped=i=>state().skipped?.includes(i.name)??false
+$('skipList').innerHTML=islands.map(i=>'<label><input type="checkbox" value="'+i.name+'">'+i.name+'</label>').join('')
+$('skipList').onchange=()=>{
+ state().skipped=Array.from($('skipList').querySelectorAll(':checked'),el=>el.value)
+ save()
+}
+$('clearSkip').onclick=()=>{state().skipped=[];save()}
 function render(){drawBook();
 let n=state().ids.length
 $('count').textContent='已收集 '+n+' / 48'
@@ -393,8 +420,15 @@ document.querySelector('progress').value=n
 let goal=[5,15,25,35,48].find(v=>v>n)
 $('reward').innerHTML='<img loading="lazy" fetchpriority="low" src="'+(n>=35?16:15)+'.webp" alt="">'+(goal?'再收集 '+(goal-n)+' 种可领'+(goal===48?'万象之书和称号':'万象礼券 × '+[5,15,25,35].map((v,i)=>[5,10,15,20][i])[[5,15,25,35].indexOf(goal)]):'图鉴已集齐，请核对游戏奖励')
 const sorted=rankIslands(islands).map(row=>row.island)
-const steps=plan(sorted)
-$('route').textContent=!steps.length?'48 种已点亮，恭喜集齐！':expanded?'按待补种数、常规刷新量排序':steps.length+' 站共覆盖 '+steps.reduce((sum,v)=>sum+v.added,0)+' 种待补生物'
+const pool=sorted.filter(i=>!skipped(i))
+const skippedCount=islands.length-pool.length
+Array.from($('skipList').querySelectorAll('input')).forEach((el,k)=>el.checked=skipped(islands[k]))
+$('skipCount').textContent=skippedCount?'已排除 '+skippedCount+' 座':'未排除'
+$('clearSkip').disabled=!skippedCount
+const blocked=animals.filter(a=>!has(a)&&!pool.some(i=>i.types.includes(a[1])))
+$('skipNote').textContent=blocked.length?'有 '+blocked.length+' 种待补生物只能在已排除的星屿找到。':''
+const steps=plan(pool)
+$('route').textContent=n===48?'48 种已点亮，恭喜集齐！':!steps.length&&!expanded?'暂无可推荐的星屿，请调整排除选项。':expanded?'按待补种数、常规刷新量排序':steps.length+' 站共覆盖 '+steps.reduce((sum,v)=>sum+v.added,0)+' 种待补生物'
 $('places').innerHTML=expanded?sorted.map(i=>place(i)).join(''):steps.map((v,k)=>place(v.island,k+1,v.added)).join('')
 $('more').textContent=expanded?'返回补图路线':'查看全部 12 座星屿'
 $('all').innerHTML=islands.map(i=>place(i)).join('')
@@ -413,12 +447,12 @@ function showSpot(a) {
  const targets=islands.filter(i=>i.types.includes(type)).map(i=>({
    island:i,
    others:entries(i).filter(v=>v[4]!==id).sort((x,y)=>'金紫白'.indexOf(x[2])-'金紫白'.indexOf(y[2]))
- })).sort((x,y)=>regular(y.island,type)-regular(x.island,type)||x.island.types.length-y.island.types.length||y.others.length-x.others.length||byProduct(x.island,y.island))
+ })).sort((x,y)=>Number(skipped(x.island))-Number(skipped(y.island))||regular(y.island,type)-regular(x.island,type)||x.island.types.length-y.island.types.length||y.others.length-x.others.length||byProduct(x.island,y.island))
  const where=['在岛内河流抛竿','出没地 · '+habitat,'站在岸边，朝外海抛竿','沿海岸的潮间带找'][type]
  $('spotName').textContent=name
  $('location').innerHTML='<img loading="lazy" fetchpriority="low" src="'+id+'.png" alt=""><div><b>'+(has(a)?'已收集':'待补')+' · '+quality+'色 · '+categories[type]+'</b><br>'+where+'<small>全天 · 任意天气 · '+(name==='白金龟'?'图鉴标夏季，12 月有收录记录':'全年')+'</small></div>'
- $('options').innerHTML='<p>可去 '+targets.length+' 座星屿，优先推荐常规'+categories[type]+'更多的岛。刷新量为玩家记录。</p>'+targets.map(({island:i,others},idx)=>
-   '<details name="islandOptions" '+(idx===0?'open':'')+'><summary><img loading="lazy" fetchpriority="low" src="'+i.pic+'.webp" alt=""><b>'+i.name+'</b><span>'+(others.length?'顺路还能补 '+others.length+' 种':'没有其他待补')+'</span></summary>'+visitLine(i)+goods(i)+
+ $('options').innerHTML='<p>共 '+targets.length+' 座星屿，'+(targets.some(t=>skipped(t.island))?'已排除的岛标在下方。':'')+'按常规'+categories[type]+'刷新量优先排列。刷新量为玩家记录。</p>'+targets.map(({island:i,others},idx)=>
+   '<details name="islandOptions" '+(idx===0?'open':'')+'><summary><img loading="lazy" fetchpriority="low" src="'+i.pic+'.webp" alt=""><b>'+i.name+(skipped(i)?'<small class="skipTag">已排除</small>':'')+'</b><span>'+(others.length?'顺路还能补 '+others.length+' 种':'没有其他待补')+'</span></summary>'+visitLine(i)+goods(i)+
    (others.length?'<div class="companions">'+others.map(v=>'<div class="'+v[2]+'" data-target="'+v[4]+'"><img loading="lazy" fetchpriority="low" src="'+v[4]+'.png" alt=""><span>'+v[0]+'<small>'+v[2]+'色 · '+v[3]+'</small></span></div>').join('')+'</div>':'')+'</details>').join('')
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
@@ -446,7 +480,7 @@ $('code').value='H84-'+Number(state().open)+'-'+BigInt('0b'+bits).toString(16).p
 $('msg').textContent=''}
 $('storage').onclick=()=>{files();$('file').showModal()}
 $('copy').onclick=async()=>{files();$('code').select();try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='已复制当前进度码'}catch{$('msg').textContent='请手动复制选中的进度码'}}
-$('restore').onclick=()=>{let m=$('code').value.trim().match(/^H84-([01])-([0-9a-f]{12})$/i);if(!m){$('msg').textContent='进度码格式不正确';return}if(!confirm('用此进度覆盖当前存档？'))return;let bits=BigInt('0x'+m[2]).toString(2).padStart(48,'0');db.slots[db.slot]={open:m[1]==='1',ids:animals.filter((a,i)=>bits[i]==='1').map(a=>a[4])};reset();save();files();$('msg').textContent='已恢复'}
+$('restore').onclick=()=>{let m=$('code').value.trim().match(/^H84-([01])-([0-9a-f]{12})$/i);if(!m){$('msg').textContent='进度码格式不正确';return}if(!confirm('用此进度覆盖当前存档？'))return;let bits=BigInt('0x'+m[2]).toString(2).padStart(48,'0');db.slots[db.slot]={skipped:state().skipped||[],open:m[1]==='1',ids:animals.filter((a,i)=>bits[i]==='1').map(a=>a[4])};reset();save();files();$('msg').textContent='已恢复'}
 $('erase').onclick=()=>{if(confirm('清空当前存档的所有收集记录？')){db.slots[db.slot]=fresh();reset();save();files()}}
 if(Date.now()>=Date.parse('2027-02-22T06:00:00+08:00'))$('deadline').textContent='限定称号活动已结束，仍可使用图鉴。'
 render()
