@@ -30,6 +30,28 @@
 .qualityLine .tier紫{color:#694590;background:#ede2ff}
 .qualityLine .tier白{color:#425c71;background:#fff}
 
+#paintings{margin:10px 0;background:#f3fbffde;border:1px solid #bcdcec;border-radius:15px;color:#255579;font-size:14px}
+#paintings summary{cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-weight:700;list-style:none}
+#paintings summary::-webkit-details-marker{display:none}
+#paintings summary:after{content:"";width:6px;height:6px;border:solid #4981a3;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 3px 0 4px}
+#paintings[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#artCount{margin-left:auto;font-size:13px;color:#367495}
+#paintings p{margin:0 12px 10px;font-size:13px;line-height:1.55;color:#446782}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px}
+.artPick,.artNone{grid-column:1/-1;display:flex;align-items:center;gap:5px;color:#305476;font-size:13px;line-height:1.45;text-align:left;white-space:normal}
+.artPick{cursor:pointer;border-radius:12px;background:#fff;border:1px solid #c8e2f3;padding:5px 7px;font-weight:600}
+.artPick img{width:36px;height:36px;object-fit:contain}
+.artPick small{display:block;font-size:12px;color:#507390}
+.artPick input{margin:0 0 0 auto;accent-color:#10796e;width:16px;height:16px;flex:none}
+.artPick:has(:checked){background:#def6ee;color:#126355;border-color:#78c9b1}
+#gallery .artPick{grid-column:auto;flex-wrap:wrap;position:relative;justify-content:center;text-align:center}
+#gallery img{width:55px;height:55px}
+#gallery span{width:100%}
+#gallery input{position:absolute;right:6px;top:6px}
+#options .artPick,#options .artNone{margin:4px 12px 9px}
+.artNone{color:#526c84}
+.place .artPick{position:relative;z-index:1}
+
 body{background:#a5cfe9}.sky,.sky>svg,.sky canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.sky{z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 26% 87%,#f0fcfff2,transparent 55%),radial-gradient(ellipse at 2% 29%,#9b97d5,transparent 54%),linear-gradient(115deg,#99abe0,#b7d6ea 50%,#8cd3f1)}main{width:min(1240px,91%)}header{color:#fffde3;text-shadow:0 1px 4px #4f619a;font-weight:900}header img{filter:drop-shadow(0 3px 1px #58729c45)}header button,header #storage,#goto{color:#fffbd9;background:#393441;border-radius:30px;padding:9px 20px;box-shadow:0 3px #ffffff64}#storage{margin-left:0}#motion{background:#354775e0}#quick{background:none;padding:0 6% 24px;position:relative}#quick h1{font-size:32px;color:#fffcdc;text-shadow:0 2px 3px #5467a8}#quickcount{border:4px solid #36447b;background:#278ba6;color:white;letter-spacing:1px}#goto{background:#394678}#quick>.line:first-child{justify-content:flex-start}.hours{display:inline-block;padding:5px 15px;background:#ecf9ffe6;font-weight:bold;color:#314777;border-radius:22px;margin:6px 0 18px}.binding{position:relative;isolation:isolate;box-shadow:0 10px #89acc1,0 18px #497fa2,0 21px 18px #3a5b8545;border-radius:4% 3% 5% 3%/9% 8% 7% 8%;background:#d4eeff}.binding:before,.binding:after{content:'';position:absolute;pointer-events:none;z-index:-1}.binding:before{inset:-2.4% .7% -1.5%;background:linear-gradient(#fffde8,#b4d9eb 6%,#b4d9eb);border-radius:5%/10%;transform:rotate(.45deg)}.binding:after{inset:0 -1.3% -3%;border:3px dashed #366799;border-radius:4%/8%;box-shadow:0 0 0 7px #538eaf;background:#548ead;z-index:-2}#pan{border-radius:inherit;box-shadow:none}#book{background:linear-gradient(#d4efff 55%,#d4efff30),repeating-conic-gradient(from 30deg,#e2f5ff 0 60deg,#d4efff 0 180deg) 0 0/7% 26%,#d4efff}#book:before,#book:after{content:"";position:absolute;width:7%;aspect-ratio:1;background:url(snow.webp) center/contain no-repeat;opacity:.2;filter:brightness(0) invert(1);pointer-events:none}#book:before{right:0;bottom:6%;width:14%}#book:after{left:6%;bottom:0;width:11%}.control{margin-top:38px;color:#253b65}.control #tip{background:#e6f6fff0;border-radius:24px;padding:7px 14px}.control button{background:#fffce4;border-radius:28px;box-shadow:0 3px #6485a9}.when{margin:12px 0;color:#236374;font-weight:bold}.hero,aside,article,dialog,footer{border:3px solid #e4f6ff;border-radius:30px;box-shadow:0 6px #6c96bb55}.hero{background:linear-gradient(125deg,#394583,#346d90)}aside,article,dialog,footer{background:#f8fcff}footer{padding:15px 22px;margin-bottom:35px}.piece.lit span:before{background:#436193}.piece:not(.lit) span{color:#69899d}.piece.lit svg{filter:drop-shadow(0 3px 3px #50789c30)}#pages .chosen{background:#d4efff;color:#374057}
 .folio{position:relative}
 #pages button{line-height:1.25;white-space:nowrap}
@@ -237,11 +259,16 @@ header .flowers img{display:block;width:23px;height:23px;filter:none}
 <div class="track"><div><b id="count"></b> <span id="saved"></span></div><progress value="0" max="48"></progress><div id="reward"></div></div></section>
 <div class="layout"><div class="rail"><aside><div class="line"><h2>下一站去哪</h2><button id="map">看星图</button></div>
 
-<div class="when">全天可补 · 不限白天或夜晚</div><details id="skipIslands">
+<div class="when">全天可补 · 不限白天或夜晚</div><details id="paintings">
+<summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><circle cx="7" cy="8" r="1.4"/><path d="m3 15 4-4 3 3 4-5 4 5"/></svg>丰饶挂画<span id="artCount"></span></summary>
+<p>点挂画记录已获得的创想卡。补生物条件相同时，优先去还有挂画没拿的岛。勾选后仍可去补生物。</p>
+<div id="gallery"></div>
+<p>据小铭同学qaQ233 整理，每座有挂画的岛只能开出一次创想卡。丰饶宝箱另有白、红冰凌花种子各 5 颗的记录。龙虾屿有宝箱未刷新的反馈，原因待确认。</p>
+</details><details id="skipIslands">
 <summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/></g></svg>排除星屿<span id="skipCount"></span></summary>
-<p>已拿到挂画？勾选不想再去的岛。</p>
+<p>勾选不想再去的岛，挂画进度不受影响。</p>
 <div id="skipList"></div><button type="button" id="clearSkip">全部取消</button>
-</details><div id="skipNote" role="status"></div><div id="route" aria-live="polite"></div><div id="places"></div><div id="routeLeft" role="status"></div><button id="more">查看全部星屿</button><p class="hint">点岛名看待补清单。覆盖只代表有机会遇到，可能刷出重复或非限定生物。每趟回来点亮新图鉴，路线会重算。<br>刷新数量参考<a href="https://www.bilibili.com/video/BV1syUTzKEC2/?t=103" target="_blank" rel="noopener">小铭同学qaQ233 的记录</a>。</p></aside>
+</details><div id="skipNote" role="status"></div><div id="route" aria-live="polite"></div><div id="places"></div><div id="routeLeft" role="status"></div><button id="more">查看全部星屿</button><p class="hint">点岛名看待补清单。覆盖只代表有机会遇到，可能刷出重复或非限定生物。每趟回来点亮新图鉴，路线会重算。<br>刷新数量和丰饶挂画参考<a href="https://www.bilibili.com/video/BV1syUTzKEC2/?t=103" target="_blank" rel="noopener">小铭同学qaQ233 的记录</a>。</p></aside>
 </div>
 <article><div class="line"><h2 id="title">我的收集册</h2><label><input type="checkbox" id="only"> 只看待补</label></div>
 <p id="help">点生物查看去哪找、顺路还能补什么。修改进度请点上方图鉴。</p>
@@ -257,7 +284,7 @@ header .flowers img{display:block;width:23px;height:23px;filter:none}
 <div id="location"></div>
 <div id="options"></div>
 </dialog>
-<dialog id="file"><form method="dialog"><button>关闭</button></form><h2>我的存档</h2><p>进度保存在本机当前浏览器。换网址时，先在旧网址复制进度码，再到新网址粘贴并点「导入进度码」。共用设备可切换存档，换设备或清理浏览器前请先保存进度码。无痕窗口关闭后可能丢失进度。</p><div id="slots"></div><h3>备份与恢复</h3><textarea id="code" aria-label="进度码"></textarea><div class="line"><button id="copy">复制进度码</button><button id="restore">导入进度码</button></div><p id="msg"></p><button id="erase">清空当前存档</button></dialog>
+<dialog id="file"><form method="dialog"><button>关闭</button></form><h2>我的存档</h2><p>进度保存在本机当前浏览器。换网址时，先在旧网址复制进度码，再到新网址粘贴并点「导入进度码」。共用设备可切换存档，换设备或清理浏览器前请先保存进度码。无痕窗口关闭后可能丢失进度。</p><div id="slots"></div><h3>备份与恢复</h3><p>进度码包含生物和挂画。导入旧码保留当前挂画，排除设置仅存本机。</p><textarea id="code" aria-label="进度码"></textarea><div class="line"><button id="copy">复制进度码</button><button id="restore">导入进度码</button></div><p id="msg"></p><button id="erase">清空当前存档</button></dialog>
 <dialog id="atlas"><form method="dialog"><button>关闭</button></form><h2>禾夏 H84 星图</h2><img loading="lazy" src="14.webp" alt="禾夏 H84 星屿位置图"><div id="all"></div></dialog>
 <script>
 (()=>{
@@ -351,15 +378,34 @@ const special={
 }
 // Editorial tie-break only. No assumptions about drop rates.
 const tieOrder='雪莓屿 雪涛屿 雪泉屿 松泉屿 雪矿屿 雪栈之屿 海滩屿 龙虾屿 雪原屿 田园屿 路之屿 小湖屿'.split(' ')
-const byProduct=(a,b)=>tieOrder.indexOf(a.name)-tieOrder.indexOf(b.name)
+// Append only. The order also defines progress-code bits and image filenames.
+const artIsles='雪矿屿 雪莓屿 田园屿 路之屿 小湖屿 海滩屿 雪涛屿 龙虾屿'.split(' ')
+const artNames='紫罗兰 黄小丽花 青风铃草 白风铃草 粉月季 琉璃小灰蝶 青带凤蝶 报喜斑粉蝶'.split(' ')
+const artMask=()=>state().art||0
+const pendingArt=i=>artIsles.includes(i.name)&&!(artMask()&(1<<artIsles.indexOf(i.name)))
+const byProduct=(a,b)=>Number(pendingArt(b))-Number(pendingArt(a))||tieOrder.indexOf(a.name)-tieOrder.indexOf(b.name)
 const chestSeeds={雪莓屿:10,雪泉屿:11,松泉屿:11}
 products.push('蓝莓种子','迎客松种子')
+function artCard(name,compact=false){
+ const k=artIsles.indexOf(name)
+ if(k<0)return '<span class="artNone">'+(name==='雪栈之屿'?'无丰富、丰饶，常规共 7 只':'丰饶宝箱 · 无挂画创想卡')+'</span>'
+ const note=compact?'丰饶宝箱'+(k===7?' · 有未刷新反馈':''):name
+ return '<label class="artPick"><img loading="lazy" fetchpriority="low" src="painting'+k+'.png" alt=""><span>'+artNames[k]+'挂画<small>'+note+'</small></span><input type="checkbox" data-art="'+k+'" '+(artMask()&(1<<k)?'checked':'')+'></label>'
+}
+$('gallery').innerHTML=artIsles.map(name=>artCard(name)).join('')
+document.addEventListener('change',e=>{
+ const box=e.target
+ if(!box.matches('input[data-art]'))return
+ const bit=1<<Number(box.dataset.art)
+ state().art=box.checked?artMask()|bit:artMask()&~bit
+ save()
+})
 function goods(i){
  const seed=chestSeeds[i.name]
  return '<span class="goods" role="group" aria-label="岛屿特产">'+[...special[i.name],...(seed?[seed]:[])].map(k=>{
   const label=products[k]+(k===seed?' · 宝箱有开出 10 颗的记录，未确认保底':'')
   return '<button type="button" class="resource'+(k===seed?' seed':'')+'" aria-label="'+label+'"><img loading="lazy" fetchpriority="low" src="res'+k+([0,1,3,5,6].includes(k)?'.png':'.webp')+'" alt=""></button>'
- }).join('')+'</span>'
+ }).join('')+'</span>'+artCard(i.name,true)
 }
 const tipBox=document.createElement('div')
 tipBox.className='resourceTip'
@@ -451,6 +497,8 @@ $('skipList').onchange=()=>{
 }
 $('clearSkip').onclick=()=>{state().skipped=[];save()}
 function render(){drawBook();
+ $('artCount').textContent=artIsles.filter((_,k)=>artMask()&(1<<k)).length+' / 8'
+ document.querySelectorAll('input[data-art]').forEach(el=>el.checked=!!(artMask()&(1<<el.dataset.art)))
 let n=state().ids.length
 $('count').textContent='已收集 '+n+' / 48'
 $('saved').textContent=ok?'存档 '+(db.slot+1)+' · 本机自动保存':'无法保存，请备份进度码'
@@ -518,11 +566,11 @@ $('reset').onclick=reset
 function files(){
 $('slots').innerHTML=db.slots.map((v,i)=>'<button data-s="'+i+'" class="'+(i===db.slot?'chosen':'')+'">存档 '+(i+1)+' · '+v.ids.length+'/48</button>').join('')
 let bits=animals.map(a=>+has(a)).join('')
-$('code').value='H84-'+Number(state().open)+'-'+BigInt('0b'+bits).toString(16).padStart(12,'0').toUpperCase()
+$('code').value='H84-'+Number(state().open)+'-'+BigInt('0b'+bits).toString(16).padStart(12,'0').toUpperCase()+'-'+artMask().toString(16).padStart(2,'0').toUpperCase()
 $('msg').textContent=''}
 $('storage').onclick=()=>{files();$('file').showModal()}
 $('copy').onclick=async()=>{files();$('code').select();try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='已复制当前进度码'}catch{$('msg').textContent='请手动复制选中的进度码'}}
-$('restore').onclick=()=>{let m=$('code').value.trim().match(/^H84-([01])-([0-9a-f]{12})$/i);if(!m){$('msg').textContent='进度码格式不正确';return}if(!confirm('用此进度覆盖当前存档？'))return;let bits=BigInt('0x'+m[2]).toString(2).padStart(48,'0');db.slots[db.slot]={skipped:state().skipped||[],open:m[1]==='1',ids:animals.filter((a,i)=>bits[i]==='1').map(a=>a[4])};reset();save();files();$('msg').textContent='已恢复'}
+$('restore').onclick=()=>{let m=$('code').value.trim().match(/^H84-([01])-([0-9a-f]{12})(?:-([0-9a-f]{2}))?$/i);if(!m){$('msg').textContent='进度码格式不正确';return}if(!confirm('用此进度覆盖当前存档？'))return;let bits=BigInt('0x'+m[2]).toString(2).padStart(48,'0');db.slots[db.slot]={art:m[3]?parseInt(m[3],16):artMask(),skipped:state().skipped||[],open:m[1]==='1',ids:animals.filter((a,i)=>bits[i]==='1').map(a=>a[4])};reset();save();files();$('msg').textContent='已恢复'}
 $('erase').onclick=()=>{if(confirm('清空当前存档的所有收集记录？')){db.slots[db.slot]=fresh();reset();save();files()}}
 if(Date.now()>=Date.parse('2027-02-22T06:00:00+08:00'))$('deadline').textContent='限定称号活动已结束，仍可使用图鉴。'
 render()
