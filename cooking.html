@@ -66,7 +66,78 @@ body:has(dialog[open]){overflow:hidden}
 .toolrail img,.toolrail svg{width:24px;height:24px;object-fit:contain;display:block;filter:none}
 @media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
 @media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
-</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#fff3d8;--ink-tool:#8a501d"><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><a href="flowers.html"><img src="flower.png" alt="">花朵杂交</a><span aria-current="page"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</span></div><header><h1><svg width="43" height="38"><use href="#hat"/></svg> 烹饪手册</h1>
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#fff3d8;--ink-tool:#8a501d"><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><a href="flowers.html"><img src="flower.png" alt="">花朵杂交</a><span aria-current="page"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</span></div><style>
+body{isolation:isolate;background:#f5f5e6}
+.folio{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--tone:#d2ad73;--mid:#dfc499;--wash:#efdbb9;--stamp:#d5ae66;background:linear-gradient(var(--wash) 60px,#f5f5e6 280px)}
+.folio.garden{--tone:#b0d783;--mid:#cbe4a3;--wash:#dcecbf;--stamp:#a8cc73}
+
+/* Continuous scroll. Each SVG spans three identical wavelengths. */
+.folio .swell{position:absolute;top:0;left:0;width:240%;min-width:1620px;height:120px;animation:tide 6.4s linear infinite}
+.folio .front{height:95px;animation-duration:7.7s;animation-delay:-.45s}
+@keyframes tide{to{transform:translateX(-33.333333%)}}
+.folio .prints{position:absolute;inset:0 0 auto;height:94px;opacity:.22;color:#fff9da;mask-image:linear-gradient(#000 67%,transparent 98%)}
+.folio .drift{animation:breeze 36s linear infinite}
+@keyframes breeze{to{transform:translate(-432px,648px)}}
+.folio .sprigs{position:absolute;bottom:-25px;left:-24px;width:min(15vw,196px);color:var(--stamp);opacity:.24}
+.folio.stop *{animation-play-state:paused!important}
+body .toolrail{isolation:isolate;background:transparent;border:0;padding-top:5px;gap:0}
+.toolrail:before{content:"";position:absolute;background:#423a31;border-radius:48px;inset:5px auto 0;width:410px;z-index:-1}
+body .toolrail a,body .toolrail span{color:#fffae0;border-radius:32px}
+body .toolrail span{background:#ffda75;color:#553d20}
+body .toolrail a:hover{background:#ffffff20}
+body .toolrail a:focus-visible{outline-color:white}
+#folioToggle{position:absolute;right:1.4%;top:7px;width:34px;height:34px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#423a31;color:#fff9da;cursor:pointer}
+#folioToggle:before{content:"";width:5px;height:13px;border-inline:4px solid}
+#folioToggle[aria-pressed=false]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid;margin-left:10px}
+header{background:none}
+#land svg{display:none}
+
+.folio.garden~header small{color:#325939}
+.folio~header h1{text-shadow:0 2px #fff9db88}
+@media(max-width:550px){body .toolrail{padding-right:36px}.toolrail:before{width:min(330px,calc(100% - 40px))}#folioToggle{right:3px;width:31px;height:31px;top:10px}}
+</style>
+<div class="folio kitchen stop" aria-hidden="true">
+<svg class="swell" viewBox="0 0 1800 100" preserveAspectRatio="none"><path fill="var(--mid)" d="M0 0H1800V84q-150 32-300 0t-300 0t-300 0t-300 0t-300 0t-300 0Z"/></svg>
+<svg class="swell front" viewBox="0 0 1800 100" preserveAspectRatio="none"><path fill="var(--tone)" d="M0 0H1800V84q-150 32-300 0t-300 0t-300 0t-300 0t-300 0t-300 0Z"/></svg>
+<svg class="prints" width="100%"><defs><pattern id="petalPrint" width="432" height="162" patternUnits="userSpaceOnUse">
+<path id="bud" fill="currentColor" d="M0 0C-23 2-32-25-19-24Q-13-24-10-20C-12-38 7-40 8-21C28-39 30-2 0 0"/>
+<use href="#bud" transform="translate(40 44) rotate(-32) scale(.7)"/><use href="#bud" transform="translate(122 68) rotate(29) scale(1.2)"/><use href="#bud" transform="translate(215 36) rotate(15) scale(.45)"/><use href="#bud" transform="translate(270 56) rotate(-40) scale(.8)"/><use href="#bud" transform="translate(335 30) rotate(42) scale(.5)"/>
+<use href="#bud" transform="translate(383 78) rotate(-32) scale(.88)"/>
+<use href="#bud" transform="translate(52 149) rotate(26) scale(1.26)"/>
+<use href="#bud" transform="translate(155 127) rotate(-38) scale(.57)"/>
+<use href="#bud" transform="translate(222 145) rotate(34) scale(.94)"/>
+<use href="#bud" transform="translate(316 132) rotate(-34) scale(.69)"/>
+<use href="#bud" transform="translate(396 155) rotate(27) scale(.48)"/>
+</pattern></defs><rect class="drift" x="0" y="-648" width="calc(100% + 432px)" height="750" fill="url(#petalPrint)"/></svg>
+<svg class="sprigs" viewBox="0 0 180 320" fill="currentColor"><use href="#bud" transform="translate(92 63) rotate(23) scale(.65)"/><use href="#bud" transform="translate(140 135) rotate(32) scale(.85)"/><use href="#bud" transform="translate(50 176) rotate(-16) scale(1.1)"/><path d="M44 300Q-2 194 33 211C88 238 83 334 44 300M93 319Q68 247 131 207C163 186 116 307 93 319M86 96Q79 98 85 82L92 59L98 59Q96 92 86 96M105 163Q103 153 138 128L143 132Q112 173 105 163M39 207Q55 193 45 166L55 169Q63 212 39 207"/></svg>
+</div>
+<script>
+(()=>{
+const scene=document.querySelector('.folio'),nav=document.querySelector('.toolrail'),btn=document.createElement('button')
+btn.id='folioToggle'
+nav.append(btn)
+const media=matchMedia('(prefers-reduced-motion: reduce)')
+let fallback
+function sync(){
+ let pref
+ try{pref=localStorage.getItem('h84-motion')}catch{}
+ pref=fallback??pref
+ const on=pref?pref==='on':!media.matches
+ scene.classList.toggle('stop',!on||document.hidden)
+ btn.setAttribute('aria-pressed',String(on))
+ btn.title=on?'暂停动效':'开启动效'
+ btn.setAttribute('aria-label',btn.title)
+}
+btn.onclick=()=>{const on=btn.getAttribute('aria-pressed')==='false'
+ try{localStorage.setItem('h84-motion',on?'on':'off')}catch{fallback=on?'on':'off'}
+ sync()}
+media.addEventListener('change',sync)
+document.addEventListener('visibilitychange',sync)
+window.addEventListener('pageshow',sync)
+sync()
+})()
+</script>
+<header><h1><svg width="43" height="38"><use href="#hat"/></svg> 烹饪手册</h1>
 <div id="search"><div class="field"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="q" placeholder="搜菜名、食材，或点图选择" autocomplete="off"><button id="clear" aria-label="清除搜索">×</button></div><div id="recordBox"><button id="record" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="5" rx="2" fill="#ffe494" stroke="#ffe494"/><path d="m8 14 3 3 5-6"/></svg><span id="recordText">记录已学菜谱</span></button></div></div><section id="pop" hidden></section></header>
 <main><section><nav id="nav"></nav><div id="bar"></div><div id="grid"></div></section><div id="veil"></div><aside id="detail"><div class="rings"><i></i><i></i><i></i><i></i></div><button id="close">×</button><div id="paper"></div></aside></main>
 <dialog id="compare" aria-labelledby="largeLabel"><div class="row"><strong id="largeLabel"></strong><button id="closeCompare">关闭 ×</button></div><div class="compareGrid"><div>游戏截图<img id="largeShot" alt="放大的游戏截图"></div><div>参考图<img id="largeRef" alt="放大的参考图"></div></div></dialog>

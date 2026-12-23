@@ -361,7 +361,78 @@ dialog{width:min(480px,95%);margin:auto;max-height:88dvh;color:var(--ink)}dialog
 .toolrail img,.toolrail svg{width:24px;height:24px;object-fit:contain;display:block;filter:none}
 @media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
 @media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
-</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#eef9ed;--ink-tool:#21664d"><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><span aria-current="page"><img src="flower.png" alt="">花朵杂交</span><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　花 园 手 记</small><h1>花朵杂交规划器</h1></div>
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#eef9ed;--ink-tool:#21664d"><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><span aria-current="page"><img src="flower.png" alt="">花朵杂交</span><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><style>
+body{isolation:isolate;background:#f5f5e6}
+.folio{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--tone:#d2ad73;--mid:#dfc499;--wash:#efdbb9;--stamp:#d5ae66;background:linear-gradient(var(--wash) 60px,#f5f5e6 280px)}
+.folio.garden{--tone:#b0d783;--mid:#cbe4a3;--wash:#dcecbf;--stamp:#a8cc73}
+
+/* Continuous scroll. Each SVG spans three identical wavelengths. */
+.folio .swell{position:absolute;top:0;left:0;width:240%;min-width:1620px;height:120px;animation:tide 6.4s linear infinite}
+.folio .front{height:95px;animation-duration:7.7s;animation-delay:-.45s}
+@keyframes tide{to{transform:translateX(-33.333333%)}}
+.folio .prints{position:absolute;inset:0 0 auto;height:94px;opacity:.22;color:#fff9da;mask-image:linear-gradient(#000 67%,transparent 98%)}
+.folio .drift{animation:breeze 36s linear infinite}
+@keyframes breeze{to{transform:translate(-432px,648px)}}
+.folio .sprigs{position:absolute;bottom:-25px;left:-24px;width:min(15vw,196px);color:var(--stamp);opacity:.24}
+.folio.stop *{animation-play-state:paused!important}
+body .toolrail{isolation:isolate;background:transparent;border:0;padding-top:5px;gap:0}
+.toolrail:before{content:"";position:absolute;background:#423a31;border-radius:48px;inset:5px auto 0;width:410px;z-index:-1}
+body .toolrail a,body .toolrail span{color:#fffae0;border-radius:32px}
+body .toolrail span{background:#ffda75;color:#553d20}
+body .toolrail a:hover{background:#ffffff20}
+body .toolrail a:focus-visible{outline-color:white}
+#folioToggle{position:absolute;right:1.4%;top:7px;width:34px;height:34px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#423a31;color:#fff9da;cursor:pointer}
+#folioToggle:before{content:"";width:5px;height:13px;border-inline:4px solid}
+#folioToggle[aria-pressed=false]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid;margin-left:10px}
+header{background:none}
+#land svg{display:none}
+
+.folio.garden~header small{color:#325939}
+.folio~header h1{text-shadow:0 2px #fff9db88}
+@media(max-width:550px){body .toolrail{padding-right:36px}.toolrail:before{width:min(330px,calc(100% - 40px))}#folioToggle{right:3px;width:31px;height:31px;top:10px}}
+</style>
+<div class="folio garden stop" aria-hidden="true">
+<svg class="swell" viewBox="0 0 1800 100" preserveAspectRatio="none"><path fill="var(--mid)" d="M0 0H1800V84q-150 32-300 0t-300 0t-300 0t-300 0t-300 0t-300 0Z"/></svg>
+<svg class="swell front" viewBox="0 0 1800 100" preserveAspectRatio="none"><path fill="var(--tone)" d="M0 0H1800V84q-150 32-300 0t-300 0t-300 0t-300 0t-300 0t-300 0Z"/></svg>
+<svg class="prints" width="100%"><defs><pattern id="petalPrint" width="432" height="162" patternUnits="userSpaceOnUse">
+<path id="bud" fill="currentColor" d="M0 0C-23 2-32-25-19-24Q-13-24-10-20C-12-38 7-40 8-21C28-39 30-2 0 0"/>
+<use href="#bud" transform="translate(40 44) rotate(-32) scale(.7)"/><use href="#bud" transform="translate(122 68) rotate(29) scale(1.2)"/><use href="#bud" transform="translate(215 36) rotate(15) scale(.45)"/><use href="#bud" transform="translate(270 56) rotate(-40) scale(.8)"/><use href="#bud" transform="translate(335 30) rotate(42) scale(.5)"/>
+<use href="#bud" transform="translate(383 78) rotate(-32) scale(.88)"/>
+<use href="#bud" transform="translate(52 149) rotate(26) scale(1.26)"/>
+<use href="#bud" transform="translate(155 127) rotate(-38) scale(.57)"/>
+<use href="#bud" transform="translate(222 145) rotate(34) scale(.94)"/>
+<use href="#bud" transform="translate(316 132) rotate(-34) scale(.69)"/>
+<use href="#bud" transform="translate(396 155) rotate(27) scale(.48)"/>
+</pattern></defs><rect class="drift" x="0" y="-648" width="calc(100% + 432px)" height="750" fill="url(#petalPrint)"/></svg>
+<svg class="sprigs" viewBox="0 0 180 320" fill="currentColor"><use href="#bud" transform="translate(92 63) rotate(23) scale(.65)"/><use href="#bud" transform="translate(140 135) rotate(32) scale(.85)"/><use href="#bud" transform="translate(50 176) rotate(-16) scale(1.1)"/><path d="M44 300Q-2 194 33 211C88 238 83 334 44 300M93 319Q68 247 131 207C163 186 116 307 93 319M86 96Q79 98 85 82L92 59L98 59Q96 92 86 96M105 163Q103 153 138 128L143 132Q112 173 105 163M39 207Q55 193 45 166L55 169Q63 212 39 207"/></svg>
+</div>
+<script>
+(()=>{
+const scene=document.querySelector('.folio'),nav=document.querySelector('.toolrail'),btn=document.createElement('button')
+btn.id='folioToggle'
+nav.append(btn)
+const media=matchMedia('(prefers-reduced-motion: reduce)')
+let fallback
+function sync(){
+ let pref
+ try{pref=localStorage.getItem('h84-motion')}catch{}
+ pref=fallback??pref
+ const on=pref?pref==='on':!media.matches
+ scene.classList.toggle('stop',!on||document.hidden)
+ btn.setAttribute('aria-pressed',String(on))
+ btn.title=on?'暂停动效':'开启动效'
+ btn.setAttribute('aria-label',btn.title)
+}
+btn.onclick=()=>{const on=btn.getAttribute('aria-pressed')==='false'
+ try{localStorage.setItem('h84-motion',on?'on':'off')}catch{fallback=on?'on':'off'}
+ sync()}
+media.addEventListener('change',sync)
+document.addEventListener('visibilitychange',sync)
+window.addEventListener('pageshow',sync)
+sync()
+})()
+</script>
+<header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　花 园 手 记</small><h1>花朵杂交规划器</h1></div>
 <nav><span id="saved">本机存档</span><button onclick="openBox('backup')">存档与分享</button><button onclick="openBox('help')">使用说明</button></nav></div></header>
 <main><section class="panel left">
 <div id="leftTools"><div class="tabs" id="entry"><button class="on" onclick="entry(0)">杂交规划</button><button onclick="entry(1)">我的库存</button></div>
