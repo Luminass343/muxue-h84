@@ -244,7 +244,10 @@ body:has(#spot[open]){overflow:hidden}
 <path fill="url(#drift)" d="M0 832Q191 774 408 809T1000 825T1600 844V900H0Z"/>
 <rect width="1600" height="900" opacity=".085" filter="url(#grain)"/>
 </svg><canvas id="weather"></canvas></div>
-<style>
+<style>*{caret-color:transparent!important}
+button,a,summary,label,.scene{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:text!important;-webkit-user-select:text!important}
+</style><style>
 .toolrail{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:46px;box-sizing:border-box;background:var(--paper);border-bottom:1px solid #70502622;font:700 15px/1.3 "Microsoft YaHei",sans-serif}
 .toolrail a,.toolrail span{color:var(--ink-tool);display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:11px;padding:0 20px;text-decoration:none;text-shadow:none;white-space:nowrap}
 .toolrail a:hover{background:white;text-decoration:underline}
@@ -252,8 +255,9 @@ body:has(#spot[open]){overflow:hidden}
 .toolrail span{color:#fff;background:var(--ink-tool)}
 .toolrail img,.toolrail svg{width:24px;height:24px;object-fit:contain;display:block;filter:none}
 @media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
+@media(max-width:460px){.toolrail a,.toolrail span{padding:0 4px}.toolrail img,.toolrail svg{display:none}}
 @media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
-</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#ecf8ff;--ink-tool:#285e85"><span aria-current="page"><img src="1.webp" alt="">沐雪季图鉴</span><a href="flowers.html"><img src="flower.png" alt="">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><main>
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#ecf8ff;--ink-tool:#285e85"><a href="album.html">万象收藏</a><span aria-current="page"><img src="1.webp" alt="">沐雪季图鉴</span><a href="flowers.html"><img src="flower.png" alt="">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><main>
 <header><img src="1.webp" alt=""><b>星布谷地　·　禾夏 H84</b><button id="motion">暂停飘雪</button><button id="storage">我的存档</button></header>
 <section id="quick">
 <div class="line"><h1>沐雪季万象</h1><b id="quickcount"></b><button id="goto">查看补图路线</button></div>
@@ -281,7 +285,23 @@ body:has(#spot[open]){overflow:hidden}
 <div class="invitation"><span>欢迎加我好友，来我家玩呀！</span>
 <div class="contacts"><button type="button" class="contactCopy" id="copyUid" aria-label="复制游戏 UID 102086342">UID <b>102086342</b><span aria-live="polite">复制</span></button>
 <button type="button" class="contactCopy" id="copyStar" aria-label="复制星空码 APNDQ7F9">星空码 <b>APNDQ7F9</b><span aria-live="polite">复制</span></button></div></div></article></div>
-<footer><details><summary>活动说明与资料来源</summary>5、15、25、35 种依次可领 5、10、15、20 张万象礼券。48 种可领万象之书和限定称号。请在期限内回游戏领取。<br>生物全天、任意天气出没，除白金龟外均标全年。白金龟图鉴标夏季，已有 12 月收录记录。星屿预览含其他生物，按活动册核对。<br>玩家制作 · 2026.12.15　游戏图像归原权利人所有。<br>每次登岛用 1 枚星锚。路线自动比较全部待补、金紫待补和金色待补。分别按常规及丰富或丰饶记录，将各类待补种数乘刷新只数后相加，再除以同一项中可选岛的最高值，跳过全为零的项。合计越高越优先。同分先看可兼顾的类别数，再看丰富或丰饶时的金紫机会。<br>这些比较只用于排序。<a href="https://www.miyoushe.com/sr/article/80277161">玩家记录</a>提到高品质生物更常见，具体概率未知。后续站只给前面没覆盖的类别计分。「重复」指前面任一站也能补到。<br>单种生物详情优先按该类常规只数排列。参考小铭同学qaQ233《星海旅行规划方向》v1.2，未计入丰富、丰饶或稀有度概率，实际以游戏为准。<br>点特产图标查看名称，浅金底种子来自宝箱。<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowberry-islet">雪莓屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowspring-islet">雪泉屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/pinespring-islet">松泉屿</a>均有开出 10 颗的记录，未确认每次固定。种子图标参考 <a href="https://gamesdb.gg/petit-planet/zh/crops">GamesDB</a> 和木木。特产列出代表品类，部分品种受岛屿丰饶度影响。<a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall">星屿物产表</a> · 分布参照国服截图和 <a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall/creatures">AskPetitPlanet</a>，图标来自 <a href="https://xbgd.pid.im/">星布谷地图鉴</a>、<a href="https://mumu-petitplanet.com/zh-cn/season/creatures/">木木</a>。<a href="https://wiki.biligame.com/xbgd/「沐雪季」">活动规则</a></details></footer>
+<footer><details><summary>活动说明与资料来源</summary>5、15、25、35 种依次可领 5、10、15、20 张万象礼券。48 种可领万象之书和限定称号。请在期限内回游戏领取。<br>生物全天、任意天气出没，除白金龟外均标全年。白金龟图鉴标夏季，已有 12 月收录记录。星屿预览含其他生物，按活动册核对。<br>玩家制作 · 2026.12.15　游戏图像归原权利人所有。<br>每次登岛用 1 枚星锚。路线自动比较全部待补、金紫待补和金色待补。分别按常规及丰富或丰饶记录，将各类待补种数乘刷新只数后相加，再除以同一项中可选岛的最高值，跳过全为零的项。合计越高越优先。同分先看可兼顾的类别数，再看丰富或丰饶时的金紫机会。<br>这些比较只用于排序。<a href="https://www.miyoushe.com/sr/article/80277161">玩家记录</a>提到高品质生物更常见，具体概率未知。后续站只给前面没覆盖的类别计分。「重复」指前面任一站也能补到。<br>单种生物详情优先按该类常规只数排列。参考小铭同学qaQ233《星海旅行规划方向》v1.2，未计入丰富、丰饶或稀有度概率，实际以游戏为准。<br>点特产图标查看名称，浅金底种子来自宝箱。<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowberry-islet">雪莓屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowspring-islet">雪泉屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/pinespring-islet">松泉屿</a>均有开出 10 颗的记录，未确认每次固定。种子图标参考 <a href="https://gamesdb.gg/petit-planet/zh/crops">GamesDB</a> 和木木。特产列出代表品类，部分品种受岛屿丰饶度影响。<a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall">星屿物产表</a> · 分布参照国服截图和 <a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall/creatures">AskPetitPlanet</a>，图标来自 <a href="https://xbgd.pid.im/">星布谷地图鉴</a>、<a href="https://mumu-petitplanet.com/zh-cn/season/creatures/">木木</a>。<a href="https://wiki.biligame.com/xbgd/「沐雪季」">活动规则</a></details></footer><style>
+#fanCredit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:var(--fanInk);padding:5px 10px;text-shadow:none}
+#fanCredit button,#fanCredit a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;box-shadow:none;border:0;padding:3px 4px;min-height:0}
+#fanInfo{position:fixed;inset:0;margin:auto;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
+#fanInfo::backdrop{background:#21190f66}
+#fanInfo strong{font-size:19px}#fanInfo p{margin:12px 0}#fanInfo a{color:#146352;text-decoration:underline}
+#fanInfo button{float:right;min-height:32px;width:32px;border:0;border-radius:50%;background:#45382e;color:#fff9de;font:bold 21px/1 sans-serif;padding:0;cursor:pointer}
+</style>
+<div id="fanCredit" style="--fanInk:#285e85">玩家自制 · 非官方 <button type="button" popovertarget="fanInfo">来源与版权</button></div>
+<div id="fanInfo" popover role="dialog" aria-label="来源与版权"><button type="button" popovertarget="fanInfo" popovertargetaction="hide" aria-label="关闭说明">×</button>
+<strong>关于这本玩家手册</strong>
+<p>本站是《星布谷地》玩家自制的免费攻略工具，与米哈游及游戏官方无隶属或合作关系。游戏名称、商标、图标和相关美术归各自权利人所有。</p>
+<p>生物图标和活动资料来源见本页「活动说明与资料来源」。星锚路线由工具根据你的记录计算。社区资料可能随版本变化，请以游戏内信息为准。</p>
+<p>如需纠错或反馈权利问题，请注明页面、条目和具体问题。反馈公开可见，请勿上传账号、UID 或私人凭证。</p>
+<a href="https://github.com/Luminass343/muxue-h84/issues" target="_blank" rel="noopener noreferrer">纠错与权利反馈 ↗</a>
+</div>
+
 </main>
 <dialog id="spot" aria-labelledby="spotName">
 <div class="line"><h2 id="spotName"></h2><form method="dialog"><button autofocus>关闭</button></form></div>
