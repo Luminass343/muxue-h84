@@ -176,7 +176,7 @@ dialog{width:min(480px,95%);margin:auto;max-height:88dvh;color:var(--ink)}dialog
  .head h1{font-size:clamp(24px,3.4dvh,34px)}
  .head small{font-size:10px}
  .land img{max-height:97%;bottom:4px}
- main{height:calc(100dvh - var(--banner) - 26px);grid-template-columns:minmax(360px,35fr) minmax(0,65fr);align-items:stretch;gap:14px;margin-top:-8px}
+ main{height:calc(100dvh - var(--banner) - 72px);grid-template-columns:minmax(360px,35fr) minmax(0,65fr);align-items:stretch;gap:14px;margin-top:-8px}
  footer{padding:6px 0;font-size:12px}
  .panel{padding:clamp(10px,1.5dvh,17px) clamp(12px,1.25vw,22px);min-height:0;border-radius:18px}
  h2{font-size:17px}
@@ -352,7 +352,16 @@ dialog{width:min(480px,95%);margin:auto;max-height:88dvh;color:var(--ink)}dialog
  #familyHead h2{font-size:16px}
 }
 </style>
-<header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　花 园 手 记</small><h1>花朵杂交规划器</h1></div>
+<style>
+.toolrail{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:46px;box-sizing:border-box;background:var(--paper);border-bottom:1px solid #70502622;font:700 15px/1.3 "Microsoft YaHei",sans-serif}
+.toolrail a,.toolrail span{color:var(--ink-tool);display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:11px;padding:0 20px;text-decoration:none;text-shadow:none;white-space:nowrap}
+.toolrail a:hover{background:white;text-decoration:underline}
+.toolrail a:focus-visible{outline:2px solid var(--ink-tool)}
+.toolrail span{color:#fff;background:var(--ink-tool)}
+.toolrail img,.toolrail svg{width:24px;height:24px;object-fit:contain;display:block;filter:none}
+@media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
+@media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#eef9ed;--ink-tool:#21664d"><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><span aria-current="page"><img src="flower.png" alt="">花朵杂交</span><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　花 园 手 记</small><h1>花朵杂交规划器</h1></div>
 <nav><span id="saved">本机存档</span><button onclick="openBox('backup')">存档与分享</button><button onclick="openBox('help')">使用说明</button></nav></div></header>
 <main><section class="panel left">
 <div id="leftTools"><div class="tabs" id="entry"><button class="on" onclick="entry(0)">杂交规划</button><button onclick="entry(1)">我的库存</button></div>
