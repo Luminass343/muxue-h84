@@ -209,6 +209,11 @@ body:has(#spot[open]){overflow:hidden}
 #words{resize:vertical}
 @media(max-width:949px){.rail{position:static;margin-bottom:16px}#mailbox{margin-top:12px}#mailbox summary{padding:8px 14px;font-size:19px}#mailbox summary svg{width:46px;height:46px}}
 @media(max-width:360px){.mailbody{padding:10px 8px}#mailbox summary{gap:5px}#localNotice{font-size:13px}}
+header .flowers{display:inline-flex;align-items:center;gap:5px;margin-left:auto;background:#ecfff3;color:#175c50;font:700 15px/1.45 "Microsoft YaHei",sans-serif;text-decoration:none;text-shadow:none;border-radius:30px;padding:8px 15px;box-shadow:0 3px #ffffff64;white-space:nowrap}
+header .flowers:hover{background:white}
+header .flowers img{display:block;width:23px;height:23px;filter:none}
+@media(max-width:760px){header .flowers{font-size:13px;padding:6px 9px;gap:3px}header .flowers img{width:19px;height:19px}}
+@media(max-width:590px){header{flex-wrap:wrap;height:auto;padding:6px 0 10px;justify-content:space-between}header b{flex:1 0 80%}header .flowers,header button{margin-left:0}header>img{display:none}}
 </style><div class="sky" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none">
 <defs>
 <linearGradient id="drift"><stop stop-color="#eee9d5"/><stop offset=".5" stop-color="#f6ffff"/><stop offset="1" stop-color="#d4eeee"/></linearGradient>
@@ -223,7 +228,7 @@ body:has(#spot[open]){overflow:hidden}
 <rect width="1600" height="900" opacity=".085" filter="url(#grain)"/>
 </svg><canvas id="weather"></canvas></div>
 <main>
-<header><img src="1.webp" alt=""><b>星布谷地　·　禾夏 H84</b><button id="motion">暂停飘雪</button><button id="storage">我的存档</button></header>
+<header><img src="1.webp" alt=""><b>星布谷地　·　禾夏 H84</b><a class="flowers" href="flowers.html" target="_blank" rel="noopener"><img src="flower.png" alt="">花朵杂交规划器</a><button id="motion">暂停飘雪</button><button id="storage">我的存档</button></header>
 <section id="quick">
 <div class="line"><h1>沐雪季万象</h1><b id="quickcount"></b><button id="goto">查看补图路线</button></div>
 <div class="entry"><strong>游戏里怎么打开图鉴？</strong><span>按 <kbd>F1</kbd> 或点雪花，进入「沐雪季星海」，再点禾夏 H84 右上角的<b>「沐雪季生物」</b>。</span></div><div class="folio"><div id="pages"></div>
