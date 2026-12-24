@@ -118,18 +118,7 @@ body:has(#spot[open]){overflow:hidden}
 
 
 
-.invitation{margin-top:18px;border-top:1px dashed #c5d8e7;padding-top:12px;text-align:right;color:#526984;font-size:14px;line-height:1.55}
-.invitation>span{display:inline-block}
-.contacts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:6px}
-.contactCopy{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#e9f4fc;padding:6px 10px;border-radius:12px;color:#345976;font-weight:400;font-size:14px;line-height:1.4}
-.contactCopy span{margin-left:3px}
-@media(max-width:480px){
- .contacts{flex-direction:column;align-items:flex-end;gap:4px;margin-top:5px}
- .contactCopy{min-width:190px;padding:6px 8px;justify-content:flex-end}
- .contactCopy b{min-width:92px;text-align:center}
-}
-.contactCopy b{letter-spacing:.06em;user-select:all}
-.contactCopy span{color:#236f78;text-decoration:underline;text-underline-offset:3px}
+
 
 .place{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;padding:8px 10px;line-height:1.45;border-radius:19px}
 .place strong{text-align:right;font-size:15px}
@@ -281,10 +270,8 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 <article><div class="line"><h2 id="title">我的收集册</h2><label><input type="checkbox" id="only"> 只看待补</label></div>
 <p id="help">点生物查看去哪找、顺路还能补什么。修改进度请点上方图鉴。</p>
 <div id="tabs"></div><div class="tools"><input type="search" id="search" placeholder="搜索生物、地点或星屿" aria-label="搜索生物、地点或星屿"><button id="reset">重置筛选</button></div>
-<div id="results"></div><div id="grid"></div>
-<div class="invitation"><span>欢迎加我好友，来我家玩呀！</span>
-<div class="contacts"><button type="button" class="contactCopy" id="copyUid" aria-label="复制游戏 UID 102086342">UID <b>102086342</b><span aria-live="polite">复制</span></button>
-<button type="button" class="contactCopy" id="copyStar" aria-label="复制星空码 APNDQ7F9">星空码 <b>APNDQ7F9</b><span aria-live="polite">复制</span></button></div></div></article></div>
+<div id="results"></div><div id="grid"></div><div class="contacts" style="margin-top:18px;border-top:1px dashed #c5d8e7;padding-top:14px;text-align:right"></div>
+</article></div>
 <footer><details><summary>活动说明与资料来源</summary>5、15、25、35 种依次可领 5、10、15、20 张万象礼券。48 种可领万象之书和限定称号。请在期限内回游戏领取。<br>生物全天、任意天气出没，除白金龟外均标全年。白金龟图鉴标夏季，已有 12 月收录记录。星屿预览含其他生物，按活动册核对。<br>玩家制作 · 2026.12.15　游戏图像归原权利人所有。<br>每次登岛用 1 枚星锚。路线自动比较全部待补、金紫待补和金色待补。分别按常规及丰富或丰饶记录，将各类待补种数乘刷新只数后相加，再除以同一项中可选岛的最高值，跳过全为零的项。合计越高越优先。同分先看可兼顾的类别数，再看丰富或丰饶时的金紫机会。<br>这些比较只用于排序。<a href="https://www.miyoushe.com/sr/article/80277161">玩家记录</a>提到高品质生物更常见，具体概率未知。后续站只给前面没覆盖的类别计分。「重复」指前面任一站也能补到。<br>单种生物详情优先按该类常规只数排列。参考小铭同学qaQ233《星海旅行规划方向》v1.2，未计入丰富、丰饶或稀有度概率，实际以游戏为准。<br>点特产图标查看名称，浅金底种子来自宝箱。<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowberry-islet">雪莓屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowspring-islet">雪泉屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/pinespring-islet">松泉屿</a>均有开出 10 颗的记录，未确认每次固定。种子图标参考 <a href="https://gamesdb.gg/petit-planet/zh/crops">GamesDB</a> 和木木。特产列出代表品类，部分品种受岛屿丰饶度影响。<a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall">星屿物产表</a> · 分布参照国服截图和 <a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall/creatures">AskPetitPlanet</a>，图标来自 <a href="https://xbgd.pid.im/">星布谷地图鉴</a>、<a href="https://mumu-petitplanet.com/zh-cn/season/creatures/">木木</a>。<a href="https://wiki.biligame.com/xbgd/「沐雪季」">活动规则</a></details></footer><style>
 #fanCredit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:var(--fanInk);padding:5px 10px;text-shadow:none}
 #fanCredit button,#fanCredit a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;box-shadow:none;border:0;padding:3px 4px;min-height:0}
@@ -660,17 +647,6 @@ $('restore').onclick=()=>{let m=$('code').value.trim().match(/^H84-([01])-([0-9a
 $('erase').onclick=()=>{if(confirm('清空当前存档的所有收集记录？')){db.slots[db.slot]=fresh();reset();save();files()}}
 if(Date.now()>=Date.parse('2027-02-22T06:00:00+08:00'))$('deadline').textContent='限定称号活动已结束，仍可使用图鉴。'
 render()
-for(const button of document.querySelectorAll('.contactCopy')){
- let copyNotice
- button.onclick=async()=>{
- const number=button.querySelector('b'),notice=button.querySelector('span')
- clearTimeout(copyNotice)
- try{await navigator.clipboard.writeText(number.textContent);notice.textContent='已复制'}
- catch{const range=document.createRange();range.selectNodeContents(number);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);notice.textContent='请手动复制'}
- copyNotice=setTimeout(()=>notice.textContent='复制',2500)
-}
-
-}
 
 </script>
 <style>
