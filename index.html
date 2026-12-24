@@ -288,19 +288,37 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 <footer><details><summary>活动说明与资料来源</summary>5、15、25、35 种依次可领 5、10、15、20 张万象礼券。48 种可领万象之书和限定称号。请在期限内回游戏领取。<br>生物全天、任意天气出没，除白金龟外均标全年。白金龟图鉴标夏季，已有 12 月收录记录。星屿预览含其他生物，按活动册核对。<br>玩家制作 · 2026.12.15　游戏图像归原权利人所有。<br>每次登岛用 1 枚星锚。路线自动比较全部待补、金紫待补和金色待补。分别按常规及丰富或丰饶记录，将各类待补种数乘刷新只数后相加，再除以同一项中可选岛的最高值，跳过全为零的项。合计越高越优先。同分先看可兼顾的类别数，再看丰富或丰饶时的金紫机会。<br>这些比较只用于排序。<a href="https://www.miyoushe.com/sr/article/80277161">玩家记录</a>提到高品质生物更常见，具体概率未知。后续站只给前面没覆盖的类别计分。「重复」指前面任一站也能补到。<br>单种生物详情优先按该类常规只数排列。参考小铭同学qaQ233《星海旅行规划方向》v1.2，未计入丰富、丰饶或稀有度概率，实际以游戏为准。<br>点特产图标查看名称，浅金底种子来自宝箱。<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowberry-islet">雪莓屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/snowspring-islet">雪泉屿</a>、<a href="https://gamewith.ai/petitplanet/zh-hans/articles/pinespring-islet">松泉屿</a>均有开出 10 颗的记录，未确认每次固定。种子图标参考 <a href="https://gamesdb.gg/petit-planet/zh/crops">GamesDB</a> 和木木。特产列出代表品类，部分品种受岛屿丰饶度影响。<a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall">星屿物产表</a> · 分布参照国服截图和 <a href="https://askpetitplanet.com/zh-hans/wiki/season-of-snowfall/creatures">AskPetitPlanet</a>，图标来自 <a href="https://xbgd.pid.im/">星布谷地图鉴</a>、<a href="https://mumu-petitplanet.com/zh-cn/season/creatures/">木木</a>。<a href="https://wiki.biligame.com/xbgd/「沐雪季」">活动规则</a></details></footer><style>
 #fanCredit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:var(--fanInk);padding:5px 10px;text-shadow:none}
 #fanCredit button,#fanCredit a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;box-shadow:none;border:0;padding:3px 4px;min-height:0}
-#fanInfo{position:fixed;inset:0;margin:auto;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
+#fanInfo[hidden],#fanShade[hidden]{display:none!important}#fanShade{position:fixed;inset:0;background:#21190f66;z-index:2147483645}#fanInfo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;box-sizing:border-box;margin:0;max-height:80vh;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
 #fanInfo::backdrop{background:#21190f66}
 #fanInfo strong{font-size:19px}#fanInfo p{margin:12px 0}#fanInfo a{color:#146352;text-decoration:underline}
 #fanInfo button{float:right;min-height:32px;width:32px;border:0;border-radius:50%;background:#45382e;color:#fff9de;font:bold 21px/1 sans-serif;padding:0;cursor:pointer}
 </style>
-<div id="fanCredit" style="--fanInk:#285e85">玩家自制 · 非官方 <button type="button" popovertarget="fanInfo">来源与版权</button></div>
-<div id="fanInfo" popover role="dialog" aria-label="来源与版权"><button type="button" popovertarget="fanInfo" popovertargetaction="hide" aria-label="关闭说明">×</button>
+<div id="fanCredit" style="--fanInk:#285e85">玩家自制 · 非官方 <button type="button" aria-controls="fanInfo" aria-expanded="false">来源与版权</button></div>
+<div id="fanInfo" hidden style="display:none" role="dialog" aria-modal="true" aria-label="来源与版权"><button type="button" id="fanClose" aria-label="关闭说明">×</button>
 <strong>关于这本玩家手册</strong>
 <p>本站是《星布谷地》玩家自制的免费攻略工具，与米哈游及游戏官方无隶属或合作关系。游戏名称、商标、图标和相关美术归各自权利人所有。</p>
 <p>生物图标和活动资料来源见本页「活动说明与资料来源」。星锚路线由工具根据你的记录计算。社区资料可能随版本变化，请以游戏内信息为准。</p>
 <p>如需纠错或反馈权利问题，请注明页面、条目和具体问题。反馈公开可见，请勿上传账号、UID 或私人凭证。</p>
 <a href="https://github.com/Luminass343/muxue-h84/issues" target="_blank" rel="noopener noreferrer">纠错与权利反馈 ↗</a>
 </div>
+<script>
+(function(){
+ var box=document.getElementById('fanInfo'),button=document.querySelector('#fanCredit button'),close=document.getElementById('fanClose'),shade=document.createElement('div')
+ shade.id='fanShade';shade.hidden=true;document.body.appendChild(shade);document.body.appendChild(box)
+ function show(open){
+  box.hidden=shade.hidden=!open;box.style.display=open?'block':'none'
+  button.setAttribute('aria-expanded',String(open))
+  if(open){box.scrollTop=0;close.focus()}else button.focus()
+ }
+ button.onclick=function(){show(true)}
+ close.onclick=shade.onclick=function(){show(false)}
+ document.addEventListener('keydown',function(e){
+  if(box.hidden)return
+  if(e.key==='Escape'){e.preventDefault();show(false)}
+  if(e.key==='Tab'){e.preventDefault();(document.activeElement===close?box.querySelector('a'):close).focus()}
+ })
+})()
+</script>
 
 </main>
 <dialog id="spot" aria-labelledby="spotName">

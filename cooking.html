@@ -161,19 +161,37 @@ sync()
 <main><section><nav id="nav"></nav><div id="bar"></div><div id="grid"></div></section><div id="veil"></div><aside id="detail"><div class="rings"><i></i><i></i><i></i><i></i></div><button id="close">×</button><div id="paper"></div></aside></main><style>
 #fanCredit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:var(--fanInk);padding:5px 10px;text-shadow:none}
 #fanCredit button,#fanCredit a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;box-shadow:none;border:0;padding:3px 4px;min-height:0}
-#fanInfo{position:fixed;inset:0;margin:auto;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
+#fanInfo[hidden],#fanShade[hidden]{display:none!important}#fanShade{position:fixed;inset:0;background:#21190f66;z-index:2147483645}#fanInfo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;box-sizing:border-box;margin:0;max-height:80vh;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
 #fanInfo::backdrop{background:#21190f66}
 #fanInfo strong{font-size:19px}#fanInfo p{margin:12px 0}#fanInfo a{color:#146352;text-decoration:underline}
 #fanInfo button{float:right;min-height:32px;width:32px;border:0;border-radius:50%;background:#45382e;color:#fff9de;font:bold 21px/1 sans-serif;padding:0;cursor:pointer}
 </style>
-<div id="fanCredit" style="--fanInk:#8a501d">玩家自制 · 非官方 <button type="button" popovertarget="fanInfo">来源与版权</button></div>
-<div id="fanInfo" popover role="dialog" aria-label="来源与版权"><button type="button" popovertarget="fanInfo" popovertargetaction="hide" aria-label="关闭说明">×</button>
+<div id="fanCredit" style="--fanInk:#8a501d">玩家自制 · 非官方 <button type="button" aria-controls="fanInfo" aria-expanded="false">来源与版权</button></div>
+<div id="fanInfo" hidden style="display:none" role="dialog" aria-modal="true" aria-label="来源与版权"><button type="button" id="fanClose" aria-label="关闭说明">×</button>
 <strong>关于这本玩家手册</strong>
 <p>本站是《星布谷地》玩家自制的免费攻略工具，与米哈游及游戏官方无隶属或合作关系。游戏名称、商标、图标和相关美术归各自权利人所有。</p>
 <p>菜谱与食材资料参考 <a href="https://github.com/architect9331/MaaPetit" target="_blank" rel="noopener">MaaPetit</a> 和 <a href="https://xbgd.pid.im/cooking/" target="_blank" rel="noopener">星布谷星笺</a>。社区资料可能随版本变化，请以游戏内信息为准。</p>
 <p>如需纠错或反馈权利问题，请注明页面、条目和具体问题。反馈公开可见，请勿上传账号、UID 或私人凭证。</p>
 <a href="https://github.com/Luminass343/muxue-h84/issues" target="_blank" rel="noopener noreferrer">纠错与权利反馈 ↗</a>
 </div>
+<script>
+(function(){
+ var box=document.getElementById('fanInfo'),button=document.querySelector('#fanCredit button'),close=document.getElementById('fanClose'),shade=document.createElement('div')
+ shade.id='fanShade';shade.hidden=true;document.body.appendChild(shade);document.body.appendChild(box)
+ function show(open){
+  box.hidden=shade.hidden=!open;box.style.display=open?'block':'none'
+  button.setAttribute('aria-expanded',String(open))
+  if(open){box.scrollTop=0;close.focus()}else button.focus()
+ }
+ button.onclick=function(){show(true)}
+ close.onclick=shade.onclick=function(){show(false)}
+ document.addEventListener('keydown',function(e){
+  if(box.hidden)return
+  if(e.key==='Escape'){e.preventDefault();show(false)}
+  if(e.key==='Tab'){e.preventDefault();(document.activeElement===close?box.querySelector('a'):close).focus()}
+ })
+})()
+</script>
 
 <dialog id="compare" aria-labelledby="largeLabel"><div class="row"><strong id="largeLabel"></strong><button id="closeCompare">关闭 ×</button></div><div class="compareGrid"><div>游戏截图<img id="largeShot" alt="放大的游戏截图"></div><div>参考图<img id="largeRef" alt="放大的参考图"></div></div></dialog>
 <dialog id="scanner" aria-labelledby="scanTitle">
