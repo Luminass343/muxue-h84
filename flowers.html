@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>花朵杂交规划器 · 星布谷地</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data: blob:; media-src blob: data:; worker-src blob:; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>花朵杂交规划器 · 星布谷地</title>
 <style>*{box-sizing:border-box} :root{--g:#226951;--ink:#244d40;--muted:#62796e;--line:#dbe6d8;--wash:#edf5ec;font:15px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:#f6f7ed}
 body{margin:0;min-height:100vh;background:radial-gradient(#cadcc059 1px,transparent 1.3px) 0 0/16px 16px}
 header{background:linear-gradient(#d2eee5,#eff6dc);position:relative;isolation:isolate;overflow:hidden}
@@ -1655,7 +1655,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('.flowerRecord')
  if(!b)return
  const id=b.dataset.flower,set=WX.ids()
- if(set.has(id)){location.href='album.html?item='+id;return}
+ if(set.has(id)){location.href='album.html#item='+id;return}
  set.add(id)
  try{WX.album(set);catalog();if(box.open)route(Object.keys(WX.map.flower).find(n=>WX.map.flower[n]===id));note('已点亮图鉴，库存数量不变')}catch{note('未保存，请检查浏览器本地存储')}
 })
@@ -1664,7 +1664,7 @@ window.addEventListener('storage',e=>{if(e.key===WX.A)refreshFlower();if(e.key==
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 {
  init()
- const target=new URLSearchParams(location.search).get('flower')
+ const target=new URLSearchParams(location.hash.slice(1)||location.search).get('flower')
  if(names.includes(target)){ $('query').value=target;entry(0);if(recipe[target])route(target)}
 }
 

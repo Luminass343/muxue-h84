@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万象收藏 · 星布谷地</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data: blob:; media-src blob: data:; worker-src blob:; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万象收藏 · 星布谷地</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#574631;background:#f6f6e8;font:600 16px/1.45 "Microsoft YaHei",sans-serif}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer;border:none;background:none;text-decoration:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ed9c20;outline-offset:3px}
 [hidden]{display:none!important}#desk{height:100dvh;display:grid;place-items:center;background:#52352b;overflow:hidden;position:relative}
@@ -160,7 +160,7 @@ summary i:after{content:'';position:absolute;bottom:-3px;left:0;right:0;border:3
 <svg class="sprigs" viewBox="0 0 180 320" fill="currentColor"><use href="#bud" transform="translate(92 63) rotate(23) scale(.65)"/><use href="#bud" transform="translate(140 135) rotate(32) scale(.85)"/><use href="#bud" transform="translate(50 176) rotate(-16) scale(1.1)"/><path d="M44 300Q-2 194 33 211C88 238 83 334 44 300M93 319Q68 247 131 207C163 186 116 307 93 319M86 96Q79 98 85 82L92 59L98 59Q96 92 86 96M105 163Q103 153 138 128L143 132Q112 173 105 163M39 207Q55 193 45 166L55 169Q63 212 39 207"/></svg>
 </div>
 <header><b></b><nav id="tabs"></nav><div class="actions"><button id="find" aria-label="搜索图鉴"></button><button id="back" aria-label="返回目录">⬅</button></div><div id="finder" hidden><input type="search" placeholder="点击输入" aria-label="搜索藏品"><button aria-label="关闭搜索">×</button></div></header>
-<div class="dock"><button id="quick">快速点亮</button><button id="huntOpen" hidden>缺失速查</button><button id="options">分组 / 默认顺序　▴</button></div>
+<div class="dock"><button id="quick">快速点亮</button><button id="huntOpen" hidden>缺失生物速查</button><button id="options">分组 / 默认顺序　▴</button></div>
 <div id="menu" hidden><select aria-label="分类"></select><button id="missing">只看未收集</button><button id="motion">暂停动效</button><a id="tool"></a></div><div id="list"></div><footer>玩家自制 · 非官方 · 进度保存在本浏览器 · <a href="https://github.com/Luminass343/muxue-h84/issues" target="_blank" rel="noopener noreferrer">纠错与权利反馈</a> · 资料参考 <a href="https://xbgd.pid.im/" target="_blank" rel="noopener">星布谷星笺</a> · <a href="https://wiki.biligame.com/xbgd/图鉴/烹饪" target="_blank" rel="noopener">烹饪资料</a></footer></main>
 <dialog><button id="prev" style="display:block;color:#27735b">← 返回上一级</button><button id="close" aria-label="关闭">×</button><img alt=""><h2></h2><div id="state"></div><dl></dl><div id="visual"></div><div id="related"></div><button id="mark"></button></dialog>
 <script>window.WX=(()=>{
@@ -294,7 +294,7 @@ function details(){
   }
  }
  if(r.slots)for(const [label,q,category,img,num] of r.slots){
-  const box=document.createElement('a');box.href='cooking.html?food='+encodeURIComponent(label)+'&grade='+q;box.className='slot '+q
+  const box=document.createElement('a');box.href='cooking.html#food='+encodeURIComponent(label)+'&grade='+q;box.className='slot '+q
   box.innerHTML='<img alt=""><b></b><small></small>';box.firstChild.src=icons[img]
   box.querySelector('b').textContent=({normal:'',purple:'紫色',gold:'金色'})[q]+label+' ×'+num
   box.lastChild.textContent=category?'同类可替换 · 图为示例':'指定食材'
@@ -540,7 +540,7 @@ btn.id='importAlbum';btn.innerHTML='<svg viewBox="0 0 24 24" width="23" height="
 $('.scene').append(btn)
 const dlg=document.createElement('dialog')
 dlg.id='reader'
-dlg.innerHTML='<div class="rh"><b>识别万象收藏</b><button aria-label="关闭" id="quitReader">×</button></div><div class="intro">游戏内打开万象收藏，使用默认分组，缓慢滚动。选完整 16:9 横屏截图或录屏，支持多选、粘贴和拖入。视频不上传，无需登录。<details id="guide"><summary>怎么录？查看演示</summary><div>① 打开万象收藏，保持默认分组和完整页头。<br>② 从顶部开始，每行停留约一秒，滚动时重叠一行。<br>③ 切换分页继续录制，最后导入同一个 MP4。<div class="sample"><div></div></div>④ 对照游戏数量。少了可继续添加截图，多了请取消误选。仅核对本次画面，数量相同也要检查条目。</div></details></div><div class="rh"><input type="file" hidden multiple accept="image/*,video/*" id="albumFiles"><button class="action" id="chooseAlbum">选择截图或录屏</button><button id="resetAlbum">清空本次</button></div><div role="status" id="scanState"></div><progress hidden max="1"></progress><div id="compareCounts"></div><div id="review"></div><div class="rh end"><span id="scanCount"></span><button class="action" id="applyAlbum" disabled>点亮所选</button></div>'
+dlg.innerHTML='<div class="rh"><b>识别万象收藏</b><button aria-label="关闭" id="quitReader">×</button></div><div class="intro">游戏内打开万象收藏，使用默认分组，缓慢滚动。选完整 16:9 横屏截图或录屏，支持多选、粘贴和拖入。截图和视频仅本机处理，不上传。手机长屏请用游戏原生 16:9 画面，保留完整页头和六列图标。<details id="guide"><summary>怎么录？查看演示</summary><div>① 打开万象收藏，保持默认分组和完整页头。<br>② 从顶部开始，每行停留约一秒，滚动时重叠一行。<br>③ 切换分页继续录制，最后导入同一个 MP4。<div class="sample"><div></div></div>④ 对照游戏数量。少了可继续添加截图，多了请取消误选。仅核对本次画面，数量相同也要检查条目。</div></details></div><div class="rh"><input type="file" hidden multiple accept="image/*,video/*" id="albumFiles"><button class="action" id="chooseAlbum">选择截图或录屏</button><button id="resetAlbum">清空本次</button></div><div role="status" id="scanState"></div><progress hidden max="1"></progress><div id="compareCounts"></div><div id="review"></div><div class="rh end"><span id="scanCount"></span><button class="action" id="applyAlbum" disabled>点亮所选</button></div>'
 const get=s=>dlg.querySelector(s),file=get('input'),status=get('#scanState'),review=get('#review'),bar=get('progress'),save=get('#applyAlbum'),pick=get('#chooseAlbum'),reset=get('#resetAlbum')
 let results=new Map(),run=0,busy=false,stop
 for(const r of rows.slice(0,24)){
@@ -720,6 +720,15 @@ btn.onclick=()=>{document.body.append(dlg);show();dlg.showModal()}
  .scene .searchBtn{font-size:2.2cqw}
  #total b{font-size:3.2cqw}#total,#importAlbum,#rights{font-size:2.3cqw}
 }
+.deskTools{position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(5px,1cqw,15px);z-index:2}
+.deskTools #importAlbum,.deskTools #huntNow{position:static;transform:none;display:flex;align-items:center;justify-content:center;padding:.62em .95em;white-space:nowrap;font-size:clamp(13px,1.38cqw,23px);height:2.85em;box-shadow:0 3px 0 #452e2180;border-radius:40px}
+#huntNow{background:#17694f;color:#fff9da;border:1px solid #e3dba477}
+#huntNow:hover{background:#1f8062}
+#huntNow:before{content:"✦";color:#ffdb69;margin-right:.4em}
+.deskTools #importAlbum svg{width:1.33em;height:1.33em}
+@media(max-aspect-ratio:1/1){.deskTools{bottom:15%}.deskTools #importAlbum,.deskTools #huntNow{font-size:clamp(12px,3.5vw,19px);padding:.62em .78em}}
+@media(min-aspect-ratio:1001/1000) and (max-width:680px){.deskTools #importAlbum,.deskTools #huntNow{font-size:2.05cqw;padding:.5em .65em}}
+@media(max-width:360px){#book[data-k=b] .dock button{padding:9px 5px;font-size:11.5px}}
 </style><script>(()=>{
 const {A,W,K,F,L,H,map,keys,get,snapshot,history:backup,change,linked,merge}=WX
 const el=(tag,text,cl)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;return e}
@@ -825,7 +834,7 @@ function center(){
  for(let r of list){let line=el('div',undefined,'hubRow');line.append(el('span',r.title+' · '+when(r.time)),button('恢复',()=>restore(r.data)));records.append(line)}
  if(!list.length)records.append(el('small','导入、恢复或手动保存后，这里会保留最近五份快照。'))
  const snap=el('div',undefined,'hubRow');snap.append(el('b','历史记录'),button('保存当前快照',()=>action('已保存。',()=>change(backup('手动保存')))))
- box.replaceChildren(box.firstChild,card,el('p','进度存在本浏览器。换设备前请导出，备份包括图鉴、已学配方、花园和三个沐雪季存档。'),controls,msg,winter,snap,records)
+ box.replaceChildren(box.firstChild,card,el('p','截图和录屏仅在本机识别，不上传、不保存原图或视频。进度和历史只存在当前浏览器。换设备前请导出备份，文件含四页个人记录，请勿公开分享。'),controls,msg,winter,snap,records)
  }
  try{paint()}catch{box.append(el('p','无法读取进度，请允许本站使用本地存储。'))}
  box.showModal()
@@ -835,14 +844,14 @@ function detailsExtra(r){
  const out=$('#related');out.replaceChildren()
  if(r.kind==='c'){
  let known=WX.view(K,{learned:[]}).learned?.includes(r.name)
- out.append(link((known?'已学会':'未登记学会')+' · 查看烹饪手册 ›','cooking.html?dish='+encodeURIComponent(r.name)))
+ out.append(link((known?'已学会':'未登记学会')+' · 查看烹饪手册 ›','cooking.html#dish='+encodeURIComponent(r.name)))
  }
- if(r.kind==='p'&&r.page===1&&map.targets.includes(r.name))out.append(link('查看培育路线 ›','flowers.html?flower='+encodeURIComponent(r.name)))
- if(r.food)out.append(link('查看食材用途 ›','cooking.html?food='+encodeURIComponent(r.food[0])+'&grade='+r.food[1]))
+ if(r.kind==='p'&&r.page===1&&map.targets.includes(r.name))out.append(link('查看培育路线 ›','flowers.html#flower='+encodeURIComponent(r.name)))
+ if(r.food)out.append(link('查看食材用途 ›','cooking.html#food='+encodeURIComponent(r.food[0])+'&grade='+r.food[1]))
  if(map.winter.includes(r.id))out.append(link('查看沐雪季星锚路线 ›','index.html'))
 }
 window.extraInfo=detailsExtra
-const item=byId.get(new URLSearchParams(location.search).get('item'))
+const item=byId.get(new URLSearchParams(location.hash.slice(1)||location.search).get('item'))
 if(item){selected=item;details();$('dialog').showModal();window.history.replaceState(null,'',location.pathname+location.hash)}
 window.addEventListener('storage',e=>{if([K,F].includes(e.key)&&$('dialog').open)details()})
 const qualities={3:'金',2:'紫',0:'白'}
@@ -925,6 +934,19 @@ function plan(){
  bar.append(status,button('重置',()=>{for(let f of Object.values(controls))f.selectedIndex=0;ending.checked=false;next.selectedIndex=0;refresh()}),exp)
  box.append(hint,filters,seasonRow,bar,el('div',undefined,'exports'),list);refresh();box.showModal()
 }
+const tools=el('div',undefined,'deskTools')
+const openHunt=button('缺失生物速查',()=>{location.hash='hunt'})
+openHunt.id='huntNow'
+tools.append(openHunt,$('#importAlbum'))
+$('.scene').append(tools)
+function direct(){
+ if(location.hash!=='#hunt')return
+ window.history.replaceState(null,'',location.pathname+'#b')
+ route()
+ if(!$('#hunt'))plan()
+}
+window.addEventListener('hashchange',direct)
+direct()
 $('#huntOpen').onclick=()=>{$('#menu').hidden=true;plan()}
 })()
 </script></body></html>
