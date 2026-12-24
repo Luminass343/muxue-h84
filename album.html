@@ -99,7 +99,7 @@ header small{display:block;opacity:.8}
 #tabs button[aria-pressed=true]{color:#554125;background:#ffda6b;border-radius:50%}
 #finder{position:absolute;right:2%;background:#fffbea;border:3px solid #e5bb51;padding:4px;border-radius:45px;max-width:96%}
 #finder input{background:transparent;border:none;width:min(65vw,390px)}
-#list{height:100dvh;width:93%;max-width:none;margin:0 3.5%;overflow-y:auto;padding:0 5% 125px 2.8%;scrollbar-color:#faf6df #73553111;scrollbar-width:thin}
+#list{height:100dvh;width:93%;max-width:none;margin:0 3.5%;overflow-y:auto;padding:0 5% 18px 2.8%;scrollbar-color:#faf6df #73553111;scrollbar-width:thin}
 #book{padding:0;position:relative;height:100dvh;overflow:hidden;padding-top:clamp(90px,6.4vw,160px)}
 #list{height:100%}
 #list summary{position:relative;list-style:none;margin:0 0 2.7vw 3.2vw;padding:4px 0 .6vw;border-bottom:clamp(3px,.22vw,6px) dotted #948b76;font-size:clamp(16px,1.32vw,32px);color:#978b73}
@@ -113,12 +113,17 @@ summary i:after{content:'';position:absolute;bottom:-3px;left:0;right:0;border:3
 .item{font-size:clamp(14px,1.32vw,32px)}
 .base{max-width:none;width:78%;margin-bottom:.85vw}
 .item img{top:-10%}
-.dock{position:fixed;bottom:4%;left:6%;right:6%;justify-content:space-between;pointer-events:none;z-index:3}
-.dock button{padding:.7em 1.7em;pointer-events:auto;font-size:clamp(15px,1.3vw,30px)}
+#book{--bar:clamp(52px,4.25vw,76px);--safe:env(safe-area-inset-bottom,0px);padding-bottom:calc(var(--bar) + var(--safe))}
+#book .dock{position:absolute;bottom:0;left:0;right:0;height:calc(var(--bar) + var(--safe));padding:0 3% var(--safe);gap:clamp(6px,1vw,18px);justify-content:center;border-top:1px solid #86744930;background:#faf8eaf7;z-index:3}
+#book .dock button{padding:0 1.45em;line-height:1;height:calc(var(--bar) - 14px);font-size:clamp(14px,1.1vw,21px);white-space:nowrap}
+#book .dock #huntOpen{background:#d9ecde;color:#175945}
+#book .dock button:hover{filter:brightness(.93)}
+#book .dock #options:after{content:'▴';margin-left:.55em}
+#book .dock #options[aria-expanded=true]:after{content:'▾'}
 .dock #quick{background:var(--accent);color:white}
 .editing .dock #quick{background:#af522c}
 .editing .item[aria-pressed=true] .base:after{content:'✓';position:absolute;bottom:0;right:0;color:white;background:#288b69;border-radius:100%;width:1.6em}
-#menu{position:fixed;bottom:calc(4% + 4.2em);right:6%;z-index:5;flex-direction:column;background:#fffbe8;padding:15px;border-radius:22px;box-shadow:0 6px 32px #41261733}
+#menu{position:fixed;bottom:calc(var(--bar) + var(--safe) + 6px);left:50%;transform:translateX(-50%);max-height:calc(100dvh - var(--bar) - var(--safe) - 12px);width:max-content;max-width:96vw;overflow-y:auto;z-index:5;flex-direction:column;background:#fffbe8;padding:15px;border-radius:22px;box-shadow:0 6px 32px #41261733}
 #menu>*{padding:7px 16px;max-width:75vw}
 #menu>*:hover{background:#fce6ab;border-radius:22px}
 #book footer{margin-top:38px}
@@ -128,6 +133,9 @@ summary i:after{content:'';position:absolute;bottom:-3px;left:0;right:0;border:3
 @media(min-width:660px) and (max-width:850px){.grid{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:659px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){#menu select{max-width:80vw}}
+
+@media(max-width:640px){#book .dock button{padding:0 .85em;font-size:clamp(12px,3.4vw,15px)}}
+@media(max-height:480px){#book{--bar:44px}#book .dock button{height:34px}}
 
 #rights{position:absolute;right:2.5%;bottom:3.5%;z-index:2;color:#fffbe6;font-size:clamp(13px,1.08cqw,18px)}
 #rights summary{display:block;list-style:none;font-size:inherit;margin:0 0 0 auto;padding:.55em 1em;border:1px solid #fff5;border-radius:50px;background:#382e28eb;width:max-content}
@@ -160,7 +168,7 @@ summary i:after{content:'';position:absolute;bottom:-3px;left:0;right:0;border:3
 <svg class="sprigs" viewBox="0 0 180 320" fill="currentColor"><use href="#bud" transform="translate(92 63) rotate(23) scale(.65)"/><use href="#bud" transform="translate(140 135) rotate(32) scale(.85)"/><use href="#bud" transform="translate(50 176) rotate(-16) scale(1.1)"/><path d="M44 300Q-2 194 33 211C88 238 83 334 44 300M93 319Q68 247 131 207C163 186 116 307 93 319M86 96Q79 98 85 82L92 59L98 59Q96 92 86 96M105 163Q103 153 138 128L143 132Q112 173 105 163M39 207Q55 193 45 166L55 169Q63 212 39 207"/></svg>
 </div>
 <header><b></b><nav id="tabs"></nav><div class="actions"><button id="find" aria-label="搜索图鉴"></button><button id="back" aria-label="返回目录">⬅</button></div><div id="finder" hidden><input type="search" placeholder="点击输入" aria-label="搜索藏品"><button aria-label="关闭搜索">×</button></div></header>
-<div class="dock"><button id="quick">快速点亮</button><button id="huntOpen" hidden>缺失生物速查</button><button id="options">分组 / 默认顺序　▴</button></div>
+<div class="dock"><button id="quick">快速点亮</button><button id="huntOpen" hidden>缺失生物速查</button><button id="options" aria-expanded="false" aria-controls="menu">分组筛选</button></div>
 <div id="menu" hidden><select aria-label="分类"></select><button id="missing">只看未收集</button><button id="motion">暂停动效</button><a id="tool"></a></div><div id="list"></div><footer>玩家自制 · 非官方 · 进度保存在本浏览器 · <a href="https://github.com/Luminass343/muxue-h84/issues" target="_blank" rel="noopener noreferrer">纠错与权利反馈</a> · 资料参考 <a href="https://xbgd.pid.im/" target="_blank" rel="noopener">星布谷星笺</a> · <a href="https://wiki.biligame.com/xbgd/图鉴/烹饪" target="_blank" rel="noopener">烹饪资料</a></footer></main>
 <dialog><button id="prev" style="display:block;color:#27735b">← 返回上一级</button><button id="close" aria-label="关闭">×</button><img alt=""><h2></h2><div id="state"></div><dl></dl><div id="visual"></div><div id="related"></div><button id="mark"></button></dialog>
 <script>window.WX=(()=>{
@@ -239,6 +247,10 @@ try{stopped=(localStorage.getItem('h84-motion')|| (stopped?'off':'on'))==='off'}
 function motion(){$('.folio').classList.toggle('stop',stopped||document.hidden);$('#motion').textContent=stopped?'开启动效':'暂停动效'}
 $('#motion').onclick=()=>{stopped=!stopped;try{localStorage.setItem('h84-motion',stopped?'off':'on')}catch{}motion()}
 document.addEventListener('visibilitychange',motion);motion()
+
+new MutationObserver(()=>$('#options').setAttribute('aria-expanded',String(!$('#menu').hidden))).observe($('#menu'),{attributes:true,attributeFilter:['hidden']})
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#options')||e.target.closest('#missing,#motion'))$('#menu').hidden=true})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden){$('#menu').hidden=true;$('#options').focus()}})
 
 function group(r){return kind==='all'?kinds[r.kind][0]+' · '+r.group:r.section||r.group}
 const active=()=>rows.filter(r=>kind==='all'||r.kind===kind&&(!pages[kind]||r.page===page))
@@ -697,7 +709,6 @@ btn.onclick=()=>{document.body.append(dlg);show();dlg.showModal()}
 #review section{scroll-margin-top:4px}
 #reader:has(#review:not(:empty)) .intro{display:none}
 @media(max-width:640px){
- #book[data-k=b] .dock{gap:3px}#book[data-k=b] .dock button{font-size:clamp(12px,3.4vw,15px);padding:10px 7px}
  .hub{padding:0 11px 12px}.hubBar{font-size:18px}.hub button,.hub select{padding:7px 10px;font-size:14px}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.huntList{grid-template-columns:1fr}
  .hubRow{gap:5px}.hubRow select{max-width:49%}.totals{gap:5px}
@@ -727,9 +738,7 @@ btn.onclick=()=>{document.body.append(dlg);show();dlg.showModal()}
 #huntNow:before{content:"✦";color:#ffdb69;margin-right:.4em}
 .deskTools #importAlbum svg{width:1.33em;height:1.33em}
 @media(max-aspect-ratio:1/1){.deskTools{bottom:15%}.deskTools #importAlbum,.deskTools #huntNow{font-size:clamp(12px,3.5vw,19px);padding:.62em .78em}}
-@media(min-aspect-ratio:1001/1000) and (max-width:680px){.deskTools #importAlbum,.deskTools #huntNow{font-size:2.05cqw;padding:.5em .65em}}
-@media(max-width:360px){#book[data-k=b] .dock button{padding:9px 5px;font-size:11.5px}}
-</style><script>(()=>{
+@media(min-aspect-ratio:1001/1000) and (max-width:680px){.deskTools #importAlbum,.deskTools #huntNow{font-size:2.05cqw;padding:.5em .65em}}</style><script>(()=>{
 const {A,W,K,F,L,H,map,keys,get,snapshot,history:backup,change,linked,merge}=WX
 const el=(tag,text,cl)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;return e}
 const button=(name,action,cl)=>{const b=el('button',name,cl);b.onclick=action;return b}
