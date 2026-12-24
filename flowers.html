@@ -351,6 +351,10 @@ dialog{width:min(480px,95%);margin:auto;max-height:88dvh;color:var(--ink)}dialog
  #branchList.branches>.hint{padding:1px 0}
  #familyHead h2{font-size:16px}
 }
+
+#results .yieldReport{background:#eef6ea;color:#265c45;font-weight:400;padding:9px 11px;border-radius:12px;line-height:1.65;margin-bottom:8px}
+#results .yieldReport .hint{margin-top:3px}
+#metrics>div:last-child strong{color:#21704d}
 </style>
 <style>*{caret-color:transparent!important}
 button,a,summary,label,.scene{-webkit-user-select:none;user-select:none}
@@ -465,14 +469,14 @@ sync()
 </div>
 <div class="line controls"><div id="views" class="tabs"></div><div class="tools"><button id="rerun" onclick="editing=false;change(()=>{})">重新排阵</button><select id="mode" aria-label="优化目标"><option value="yield">优先产量</option><option value="checks">最多判定</option><option value="keep">少挪动花</option></select></div></div>
 <div id="workspace"><div id="stage">
-<div id="zoomBar" class="tools"><button onclick="displayToggle(0)" id="coord">坐标</button><button id="counts" onclick="displayToggle(1)" title="显示每株花发起的目标判定，橙色为副产物">判定数</button><button aria-label="缩小" onclick="scaleBy(.8)">−</button><button id="ratio" onclick="zoom=1;scaleBy(1)">100%</button><button aria-label="放大" onclick="scaleBy(1.25)">＋</button><button id="wide" onclick="wide()">全屏</button><button onclick="png()">存图</button></div>
+<div id="zoomBar" class="tools"><button onclick="displayToggle(0)" id="coord">坐标</button><button id="counts" onclick="displayToggle(1)" title="显示每株花的理论目标判定，橙色为副产物">判定数</button><button aria-label="缩小" onclick="scaleBy(.8)">−</button><button id="ratio" onclick="zoom=1;scaleBy(1)">100%</button><button aria-label="放大" onclick="scaleBy(1.25)">＋</button><button id="wide" onclick="wide()">全屏</button><button onclick="png()">存图</button></div>
 <div id="palette" class="tools"></div><div id="board"></div><div id="fixed" class="hint"></div>
 <div class="line legend"><div id="legend"></div><button class="link" id="clearBlocks" onclick="change(()=>s.blocks=[])" hidden>清除障碍</button></div>
 </div><div id="summary"><div id="metrics"></div>
 <div id="results"></div>
 <div class="line actions"><button id="undo" onclick="restore()">撤销上次修改</button><button class="primary" id="adopt" onclick="adopt()">设为当前阵型</button></div>
 </div></div></section></main>
-<footer>每日杂交上限　<span class="blue">蓝色 10</span>　<span class="purple">紫色 8</span>　<span class="gold">金色 6</span>　 ·　产量为模型估算</footer><style>
+<footer>模拟新色上限　<span class="blue">蓝色 10</span>　<span class="purple">紫色 8</span>　<span class="gold">金色 6</span>　 ·　产量为模型估算</footer><style>
 #fanCredit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font:600 13px/1.5 "Microsoft YaHei",sans-serif;color:var(--fanInk);padding:5px 10px;text-shadow:none}
 #fanCredit button,#fanCredit a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;box-shadow:none;border:0;padding:3px 4px;min-height:0}
 #fanInfo{position:fixed;inset:0;margin:auto;text-align:left;width:min(420px,92vw);max-height:80dvh;overflow:auto;color:#543f2b;background:#fffaec;border:3px solid #dfc99e;border-radius:22px;box-shadow:0 12px 48px #19242055;padding:22px;font:500 15px/1.65 "Microsoft YaHei",sans-serif;text-shadow:none}
@@ -515,10 +519,15 @@ function plan(s,recipes,countsOnly=false){
  let x=i%w+dx,y=Math.floor(i/w)+dy
  out.push(x<0||y<0||x>=w||y>=h?s.open?N+(x+1)+(y+1)*(w+2):-1:y*w+x)}
  return out})
- let p=Math.min(.95,s.rate/100*(1+[0,.1,.25,.35,.45][s.guest]+[0,.15,.25,.35,.5][s.npc]))
+ // Full watering is the observed baseline. Smaller counts are extrapolated.
+ const guest=s.guest||0,fullRate=s.fullRate??7.41,colorRate=s.colorRate??28.79
+ const p=fullRate/100*[1,1.1,1.25,1.35,1.45][guest]/1.45,upgrade=colorRate/100
+ const success=Array.from({length:9},(_,i)=>1-(1-p)**i)
+ const candidates=[]
+
  function evaluate(g,full=false,tie=false){
  const perCell=full?Array(N).fill(null):null
- let rolls=[],inactive=0,slots=new Map,checks=0,bad=0,blocked=0,changes=0,used={},by={},hits={},count=0
+ let actors=[],inactive=0,slots=new Map,checks=0,bad=0,blocked=0,changes=0,used={},by={},hits={},count=0
  for(let i=0;i<N;i++){
  let a=g[i]
  if(prior[i]!==a)changes++
@@ -536,7 +545,17 @@ function plan(s,recipes,countsOnly=false){
  }
  if(!free.length){blocked++;continue}
  if(!hitsHere.length){inactive++;continue}
- if(full)for(let t of hitsHere)rolls.push([t,free])
+ if(full){
+  const neighbors=[],empty=[]
+  let orth=0
+  for(let j=0;j<8;j++){
+   const b=near[i][j]
+   if(b<0)continue
+   if(!g[b]){empty.push(b);if(j<4)orth++}
+   else if(pairs.has(key(a,g[b])))neighbors.push(b)
+  }
+  actors.push({i,neighbors,empty,orth,types:hitsHere})
+ }
  for(let t of hitsHere){if(want.has(t)){checks++;hits[t]=(hits[t]||0)+1}else bad++}
  let weight=-Math.log1p(-p/free.length)
  for(let j of free){
@@ -551,7 +570,7 @@ function plan(s,recipes,countsOnly=false){
  let factor=-Math.expm1(-v.sum)/v.sum,part={}
  if(j<N)available.push(j)
  for(let t in v.out){
- let x=v.out[t]*factor
+ let x=v.out[t]*factor*upgrade
  if(want.has(t))by[t]=(by[t]||0)+x
  else risk[t]=(risk[t]||0)+x
  part[q[t]]=(part[q[t]]||0)+x
@@ -571,37 +590,48 @@ function plan(s,recipes,countsOnly=false){
  if(keep)score-=changes*p*.34
  // Even the largest possible secondary score cannot outweigh one additional target.
  score+=Object.keys(hits).length*1e7
- let any=0,totals={},trials=0
- if(full&&rolls.length){
-  // Simulate a single destination per successful roll, equal competition for
-  // shared slots and a random order of winners within each quality cap.
-  let z=51399,random=()=>((z=Math.imul(z,1664525)+1013904223>>>0)/4294967296)
-  trials=Math.min(10000,Math.max(700,Math.floor(300000/rolls.length)))
-  let winners=[],seen=new Uint16Array(N+(w+2)*(h+2)),active=[]
-  let logMiss=Math.log1p(-p)
-  by={};chance={};expected=0
-  for(let j=0;j<trials;j++){
-   let amounts={gold:0,purple:0,blue:0},hit=false
-   active.length=0
-   for(let i=-1;(i+=1+Math.floor(Math.log(1-random())/logMiss))<rolls.length;){
-    let [t,free]=rolls[i],pos=free[Math.floor(random()*free.length)]
-    if(++seen[pos]===1){active.push(pos);winners[pos]=t}
-    else if(random()*seen[pos]<1)winners[pos]=t
-   }
-   for(let i=active.length-1;i>=0;i--){
-    let m=Math.floor(random()*(i+1)),pos=active[m];active[m]=active[i];seen[pos]=0
-    let t=winners[pos],k=q[t]
+ // Fast slot scoring above shortlists layouts. Simulate the finalists with both parents locked.
+ if(full){
+  const trials=actors.length?Math.min(18000,Math.max(1200,Math.floor(440000/actors.length))):0
+  let z=51399,random=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return (z>>>0)/4294967296}
+  const occupied=new Int32Array(N+(w+2)*(h+2)),opts=new Int32Array(8),totals={}
+  let any=0,copies=0,extra=0
+  by={};risk={};expected=0;chance={}
+  for(const a of actors)for(const t of a.types)if(!want.has(t))risk[t]=0
+  for(let day=1;day<=trials;day++){
+   const amounts={gold:0,purple:0,blue:0}
+   let hit=false
+   for(let left=actors.length;left;){
+    const index=Math.floor(random()*left),actor=actors[index]
+    actors[index]=actors[--left];actors[left]=actor
+    const {i,neighbors,empty,orth,types}=actor
+    if(occupied[i]===day)continue
+    let m=0
+    for(let j=0;j<neighbors.length;j++)if(occupied[neighbors[j]]!==day)opts[m++]=j
+    if(!m||random()>=success[m])continue
+    const choice=opts[Math.floor(random()*m)],t=types[choice],k=q[t]
+    let b=0
+    for(let j=0;j<empty.length;j++){
+     if(j===orth&&b)break
+     if(occupied[empty[j]]!==day)opts[b++]=empty[j]
+    }
+    if(!b)continue
+    occupied[opts[Math.floor(random()*b)]]=occupied[i]=occupied[neighbors[choice]]=day
+    if(random()>=upgrade){copies++;continue}
+    // Count only retained new colors. Do not silently turn excess colors into copies.
     if(amounts[k]>=caps[k])continue
     if(++amounts[k]===caps[k])chance[k]=(chance[k]||0)+1
     totals[k]=(totals[k]||0)+1
-    if(want.has(t)){hit=true;by[t]=(by[t]||0)+1;expected++}
+    if(want.has(t)){expected++;hit=true;by[t]=(by[t]||0)+1}
+    else{risk[t]++;extra++}
    }
    if(hit)any++
   }
-  for(let map of [by,totals,chance])for(let k in map)map[k]/=trials
-  any/=trials;expected/=trials
+  const divisor=trials||1
+  for(const map of [by,totals,chance,risk])for(const t in map)map[t]/=divisor
+  any/=divisor;expected/=divisor;copies/=divisor;extra/=divisor
+  return {perCell,inactive,any,totals,trials,w,h,open:s.open,grid:g,checks,bad,blocked,used,by,hits,expected,changes,available,count,chance,risk,slots:slots.size,p,upgrade,guest,fullRate,colorRate,copies,extra,children:expected+copies+extra}
  }
- if(full)return {perCell,inactive,any,totals,trials,w,h,open:s.open,grid:g,checks,bad,blocked,used,by,hits,expected,changes,available,count,chance,risk,slots:slots.size,p}
  return score
  }
  if(s.manual)return evaluate(s.manual,true);if(!total)return evaluate(grid,true)
@@ -671,6 +701,7 @@ function plan(s,recipes,countsOnly=false){
  if(value>=score){score=value;if(!swap){if(u)stock[u]++;if(g[a])stock[g[a]]--}}
  else{g[a]=u;g[b]=v}
  }
+ if(s.mode!=='checks')candidates.push(g.slice())
  if(score>top){top=score;best=g}
  }
  // In checks mode each plant only depends on its immediate neighbours.
@@ -912,7 +943,16 @@ function plan(s,recipes,countsOnly=false){
   if(evaluate(candidate)>=top)best=candidate
  }
 
- return evaluate(best,true)
+ let winner=evaluate(best,true)
+ if(candidates.length){
+  const rank=r=>Object.keys(r.hits).length*1e7+r.expected-r.bad*p*(s.strict?1000:.03)-(keep?r.changes*p*.34:0)
+  for(const candidate of candidates){
+   if(candidate.every((v,i)=>v===winner.grid[i]))continue
+   const r=evaluate(candidate,true)
+   if(rank(r)>rank(winner))winner=r
+  }
+ }
+ return winner
 }
 
 
@@ -921,9 +961,23 @@ function plan(s,recipes,countsOnly=false){
 const $=id=>document.getElementById(id),box=$('box'),image=n=>'<img alt="'+n+'" src="'+icons[n]+'">',quality={gold:'金色',purple:'紫色',blue:'蓝色'},key='garden-planner-local-v1'
 const names=[...new Set(recipes.flatMap(r=>r.slice(0,3)))],recipe=Object.fromEntries(recipes.map(r=>[r[0],r]))
 recipes.sort((a,b)=>Object.keys(quality).indexOf(a[3])-Object.keys(quality).indexOf(b[3]))
-const fresh=()=>({targets:[],stock:{},locks:{},auto:true,w:6,h:6,open:false,blocks:[],mode:'yield',strict:false,guest:0,npc:0,rate:8,current:null,result:null})
+const fresh=()=>({targets:[],stock:{},locks:{},auto:true,w:6,h:6,open:false,blocks:[],mode:'yield',strict:false,guest:0,npc:0,rate:8,fullRate:7.41,colorRate:28.79,current:null,result:null})
 let s=fresh(),prev=null,filter='',chosenOnly=false,view='new',editing=false,timer,job=0,worker,toastTimer,busy=false
-try{let saved=JSON.parse(localStorage.getItem(key));if(saved){s=saved.s;prev=saved.prev}}catch{}
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved){s=restoreWater(saved.s);prev=restoreWater(saved.prev)}}catch{}
+// Keep npc at zero for compatibility with older save readers.
+function restoreWater(state){
+ if(!state)return state
+ state.npc=0
+ for(const k of ['fullRate','colorRate'])if(!Number.isFinite(state[k])||state[k]<=0||state[k]>100)state[k]=fresh()[k]
+ for(const field of ['current','result']){
+  const r=state[field]
+  if(!r)continue
+  const targets=r.targets||state.targets,stock=r.stock||state.stock
+  const updated=plan({...state,targets,stock,auto:false,w:r.w,h:r.h,open:r.open,manual:r.grid},recipes)
+  state[field]={...r,...updated}
+ }
+ return state
+}
 function save(){
  try{localStorage.setItem(key,JSON.stringify({s,prev}));$('saved').textContent='✓ 已存本机'}catch{$('saved').textContent='未保存，请导出'}
 }
@@ -1153,7 +1207,7 @@ function render(){
  let mark=diff&&a!==n?(a&&a!=='#'?(n&&n!=='#'?'换':'−'):(n&&n!=='#'?'+':'')):''
  let title='第'+(y+1)+'行 第'+(x+1)+'列 · '+(mark?(a||'空地')+' → ':'')+(n==='#'?'障碍':n||'空地')
  let detail=n&&n!=='#'?info[i]:null
- if(detail)title+=detail.blocked?' · 受阻，周围没有出苗空位':' · 目标判定 '+detail.target+' 次'+(detail.extra?' · 副产物判定 '+detail.extra+' 次':'')
+ if(detail)title+=detail.blocked?' · 受阻，周围没有出苗空位':' · 理论目标判定 '+detail.target+' 次'+(detail.extra?' · 副产物判定 '+detail.extra+' 次':'')
  let editable=view==='new'&&(editing||manualMode&&n!=='#'),tag=editable?'button':'div'
  let action=editing?'if(!event.detail)cell('+i+')':'if(!event.detail||pen===null)editPlant('+i+')'
  cells+='<'+tag+' data-i="'+i+'" data-x="'+x+'" data-y="'+y+'" class="cell '+(view==='new'&&i in s.locks?'pinned ':'')+(mark?'change ':'')+(n==='#'?'block':!n&&x<r.w&&y<r.h&&r.available.includes(i)?'free':'')+'" title="'+title+'" aria-label="'+title+'" '+(editable?'onclick="'+action+'"':'role="img"')+'>'+(detail?image(n)+cellNumbers(detail):'')+(mark?'<em>'+mark+'</em>':'')+'</'+tag+'>'
@@ -1163,13 +1217,15 @@ function render(){
  }
  setupStage(r,idle);$('board').scrollTo(...scroll)
  $('legend').innerHTML=editing?'点按或拖动格子涂抹，再涂一次可擦除':manualMode?'点格子摆放或移走库存中的花':diff?'需调整 '+removed+' 格　＋新增　−移走　换 替换':(idle?'':r.h+' 行 × '+r.w+' 列　')+'<i class="sample"></i> 出苗空位'+(view==='old'?' · 采纳时的记录':s.open?' · 外围开放':' · 外围封闭')
- $('metrics').innerHTML=['已摆株数','目标判定','出苗空位','预计日产'].map((t,i)=>'<div><strong>'+(idle?'—':[r.count,r.checks,r.slots,r.expected.toFixed(2)][i])+'</strong>'+t+'</div>').join('')
+ $('metrics').innerHTML=['已摆株数','理论判定','优先空位','目标花/天'].map((t,i)=>'<div><strong>'+(idle?'—':[r.count,r.checks,r.slots,daily(r.expected)][i])+'</strong>'+t+'</div>').join('')
  let out=''
  if(r&&!idle){
  let targets=view==='old'?r.targets:s.targets
+ if(r.trials)out+='<div class="yieldReport"><b>每日估算 · 好友帮浇 '+r.guest+' 次</b><br>共出苗约 '+daily(r.children)+' 株，含目标花 '+daily(r.expected)+' 株、亲本复制 '+daily(r.copies)+' 株'+(r.bad?'、其他新色 '+daily(r.extra)+' 株':'')+'。<div class="hint">玩家模型，仅供比较。'+(r.guest<4?'未满 4 次，按比例推算。':'')+(r.fullRate!==7.41||r.colorRate!==28.79?'已用自定义概率。':'')+'</div></div>'
+ if(s.mode==='checks')out+='<div class="warn">理论判定按相邻亲本计数。出苗后双亲会锁定，实际尝试次数可能更少。</div>'
  for(let t of targets){
  let [,a,b,k]=recipe[t],missing=[...new Set([a,b])].map(n=>[n,Math.max(0,(a===b?2:1)-(s.stock[n]||0))]).filter(x=>x[1])
- out+='<div>'+label(k,t)+'　'+(view==='old'?'':!s.stock[a]&&!s.stock[b]?'<span class="hint">填入亲本数量后排阵</span>':missing.length?'<span class="warn">✗ 缺 '+missing.map(([n,v])=>n+' × '+v).join('、')+'</span>':'')+((!missing.length||view==='old')?(r.hits[t]?'约 '+(r.by[t]||0).toFixed(2)+' 株 / 天':'<span class="warn">未排入，尝试增加空位、解锁花位或减少目标</span>'):'')+'<div class="hint">'+a+' × '+b+'　<button class="link" onclick="route(&quot;'+t+'&quot;)">培育路线 ›</button></div></div>'
+ out+='<div>'+label(k,t)+'　'+(view==='old'?'':!s.stock[a]&&!s.stock[b]?'<span class="hint">填入亲本数量后排阵</span>':missing.length?'<span class="warn">✗ 缺 '+missing.map(([n,v])=>n+' × '+v).join('、')+'</span>':'')+((!missing.length||view==='old')?(r.hits[t]?'约 '+daily(r.by[t]||0)+' 株 / 天':'<span class="warn">未排入，尝试增加空位、解锁花位或减少目标</span>'):'')+'<div class="hint">'+a+' × '+b+'　<button class="link" onclick="route(&quot;'+t+'&quot;)">培育路线 ›</button></div></div>'
  }
  if(r.count)out+='<div class="hint">用量　'+Object.entries(r.used).map(([n,c])=>n+' '+c+' 株').join(' · ')+'</div>'
  if(r.bad)out+='<div class="warn">可能串色　'+Object.keys(r.risk).join('、')+'</div>'
@@ -1190,18 +1246,21 @@ function openBox(type){
  if(type==='stock')html='<input style="width:100%" type="search" placeholder="搜索库存" oninput="filterStock(this.value)"><div id="inventory">'+names.map(n=>stockRow(n,true)).join('')+'</div>'
  if(type==='settings'){
  let check=(k,t)=>'<label class="line">'+t+'<input id="f'+k+'" type="checkbox" '+(s[k]?'checked':'')+'></label>'
- let num=(k,t,min,max)=>'<label class="line">'+t+'<input type="number" required id="f'+k+'" min="'+min+'" max="'+max+'" value="'+s[k]+'"></label>'
- html='<form onsubmit="applySettings(event)">'+check('strict','优先避免串色')+num('guest','好友帮浇次数（0–4）',0,4)+num('npc','友邻帮浇次数（0–4）',0,4)+num('rate','单次基础概率 %（模拟值）',1,50)+'<button class="primary">应用并重新计算</button></form>'
+ let num=(k,t,min,max)=>'<label class="line">'+t+'<input type="number" required step="'+(k==='guest'?1:0.01)+'" id="f'+k+'" min="'+min+'" max="'+max+'" value="'+s[k]+'"></label>'
+ html='<form onsubmit="applySettings(event)">'+check('strict','优先避免串色')+num('guest','好友帮浇次数（0–4）',0,4)+num('fullRate','好友 4 次时，每次配对出苗率 %',0.01,100)+num('colorRate','出苗后为新色的概率 %',0.01,100)+'<p class="hint">默认值来自玩家满浇样本。4 次直接用 7.41%，0～3 次按好友加成比例折算，升色率暂按各品质相同。</p><button type="button" onclick="resetRates()">恢复研究默认值</button>'+'<button class="primary">应用并重新计算</button></form>'
  }
  if(type==='backup')html='<button onclick="share()">复制阵型码</button> <button onclick="receive()">导入阵型码</button><p class="hint">只分享推荐图、目标和已摆数量，不含其他库存。导入将替换当前规划，可撤销。</p><p>每次修改都会保存在本机浏览器。换设备或清理缓存前请导出存档。</p><button onclick="downloadSave()">导出存档</button><p>从存档文件恢复，会替换当前数据，可撤销。</p><input type="file" accept=".json" onchange="loadSave(this.files[0])"><p><button onclick="resetAll()">清空本机花田</button></p>'
- if(type==='help')html='<p><b>① 选择花系和杂交分支</b><br>点产物只选这一种，右上角「＋」追加混种，「−」移除。点基础花填写库存。深绿框表示已选。路线图只在录入正数时显示已有株数。点「重新排阵」按现有设置生成新推荐，保留已采纳阵型和锁定格。最多判定模式会尝试多种排列，结果不保证全局最优。在「我的库存」里点「加入排阵」可以追加目标，支持跨花系混种。填入可用亲本数量，自交需要同色至少两株。库存里的 ✓ 表示数量够用。</p><p><b>② 查看推荐</b><br>「判定数」显示每株主动发起的目标判定次数，橙色加号为副产物判定。受阻花不能主动判定，仍可供邻株配对。小格子放大后显示数字。默认按库存估算尺寸，直接选行数和列数，或用快捷尺寸。点涂抹障碍后拖动可标记不可种的位置。选择少挪动花可尽量保留原来的花位。</p><p><b>③ 对照调整</b><br>在游戏中摆好后点「设为当前阵型」。花朵增减或褪色后手动改库存，切换到对照查看变化。普通查看不会改动花田。点击「手动摆花」后才可调花，手动修改会固定尺寸并锁定该格。手动摆花模式下选工具可连续操作。在对照图中点格子可查看具体变化。</p><p><b>估算依据</b><br>模型假定已浇水，八邻格配对，优先四向出苗，无空位才用斜角。每株按邻花分别判定，共用空位最多长一株。好友和友邻帮浇按比例加成。基础概率默认 8%，可修改。按同品质共享每日上限估算，含副产物。排阵时近似评分，结果模拟每次成功落入一个空位，同格随机保留一株，超出上限按随机顺序截取。实际出苗规则与概率待游戏内核实。</p><p>采用多组候选阵型和局部调整，优先提高总收益，个别目标可能没有分到花位。自动尺寸最大 24 × 24。仅统计本花田，不推算褪色。</p><p>配方参考 <a target="_blank" href="https://github.com/architect9331/MaaPetit/blob/v0.2.6/client/src/utils/flowerHybrid.ts">MaaPetit</a> 48 条常规配方，图片源自 <a target="_blank" href="https://wiki.biligame.com/xbgd/杂交">星布谷地 BWIKI</a>。</p>'
+ if(type==='help')html='<p><b>① 选择花系和杂交分支</b><br>点产物只选这一种，右上角「＋」追加混种，「−」移除。点基础花填写库存。深绿框表示已选。路线图只在录入正数时显示已有株数。点「重新排阵」按现有设置生成新推荐，保留已采纳阵型和锁定格。最多判定模式会尝试多种排列，结果不保证全局最优。在「我的库存」里点「加入排阵」可以追加目标，支持跨花系混种。填入可用亲本数量，自交需要同色至少两株。库存里的 ✓ 表示数量够用。</p><p><b>② 查看推荐</b><br>「判定数」显示每株可尝试的目标邻花数，橙色加号为副产物判定。受阻花不能主动判定，仍可供邻株配对。小格子放大后显示数字。默认按库存估算尺寸，直接选行数和列数，或用快捷尺寸。点涂抹障碍后拖动可标记不可种的位置。选择少挪动花可尽量保留原来的花位。</p><p><b>③ 对照调整</b><br>在游戏中摆好后点「设为当前阵型」。花朵增减或褪色后手动改库存，切换到对照查看变化。普通查看不会改动花田。点击「手动摆花」后才可调花，手动修改会固定尺寸并锁定该格。手动摆花模式下选工具可连续操作。在对照图中点格子可查看具体变化。</p><p><b>估算依据</b><br>成熟且已浇水的花按随机顺序尝试与八邻格内符合配方的花配对。成功出苗后锁定双亲，先找上下左右空位，没有才找斜角。出苗后再区分新色和亲本复制，复制也占空位。优先空位只统计开始时可选的格子。按本田同品质新色共享上限估算，超额新色不计入产量。上限与实际机制仍待验证。</p><p>满浇参数取自 <a href="https://github.com/kazari-qwp/petit-planet-flower-breeding/tree/504a349876787b706255f2e41abcc42ae394e74f" target="_blank" rel="noopener">12 月 24 日玩家研究</a>。好友帮浇 4 次时每个合格邻居出苗率 7.41%，出苗后升色率 28.79%。0～3 次分别按满浇出苗率乘以 1、1.1、1.25、1.35 后除以 1.45 推算。可在浇水与概率中调整。</p><p>优先产量先近似筛选阵型，再模拟比较目标花产量，个别目标可能没有分到花位。自动尺寸最大 24 × 24。仅统计本花田，不推算褪色。</p><p>配方参考 <a target="_blank" href="https://github.com/architect9331/MaaPetit/blob/v0.2.6/client/src/utils/flowerHybrid.ts">MaaPetit</a> 48 条常规配方，图片源自 <a target="_blank" href="https://wiki.biligame.com/xbgd/杂交">星布谷地 BWIKI</a>。</p>'
  $('body').innerHTML=html;box.showModal();box.scrollTop=0
 
 }
 function filterStock(q){for(let e of $('inventory').children)e.style.display=e.textContent.includes(q.trim())?'':'none'}
+function resetRates(){
+ $('ffullRate').value=7.41;$('fcolorRate').value=28.79
+}
 function applySettings(e){
  e.preventDefault();box.close();editing=false
- change(()=>{s.strict=$('fstrict').checked;for(let k of ['guest','npc','rate'])s[k]=+$('f'+k).value})
+ change(()=>{s.strict=$('fstrict').checked;for(let k of ['guest','fullRate','colorRate'])s[k]=+$('f'+k).value;restoreWater(s)})
 
 }
 function downloadSave(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...s,result:s.result?{w:s.result.w,h:s.result.h,grid:s.result.grid}:null})],{type:'application/json'}));a.download='花田存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -1212,7 +1271,8 @@ async function loadSave(file){
  let d=JSON.parse(await file.text()),a=fresh()
  const check=v=>{if(!v)throw Error()}
  for(let k of ['auto','open','strict']){check(typeof d[k]==='boolean');a[k]=d[k]}
- for(let [k,min,max] of [['w',3,24],['h',3,24],['rate',1,50],['guest',0,4],['npc',0,4]]){check(Number.isInteger(d[k])&&d[k]>=min&&d[k]<=max);a[k]=d[k]}
+ for(let [k,min,max] of [['w',3,24],['h',3,24],['rate',1,50],['guest',0,4]]){check(Number.isInteger(d[k])&&d[k]>=min&&d[k]<=max);a[k]=d[k]}
+ for(const k of ['fullRate','colorRate'])if(d[k]!==undefined){check(Number.isFinite(d[k])&&d[k]>0&&d[k]<=100);a[k]=d[k]}
  check(['yield','checks','keep'].includes(d.mode));a.mode=d.mode
  check(Array.isArray(d.targets)&&d.targets.every(t=>Object.hasOwn(recipe,t)&&typeof t==='string'));a.targets=[...new Set(d.targets)]
  check(Array.isArray(d.blocks)&&d.blocks.every(i=>Number.isInteger(i)&&i>=0&&i<a.w*a.h));a.blocks=d.blocks
@@ -1225,7 +1285,7 @@ async function loadSave(file){
  }
  if(d.current){
  let r=d.current;check([r.w,r.h].every(x=>Number.isInteger(x)&&x>=3&&x<=24)&&Array.isArray(r.grid)&&r.grid.length===r.w*r.h&&r.grid.every(x=>x===''||x==='#'||names.includes(x))&&Array.isArray(r.targets)&&r.targets.every(x=>typeof x==='string'&&Object.hasOwn(recipe,x)))
- a.current={...plan({...a,targets:r.targets,auto:false,w:r.w,h:r.h,manual:r.grid,open:!!r.open,rate:Math.max(1,Math.min(95,Number(r.p)*100||8)),guest:0,npc:0},recipes),targets:r.targets,stock:Object.fromEntries(names.map(n=>[n,Math.min(999,Math.max(0,Math.trunc(+r.stock?.[n]||0)))]))}
+ a.current={...plan({...a,targets:r.targets,auto:false,w:r.w,h:r.h,manual:r.grid,open:!!r.open},recipes),targets:r.targets,stock:Object.fromEntries(names.map(n=>[n,Math.min(999,Math.max(0,Math.trunc(+r.stock?.[n]||0)))]))}
  }
  if(d.result){
  let {w,h,grid}=d.result
@@ -1363,6 +1423,7 @@ function span(e){let [a,b]=e.touches;return Math.hypot(a.clientX-b.clientX,a.cli
 $('board').addEventListener('touchstart',e=>{if(e.touches.length===2&&!editing)distance=span(e)},{passive:true})
 $('board').addEventListener('touchmove',e=>{if(distance&&e.touches.length===2&&!editing){e.preventDefault();let d=span(e);scaleBy(d/distance);distance=d}},{passive:false})
 $('board').addEventListener('touchend',()=>distance=0)
+function daily(v){return v>0&&v<.05?'＜0.1':v.toFixed(1)}
 function summary(r,old,diff){
  let text=''
  if(diff){
@@ -1372,10 +1433,10 @@ function summary(r,old,diff){
    let a=old.used[n]||0,b=r.used[n]||0
    moved+=Math.min(a,b)-same;add+=Math.max(0,b-a);del+=Math.max(0,a-b)
   }
-  text+='<div class="comparison">新增 '+add+' 株　移走 '+del+' 株　挪动 '+moved+' 株<br>预计日产 '+old.expected.toFixed(2)+' → '+r.expected.toFixed(2)+' 株</div>'
+  text+='<div class="comparison">新增 '+add+' 株　移走 '+del+' 株　挪动 '+moved+' 株<br>目标花日产 '+daily(old.expected)+' → '+daily(r.expected)+' 株</div>'
  }
  if(r.trials){
-  text+='<div class="estimate">'+Object.entries(r.totals).map(([k,v])=>label(k,quality[k])+'　'+v.toFixed(2)+' / '+({blue:10,purple:8,gold:6}[k])+' 株　达上限约 '+((r.chance[k]||0)*100).toFixed(1)+'%').join('<br>')+'</div><details class="hint"><summary>至少出一株目标花约 '+(r.any*100).toFixed(1)+'% · 估算说明</summary>模拟 '+r.trials+' 次，单次概率按 '+(r.p*100).toFixed(2)+'%。同品质共享上限，含副产物。未在游戏内验证。</details>'
+  text+='<details class="hint"><summary>至少出一株目标花约 '+(r.any*100).toFixed(1)+'% · 查看估算</summary>模拟 '+r.trials+' 次。单次配对出苗率 '+(r.p*100).toFixed(2)+'%，出苗后升色率 '+r.colorRate+'%。同品质新色共享模拟上限，含副产物。<div class="estimate">'+Object.entries(r.totals).map(([k,v])=>label(k,quality[k])+'　'+daily(v)+' / '+({blue:10,purple:8,gold:6}[k])+' 株　达上限约 '+((r.chance[k]||0)*100).toFixed(1)+'%').join('<br>')+'</div></details>'
  }
  if(r.inactive)text+='<div class="warn">'+r.inactive+' 株没有可配对的邻花</div>'
  return text
@@ -1419,7 +1480,7 @@ async function png(){
 async function share(){
  if(!s.result||!s.result.count){alert('先生成推荐阵型');return}
  let {w,h,grid,used}=s.result
- let data={...fresh(),auto:false,w,h,open:s.open,targets:s.targets,stock:used,blocks:s.blocks,result:{w,h,grid},rate:s.rate,guest:s.guest,npc:s.npc}
+ let data={...fresh(),auto:false,w,h,open:s.open,targets:s.targets,stock:used,blocks:s.blocks,result:{w,h,grid},rate:s.rate,fullRate:s.fullRate,colorRate:s.colorRate,guest:s.guest,npc:0}
  let str='FL1-'+btoa(Array.from(new TextEncoder().encode(JSON.stringify(data)),v=>String.fromCharCode(v)).join(''))
  try{await navigator.clipboard.writeText(str);box.close();note('阵型码已复制')}catch{prompt('复制阵型码',str)}
 }
