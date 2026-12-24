@@ -369,7 +369,7 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 @media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
 @media(max-width:460px){.toolrail a,.toolrail span{padding:0 4px}.toolrail img,.toolrail svg{display:none}}
 @media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
-</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#eef9ed;--ink-tool:#21664d"><a href="album.html">万象收藏</a><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><span aria-current="page"><img src="flower.png" alt="">花朵杂交</span><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><style>
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#eef9ed;--ink-tool:#21664d"><div class="railItems"><a href="album.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff0be" stroke="#90582c" stroke-width="2" stroke-linejoin="round" d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3Z"/><path fill="none" stroke="#b27e41" stroke-width="1.6" d="M16 9v17M6 12l7 1m-7 3 7 1m-7 3 7 1"/><path fill="#d38938" d="m23 10 1.5 4 3 1-3 1.5-1.5 4-1.5-4-3-1.5 3-1Z"/></svg>万象收藏</a><a href="index.html"><img src="1.webp" alt="">沐雪季图鉴</a><span aria-current="page"><img src="flower.png" alt="">花朵杂交</span><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div></div><style>
 body{isolation:isolate;background:#f5f5e6}
 .folio{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--tone:#d2ad73;--mid:#dfc499;--wash:#efdbb9;--stamp:#d5ae66;background:linear-gradient(var(--wash) 60px,#f5f5e6 280px)}
 .folio.garden{--tone:#b0d783;--mid:#cbe4a3;--wash:#dcecbf;--stamp:#a8cc73}
@@ -383,12 +383,12 @@ body{isolation:isolate;background:#f5f5e6}
 @keyframes breeze{to{transform:translate(-432px,648px)}}
 .folio .sprigs{position:absolute;bottom:-25px;left:-24px;width:min(15vw,196px);color:var(--stamp);opacity:.24}
 .folio.stop *{animation-play-state:paused!important}
-body .toolrail{isolation:isolate;background:transparent;border:0;padding-top:5px;gap:0}
-.toolrail:before{content:"";position:absolute;background:#423a31;border-radius:48px;inset:5px auto 0;width:410px;z-index:-1}
-body .toolrail a,body .toolrail span{color:#fffae0;border-radius:32px}
+body .toolrail{background:transparent;border:0;padding:5px 52px 0;gap:0}
+.railItems{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:3px 5px;background:#423a31;border-radius:48px}
+body .toolrail a,body .toolrail span{box-sizing:border-box;color:#fffae0;border-radius:32px;padding-inline:clamp(8px,calc(9vw - 48px),20px);flex:1 0 auto}
 body .toolrail span{background:#ffda75;color:#553d20}
 body .toolrail a:hover{background:#ffffff20}
-body .toolrail a:focus-visible{outline-color:white}
+body .toolrail a:focus-visible{outline-color:white;outline-offset:-2px}
 #folioToggle{position:absolute;right:1.4%;top:7px;width:34px;height:34px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#423a31;color:#fff9da;cursor:pointer}
 #folioToggle:before{content:"";width:5px;height:13px;border-inline:4px solid}
 #folioToggle[aria-pressed=false]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid;margin-left:10px}
@@ -397,7 +397,22 @@ header{background:none}
 
 .folio.garden~header small{color:#325939}
 .folio~header h1{text-shadow:0 2px #fff9db88}
-@media(max-width:550px){body .toolrail{padding-right:36px}.toolrail:before{width:min(330px,calc(100% - 40px))}#folioToggle{right:3px;width:31px;height:31px;top:10px}}
+@media(max-width:640px){
+ body .toolrail{padding-inline:6px 44px}
+ body .toolrail a,body .toolrail span{padding-inline:clamp(4px,calc(12vw - 58px),13px);gap:4px}
+ body .toolrail img,body .toolrail svg{width:20px;height:20px}
+}
+@media(max-width:520px){
+ body .toolrail{padding-inline:4px 39px}
+ body .toolrail img,body .toolrail svg{display:none}
+ .railItems{width:min(100%,385px);padding-inline:4px}
+ body .toolrail a,body .toolrail span{padding-inline:0}
+ #folioToggle{right:3px;width:31px;height:31px;top:10px}}
+@media(max-width:350px){body .toolrail{font-size:clamp(11px,3.95vw,13px)}}
+@media(max-width:420px){
+ .folio.garden~header .land img{display:none}
+ .folio.garden~header .land img:first-of-type{display:block;left:auto!important;right:3%;top:4px;width:clamp(36px,12vw,50px)!important;margin:0}
+}
 </style>
 <div class="folio garden stop" aria-hidden="true">
 <svg class="swell" viewBox="0 0 1800 100" preserveAspectRatio="none"><path fill="var(--mid)" d="M0 0H1800V84q-150 32-300 0t-300 0t-300 0t-300 0t-300 0t-300 0Z"/></svg>
