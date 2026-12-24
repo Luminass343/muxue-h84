@@ -436,7 +436,29 @@ header{background:none}
  const linked=()=>get(L,get(W,empty()).slot)
  const ids=()=>new Set(get(A,[]))
  const name=id=>'item-'+id.slice(1)
+ // Only remove a recipe on unchecking its source if it was added by the album.
+ function withDishes(values){
+  if(!(A in values)&&!(K in values))return values
+  const lit=new Set(A in values?values[A]:get(A,[]))
+  const names=Object.keys(map.dish).filter(n=>lit.has(map.dish[n]))
+  const prev=K in values?values[K]:get(K)
+  if(!names.length&&!prev?.fromAlbum?.length&&!prev?.skipAlbum?.length)return values
+  const learned=new Set(prev?.learned||[])
+  const auto=new Set(prev?.fromAlbum||[]),skip=new Set(prev?.skipAlbum||[])
+  for(const n of auto)if(!lit.has(map.dish[n])){learned.delete(n);auto.delete(n)}
+  for(const n of skip)if(!lit.has(map.dish[n]))skip.delete(n)
+  for(const n of names)if(!learned.has(n)&&!skip.has(n)){learned.add(n);auto.add(n)}
+  const cook={level:0,tracking:true,...prev,learned:[...learned],fromAlbum:[...auto],skipAlbum:[...skip]}
+  return {...values,[K]:cook}
+ }
+ function saveKitchen(state){
+  const old=get(K,{}),s=new Set(state.learned),lit=ids()
+  const fromAlbum=(old.fromAlbum||[]).filter(n=>s.has(n))
+  const skipAlbum=Object.keys(map.dish).filter(n=>lit.has(map.dish[n])&&!s.has(n))
+  change({[K]:{...state,fromAlbum,skipAlbum}})
+ }
  function change(values){
+  values=withDishes(values)
   const before=new Map()
   try{for(const [k,v] of Object.entries(values)){
    const old=localStorage.getItem(k),next=v==null?null:JSON.stringify(v)
@@ -467,8 +489,8 @@ header{background:none}
   for(let id of map.winter)db.slots[slot].ids.includes(name(id))?s.add(id):s.delete(id)
   change({[A]:[...s],[L]:slot,[W]:db})
  }
- try{if(get(L)===null&&(get(A)||get(W)))merge()}catch{}
- return {map,A,W,K,F,L,H,keys,linked,get,view,ids,change,snapshot,history,album,merge,saveWinter,empty}
+ try{if(get(L)===null&&(get(A)||get(W)))merge();else if(get(A)?.length)change({[A]:get(A)})}catch{}
+ return {withDishes,saveKitchen,map,A,W,K,F,L,H,keys,linked,get,view,ids,change,snapshot,history,album,merge,saveWinter,empty}
 })()
 </script><script>
 (()=>{
