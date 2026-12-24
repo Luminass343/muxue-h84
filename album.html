@@ -332,13 +332,21 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 #reader progress{width:100%;accent-color:#287359}
 #review{overflow:auto;overscroll-behavior:contain;min-height:0}
 #review .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px}
-#review label{display:flex;align-items:center;gap:6px;border-radius:16px;background:#f7ead3;padding:4px;cursor:pointer}
-#review label:has(:checked){background:#e1efda}
+#review .reviewItem{display:flex;align-items:center;gap:6px;border-radius:16px;background:#f7ead3;padding:4px}
+#review .reviewItem:has(:checked){background:#e1efda}
 #review img{width:min(23vw,100px);height:auto;border-radius:9px}
 #review input{flex:none;width:19px;height:19px;accent-color:#287359}
 #reader .end{border-top:1px solid #dfca99;padding-top:10px;font-size:14px}
 #reader .action{white-space:nowrap}
 @media(max-height:490px){#reader{gap:4px;padding:8px 14px}#reader .intro:has(~ #review:not(:empty)){display:none}}
+
+#review .reviewItem button{display:flex;align-items:center;gap:4px;cursor:zoom-in;padding:0;border-radius:9px}
+#review .reviewItem label{flex:1;cursor:pointer;padding:9px 0}
+#albumCompare{width:min(610px,96vw);padding:16px;max-height:94dvh;overflow:auto}
+#albumCompare div{display:flex;gap:8px;margin:12px auto}
+#albumCompare figure{margin:0;flex:1;min-width:0;background:#f7ead3;padding:8px;border-radius:16px}
+#albumCompare img{width:100%;height:min(44vw,275px,48dvh);object-fit:contain;border-radius:10px}
+#albumCompare button{background:#287359;color:white;padding:9px 24px;border-radius:40px}
 </style><script>(()=>{
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
 canvas.width=960;canvas.height=540
@@ -422,7 +430,7 @@ function scan(source,emit){
  if(food&&color<90)continue
  if(peers<2&&(best<.52||margin<.04))continue
  let sure=peers>=2&&best>.43||best>.55&&margin>.11
- emit({r,best,margin,peers,x,y,color,sure},canvas)
+ emit({r,best,margin,peers,x,y,color,sure},source)
  }
 }
 
@@ -435,11 +443,12 @@ dlg.id='reader'
 dlg.innerHTML='<div class="rh"><b>识别万象收藏</b><button aria-label="关闭" id="quitReader">×</button></div><div class="intro">游戏内打开万象收藏，使用默认分组，缓慢滚动。选完整 16:9 横屏截图或录屏，支持多选、粘贴和拖入。仅在本机处理。</div><div class="rh"><input type="file" hidden multiple accept="image/*,video/*" id="albumFiles"><button class="action" id="chooseAlbum">选择截图或录屏</button><button id="resetAlbum">清空本次</button></div><div role="status" id="scanState"></div><progress hidden max="1"></progress><div id="review"></div><div class="rh end"><span id="scanCount"></span><button class="action" id="applyAlbum" disabled>点亮所选</button></div>'
 const get=s=>dlg.querySelector(s),file=get('input'),status=get('#scanState'),review=get('#review'),bar=get('progress'),save=get('#applyAlbum'),pick=get('#chooseAlbum'),reset=get('#resetAlbum')
 let results=new Map(),run=0,busy=false,stop
-const thumb=document.createElement('canvas');thumb.width=122;thumb.height=136
+const thumb=document.createElement('canvas');thumb.width=244;thumb.height=272
 function add(m,c){
  let prev=results.get(m.r.id)
  if(prev&&(Number(prev.sure)-Number(m.sure)||prev.best-m.best)>=0)return
- thumb.getContext('2d').drawImage(c,m.x-61,m.y-119,122,136,0,0,122,136)
+ const sx=(c.videoWidth||c.naturalWidth)/960,sy=(c.videoHeight||c.naturalHeight)/540
+ thumb.getContext('2d').drawImage(c,(m.x-61)*sx,(m.y-119)*sy,122*sx,136*sy,0,0,244,272)
  m.img=thumb.toDataURL('image/jpeg',.9);m.checked=prev?.edited?prev.checked:m.sure;m.edited=prev?.edited
  results.set(m.r.id,m)
 }
@@ -447,6 +456,18 @@ function update(){
  let n=[...results.values()].filter(m=>m.checked&&!saved.has(m.r.id)).length
  get('#scanCount').textContent=results.size?'识别 '+results.size+' 项 · 新增 '+n+' 项':'只合并所选，不取消已有记录'
  save.disabled=busy||!n
+}
+function compare(m){
+ const view=document.createElement('dialog')
+ view.id='albumCompare'
+ view.setAttribute('aria-labelledby','compareName')
+ view.innerHTML='<h2 id="compareName"></h2><div><figure><img alt="游戏截图"><figcaption>游戏截图</figcaption></figure><figure><img alt="图鉴参考"><figcaption>图鉴参考</figcaption></figure></div><button type="button">返回核对</button>'
+ view.firstChild.textContent=m.r.name
+ const images=view.querySelectorAll('img')
+ images[0].src=m.img;images[1].src=m.r.src
+ view.lastChild.onclick=()=>view.close()
+ view.onclose=()=>view.remove()
+ document.body.append(view);view.showModal()
 }
 function show(){
  read();review.replaceChildren()
@@ -458,11 +479,16 @@ function show(){
  let refresh=()=>{let n=items.filter(m=>m.checked||saved.has(m.r.id)).length;box.querySelector('b').textContent=name+' · '+n+' / '+items.length;box.querySelector('button').textContent=items.some(m=>m.checked&&!saved.has(m.r.id))?'取消本组':'勾选可信项';update()}
  box.querySelector('button').onclick=()=>{let all=!items.some(m=>m.checked&&!saved.has(m.r.id));items.forEach(m=>{m.checked=all&&m.sure;m.edited=true;m.cb.checked=m.checked||saved.has(m.r.id)});refresh()}
  for(let m of items){
- let label=document.createElement('label'),old=saved.has(m.r.id)
- label.innerHTML='<input type="checkbox"><img alt="截图"><img alt="图鉴"><span></span>'
+ let label=document.createElement('div'),old=saved.has(m.r.id)
+ label.className='reviewItem'
+ label.innerHTML='<input type="checkbox"><button type="button"><img alt="截图"><img alt="图鉴"></button><label></label>'
  let cb=m.cb=label.firstChild;cb.checked=m.checked||old;cb.disabled=old
+ cb.id='review-'+m.r.id;label.lastChild.htmlFor=cb.id
  cb.onchange=()=>{m.edited=true;m.checked=cb.checked;refresh()}
- label.children[1].src=m.img;label.children[2].src=m.r.src
+ const zoom=label.children[1]
+ zoom.setAttribute('aria-label','放大对照'+m.r.name)
+ zoom.onclick=()=>compare(m)
+ zoom.firstChild.src=m.img;zoom.lastChild.src=m.r.src
  label.lastChild.textContent=m.r.name+(old?' · 已有':m.sure?'':' · 待核对')
  box.lastChild.append(label)
  }
@@ -498,7 +524,7 @@ async function processFiles(files){
  }
  }catch{fail++}finally{if(video){el.removeAttribute('src');el.load()}URL.revokeObjectURL(url)}
  }
- if(token===run)finish((fail?fail+' 个文件比例不符或无法解码。':'')+(results.size?'左边是截图，右边是图鉴。请对照游戏数量，取消误选后再点亮。':'未找到已收集项，请用清晰的游戏图鉴原图或 MP4 录屏。'))
+ if(token===run)finish((fail?fail+' 个文件比例不符或无法解码。':'')+(results.size?'点图片放大对照，点名称或方框勾选。核对数量后再点亮。':'未找到已收集项，请用清晰的游戏图鉴原图或 MP4 录屏。'))
 }
 function finish(msg){
  run++;stop?.();busy=false;pick.disabled=false;reset.textContent='清空本次';review.hidden=false;bar.hidden=true;status.textContent=msg;show()
