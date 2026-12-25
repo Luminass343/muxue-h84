@@ -610,6 +610,9 @@ body .toolrail{padding-inline:110px}
  #wgPanel .wgRow strong{font-size:15px}
  #wgPanel .wgNote{margin:10px 0}
 }
+@media(max-height:600px){
+ #wgPanel #wgDone{position:sticky;bottom:6px;z-index:2;box-shadow:0 -10px 12px 10px #fffaf0,0 10px 12px 10px #fffaf0}
+}
 /*mobile-ux-patch*/html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,label,summary{touch-action:manipulation}@supports(min-height:100dvh){body{min-height:100dvh}}@media(max-width:660px){input:not([type=checkbox]):not([type=radio]),textarea{font-size:16px!important}}</style>
 <dialog id="wgPanel" data-view="flowers" aria-labelledby="wgHeading">
 <div class="wgHead">✦　花朵杂交 · 新手指引<button id="wgClose" type="button" aria-label="关闭新手指引">×</button></div>
