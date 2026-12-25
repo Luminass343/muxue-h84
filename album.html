@@ -339,13 +339,13 @@ body .toolrail{padding-inline:110px}
 </dialog>
 <script>;(()=>{const panel=document.getElementById("wgPanel"),page=panel.dataset.view,key="wanxiang.guide."+page+".v1";const trigger=document.createElement("button");trigger.id="wgLaunch";trigger.type="button";trigger.title="新手指引";trigger.textContent=page==="album"?"新手指引":"?";trigger.setAttribute("aria-label","新手指引");trigger.setAttribute("aria-haspopup","dialog");document.querySelector(page==="album"?".scene h1":".toolrail").append(trigger);function dismiss(){if(panel.close)panel.close();else panel.removeAttribute("open")}function show(){if(panel.hasAttribute("open"))return;if(panel.showModal)panel.showModal();else panel.setAttribute("open","");panel.scrollTop=0;try{localStorage.setItem(key,"1")}catch{}}trigger.onclick=show;for(const id of["wgDone","wgClose"])document.getElementById(id).onclick=dismiss;panel.addEventListener("click",e=>{if(e.target.closest("a"))return dismiss();if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()});window.addEventListener("hashchange",()=>{if(panel.hasAttribute("open"))dismiss()});let seen=false;try{seen=localStorage.getItem(key)==="1"}catch{seen=true}if(!seen&&!location.hash&&!/[?&](item|flower|food|dish)=/.test(location.search)&&!document.querySelector("dialog[open]"))show()})();
 </script>
-<style>#total{text-align:left;z-index:2;font-size:clamp(15px,1.35vw,24px);font-size:clamp(15px,1.35cqw,24px);color:#fff5bf}
-#total b{color:#ffdf77;font-size:clamp(20px,2.4vw,44px);font-size:clamp(20px,2.4cqw,44px)}
+<style>#total{text-align:left;z-index:2;font-size:clamp(15px,1.35cqw,24px);color:#fff5bf}
+#total b{color:#ffdf77;font-size:clamp(20px,2.4cqw,44px)}
 #total:hover b{background:#453328}
 .moreInfo{display:inline-block;color:#1b705b;margin:3px 4px 11px;padding:6px 13px;border-radius:18px;background:#e0efd8;font-size:14px}
 #visual .slot:hover{border-color:#ca832b}
 #visual .flower small{font-size:12px}
-.hub{width:min(660px,95vw);padding:0 20px 20px;text-align:left;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+.hub{width:min(660px,95vw);padding:0 20px 20px;text-align:left;max-height:90dvh;overscroll-behavior:contain}
 .hubBar,.hubRow,.totals{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:12px 0}
 .hubBar{position:sticky;top:0;z-index:2;background:#fffae9;padding:15px 0 10px;margin-top:0;border-bottom:2px dotted #dfcfa9;font-size:22px}
 .hub button,.hub select{background:#f5e9cb;color:#51432f;padding:8px 14px;font-size:15px;border-radius:20px;cursor:pointer}
@@ -363,6 +363,8 @@ body .toolrail{padding-inline:110px}
 .filters,.huntList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 .filters select{width:100%}
+.areaFilters{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:7px 10px;border:1px solid #dbc99e;border-radius:14px;background:#fff8e8}
+.areaFilters legend{padding:0 4px;font-size:14px}.areaFilters label{display:inline-flex;align-items:center;gap:4px;font-size:14px;cursor:pointer}.areaFilters input{accent-color:#21755e}
 .huntList strong{grid-column:1/-1;padding-top:10px}
 .huntList .huntCard{display:flex;align-items:center;text-align:left;gap:10px;background:#f8efd7;border-radius:16px;padding:8px}
 .huntCard img{width:24%;height:80px}
@@ -371,13 +373,13 @@ body .toolrail{padding-inline:110px}
 #reader #guide summary{display:block;color:#1f715d;font-size:14px;cursor:pointer;padding:4px 0}
 #guide summary:before{content:'▸ ';display:inline;background:none}
 #guide[open] summary:before{content:'▾ '}
-#guide>div{max-height:30vh;max-height:30dvh;overflow:auto}
+#guide>div{max-height:30dvh;overflow:auto}
 .sample{width:min(340px,95%);height:95px;overflow:hidden;margin:6px auto;border-radius:16px;background:#e8eed3}
 .sample div{display:grid;grid-template-columns:repeat(6,1fr);animation:exampleScroll 7s infinite}
 #reader .sample img{width:100%;height:46px;object-fit:contain}
 @keyframes exampleScroll{0%,25%{transform:translateY(0)}35%,55%{transform:translateY(-46px)}65%,95%{transform:translateY(-92px)}}
 @media(prefers-reduced-motion:reduce){.sample div{animation:none}}
-#compareCounts:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:4px;max-height:19vh;max-height:19dvh;overflow:auto;flex-shrink:0}
+#compareCounts:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:4px;max-height:19dvh;overflow:auto;flex-shrink:0}
 #reader #compareCounts button{text-align:left;padding:4px 8px;background:#e1efda;border-radius:10px;font-size:13px}
 #reader #compareCounts .verify{background:#ffe0ac;color:#88411c}
 #review section{scroll-margin-top:4px}
@@ -387,31 +389,258 @@ body .toolrail{padding-inline:110px}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.huntList{grid-template-columns:1fr}
  .hubRow{gap:5px}.hubRow select{max-width:49%}.totals{gap:5px}
  .hubRow span{max-width:72%}
- #reader #compareCounts:not(:empty){max-height:15vh;max-height:15dvh}
+ #reader #compareCounts:not(:empty){max-height:15dvh}
 }
-@media(max-height:490px){#reader .rh:first-child{font-size:16px}#reader:has(#review:not(:empty)) #scanState{display:none}#reader #compareCounts:not(:empty){max-height:12vh;max-height:12dvh}}
-.scene .top{z-index:3;gap:clamp(5px,.7vw,15px);gap:clamp(5px,.7cqw,15px)}
-.scene .top a{display:inline-flex;justify-content:center;align-items:center;gap:.25em;white-space:nowrap;font-size:clamp(13px,1.31vw,24px);font-size:clamp(13px,1.31cqw,24px);padding:.24em .9em .24em .45em;box-shadow:0 2px 0 #371c1738}
+@media(max-height:490px){#reader .rh:first-child{font-size:16px}#reader:has(#review:not(:empty)) #scanState{display:none}#reader #compareCounts:not(:empty){max-height:12dvh}}
+.scene .top{z-index:3;gap:clamp(5px,.7cqw,15px)}
+.scene .top a{display:inline-flex;justify-content:center;align-items:center;gap:.25em;white-space:nowrap;font-size:clamp(13px,1.31cqw,24px);padding:.24em .9em .24em .45em;box-shadow:0 2px 0 #371c1738}
 .scene .top img{height:2em;width:2em;object-fit:contain}
 @media(max-aspect-ratio:1/1){
- .scene .top{left:3%;right:3%;top:clamp(70px,11vh,112px);top:clamp(70px,11dvh,112px);justify-content:center}
+ .scene .top{left:3%;right:3%;top:clamp(70px,11dvh,112px);justify-content:center}
  .scene .top a{flex:1;font-size:clamp(12px,3.35vw,21px);padding:.38em .32em;gap:2px}
  .scene .top img{width:1.7em;height:1.7em}
- .scene .searchBtn{position:absolute;right:0;top:calc(3.5vh - clamp(70px,11vh,112px));top:calc(3.5dvh - clamp(70px,11dvh,112px));font-size:clamp(15px,4.4vw,24px)}
+ .scene .searchBtn{position:absolute;right:0;top:calc(3.5dvh - clamp(70px,11dvh,112px));font-size:clamp(15px,4.4vw,24px)}
 }
 @media(min-aspect-ratio:1001/1000) and (max-width:680px){
- .scene .top a{font-size:2.05vw;font-size:2.05cqw;padding:.3em .55em}
- .scene h1{font-size:2.6vw;font-size:2.6cqw}
- .scene .searchBtn{font-size:2.2vw;font-size:2.2cqw}
- #total b{font-size:3.2vw;font-size:3.2cqw}#total,#importAlbum,#rights{font-size:2.3vw;font-size:2.3cqw}
+ .scene .top a{font-size:2.05cqw;padding:.3em .55em}
+ .scene h1{font-size:2.6cqw}
+ .scene .searchBtn{font-size:2.2cqw}
+ #total b{font-size:3.2cqw}#total,#importAlbum,#rights{font-size:2.3cqw}
 }
-.deskTools{position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(5px,1vw,15px);gap:clamp(5px,1cqw,15px);z-index:2}
-.deskTools #importAlbum,.deskTools #huntNow{position:static;transform:none;display:flex;align-items:center;justify-content:center;padding:.62em .95em;white-space:nowrap;font-size:clamp(13px,1.38vw,23px);font-size:clamp(13px,1.38cqw,23px);height:2.85em;box-shadow:0 3px 0 #452e2180;border-radius:40px}
+.deskTools{position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(5px,1cqw,15px);z-index:2}
+.deskTools #importAlbum,.deskTools #huntNow{position:static;transform:none;display:flex;align-items:center;justify-content:center;padding:.62em .95em;white-space:nowrap;font-size:clamp(13px,1.38cqw,23px);height:2.85em;box-shadow:0 3px 0 #452e2180;border-radius:40px}
 #huntNow{background:#17694f;color:#fff9da;border:1px solid #e3dba477}
 #huntNow:hover{background:#1f8062}
 #huntNow:before{content:"✦";color:#ffdb69;margin-right:.4em}
 .deskTools #importAlbum svg{width:1.33em;height:1.33em}
 @media(max-aspect-ratio:1/1){.deskTools{bottom:15%}.deskTools #importAlbum,.deskTools #huntNow{font-size:clamp(12px,3.5vw,19px);padding:.62em .78em}}
-@media(min-aspect-ratio:1001/1000) and (max-width:680px){.deskTools #importAlbum,.deskTools #huntNow{font-size:2.05vw;font-size:2.05cqw;padding:.5em .65em}}/*mobile-ux-patch*/html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,label,summary{touch-action:manipulation}@supports(min-height:100dvh){body{min-height:100dvh}}@media(max-width:660px){input:not([type=checkbox]):not([type=radio]),textarea{font-size:16px!important}}</style><script>(()=>{const{A,W,K,F,L,H,map,keys,get,snapshot,history:backup,change,linked,merge}=WX;const el=(tag,text,cl)=>{let e=document.createElement(tag);if(text!==void 0)e.textContent=text;if(cl)e.className=cl;return e};const button=(name,action,cl)=>{const b=el("button",name,cl);b.onclick=action;return b};const link=(name,href)=>{let a=el("a",name,"moreInfo");a.href=href;return a};const desk=$(".top"),winter=desk.querySelector("a");for(const[url,title,icon]of[["index.html","沐雪季图鉴","雪丽旗鳉"],["flowers.html","花朵杂交","堇紫雏菊"],["cooking.html","烹饪手册","梦幻草莓奶蛋糕"]]){const a=url==="index.html"?winter:el("a");a.href=url;a.textContent=title;const r=rows.find(x=>x.name===icon);if(r){const i=el("img");i.alt="";i.src=r.src;a.prepend(i)}if(a!==winter)desk.insertBefore(a,$(".searchBtn"))}const when=n=>new Date(n).toLocaleString("zh-CN",{hour12:false});function download(blob,name){const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}function panel(id,name){const box=el("dialog",void 0,"hub");box.id=id;const bar=el("div",void 0,"hubBar"),close=button("×",()=>box.close());close.setAttribute("aria-label","关闭");bar.append(el("strong",name),close);box.append(bar);box.onclose=()=>box.remove();document.body.append(box);return box}function check(ok){if(!ok)throw Error("数据格式不匹配")}const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;function validate(data){check(data&&keys.every(k=>Object.hasOwn(data,k)));const album=data[A],winter2=data[W],garden=data[F],cook=data[K];if(album!==null)check(Array.isArray(album)&&album.every(id=>byId.has(id)));check(data[L]===null||int(data[L],2));if(winter2!==null){check(int(winter2.slot,2)&&Array.isArray(winter2.slots)&&winter2.slots.length===3);for(let s of winter2.slots){check(Array.isArray(s.ids)&&new Set(s.ids).size===s.ids.length&&s.ids.every(v=>map.winter.some(id=>"item-"+id.slice(1)===v)));check(typeof s.open==="boolean"&&(s.art===void 0||int(s.art,255))&&(!s.skipped||Array.isArray(s.skipped)&&s.skipped.every(n=>typeof n==="string")))}}if(cook!==null)check(Array.isArray(cook.learned)&&cook.learned.every(n=>map.recipes.includes(n))&&int(cook.level,9));if(cook){for(const k of["fromAlbum","skipAlbum"])if(k in cook)check(Array.isArray(cook[k])&&cook[k].every(n=>Object.hasOwn(map.dish,n)))}if(garden!==null){check(garden.s);for(let g of[garden.s,garden.prev].filter(Boolean)){const dims=o=>[o.w,o.h].every(v=>int(v,24)&&v>=3);const stock=o=>Object.entries(o).every(([k,v])=>Object.hasOwn(map.flower,k)&&int(v,999));check(dims(g)&&stock(g.stock)&&Array.isArray(g.targets)&&g.targets.every(t=>map.targets.includes(t)));check(["yield","checks","keep"].includes(g.mode)&&Array.isArray(g.blocks)&&g.blocks.every(i=>int(i,g.w*g.h-1)));check(Object.entries(g.locks||{}).every(([i,n])=>int(+i,g.w*g.h-1)&&(n===""||Object.hasOwn(map.flower,n))));for(let r of[g.current,g.result].filter(Boolean)){check(dims(r)&&Array.isArray(r.grid)&&r.grid.length===r.w*r.h&&r.grid.every(n=>n===""||n==="#"||Object.hasOwn(map.flower,n)));if(r.targets)check(Array.isArray(r.targets)&&r.targets.every(n=>map.targets.includes(n)));if(r.stock)check(stock(r.stock))}}}return Object.fromEntries(keys.map(k=>[k,data[k]]))}function parse(k,v){if(["__proto__","constructor","prototype"].includes(k)||/[<>&"'\\`]/.test(k)||typeof v==="string"&&/[<>&"'\\`]/.test(v))throw Error();return v}function center(){read();const box=panel("personal","我的收藏与存档"),msg=el("p","","message");msg.setAttribute("role","status");function action(title,f){try{f();read();render();paint();msg.textContent=title}catch{msg.textContent="操作失败，请检查存档格式和浏览器存储空间。"}}function restore(data){var _a,_b,_c;const safe=WX.withDishes(validate(data));if(!confirm("将恢复 "+(((_a=safe[A])==null?void 0:_a.length)||0)+" 项图鉴、"+(((_c=(_b=safe[K])==null?void 0:_b.learned)==null?void 0:_c.length)||0)+" 道已学配方、花园和沐雪季全部存档。当前进度会先保留一份，继续吗？"))return;action("已恢复四页进度。",()=>change({...backup("恢复前"),...safe}))}function paint(){const card=el("div",void 0,"totals");for(let k of["p","b","c"]){const list2=rows.filter(r=>r.kind===k),v=count(list2),b=button(kinds[k][0],()=>{box.close();location.hash=k});b.append(el("b",v+" / "+list2.length),el("small",Math.floor(100*v/list2.length)+"%"));card.append(b)}const file=el("input");file.type="file";file.hidden=true;file.accept=".json";file.id="restoreAll";file.onchange=async()=>{const f=file.files[0];file.value="";if(!f)return;try{check(f.size<6e6);let obj=JSON.parse(await f.text(),parse);check(obj.format==="wanxiang-1");restore(obj.data)}catch{msg.textContent="无法读取这份全站备份。原存档未改动。"}};const controls=el("div",void 0,"hubRow");controls.append(button("导出全站备份",()=>{try{const data=snapshot();validate(JSON.parse(JSON.stringify(data),parse));download(new Blob([JSON.stringify({format:"wanxiang-1",time:Date.now(),data})],{type:"application/json"}),"万象收藏_"+Date.now()+".json");msg.textContent="已生成备份，请保存下载的 JSON 文件。"}catch{msg.textContent="备份失败，请检查本机存档。"}},"primary"),button("导入备份",()=>file.click()),file);const slots=el("select");slots.setAttribute("aria-label","关联沐雪季存档");get(W,WX.empty()).slots.forEach((s,i)=>slots.add(new Option("存档 "+(i+1)+" · "+s.ids.length+"/48",i)));slots.value=linked();const winter2=el("div",void 0,"hubRow");winter2.append(el("b","关联沐雪季"),slots,button("切换并合并",()=>{const n=+slots.value;if(n===linked())return;if(confirm("将此图鉴与沐雪季存档 "+(n+1)+" 的已收集生物合并，之后双向同步。其他存档保持独立。"))action("已切换关联。",()=>merge(n,backup("关联切换前")))}));const records=el("div",void 0,"history");const list=get(H,[]),last=list.find(r=>{var _a;return((_a=r.added)==null?void 0:_a.length)&&!r.undone});if(last){const undo=last.added.filter(id=>saved.has(id));if(undo.length)records.append(button("撤销上次截图或录屏导入 · "+undo.length+" 项",()=>{if(!confirm("只撤销该次新增且仍点亮的 "+undo.length+" 项，保留其他记录。"))return;action("已撤销导入。",()=>{const s=WX.ids();undo.forEach(id=>s.delete(id));const b=backup("撤销导入前");for(let r of b[H])if(r.time===last.time)r.undone=true;WX.album(s,b)})},"primary"))}for(let r of list){let line=el("div",void 0,"hubRow");line.append(el("span",r.title+" · "+when(r.time)),button("恢复",()=>restore(r.data)));records.append(line)}if(!list.length)records.append(el("small","导入、恢复或手动保存后，这里会保留最近五份快照。"));const snap=el("div",void 0,"hubRow");snap.append(el("b","历史记录"),button("保存当前快照",()=>action("已保存。",()=>change(backup("手动保存")))));box.replaceChildren(box.firstChild,card,el("p","截图和录屏仅在本机识别，不上传、不保存原图或视频。进度和历史只存在当前浏览器。换设备前请导出备份，文件含四页个人记录，请勿公开分享。"),controls,msg,winter2,snap,records)}try{paint()}catch{box.append(el("p","无法读取进度，请允许本站使用本地存储。"))}box.showModal()}$("#total").onclick=center;function detailsExtra(r){var _a;const out=$("#related");out.replaceChildren();if(r.kind==="c"){let known=(_a=WX.view(K,{learned:[]}).learned)==null?void 0:_a.includes(r.name);out.append(link((known?"已学会":"未登记学会")+" · 查看烹饪手册 ›","cooking.html#dish="+encodeURIComponent(r.name)))}if(r.kind==="p"&&r.page===1&&map.targets.includes(r.name))out.append(link("查看培育路线 ›","flowers.html#flower="+encodeURIComponent(r.name)));if(r.food)out.append(link("查看食材用途 ›","cooking.html#food="+encodeURIComponent(r.food[0])+"&grade="+r.food[1]));if(map.winter.includes(r.id))out.append(link("查看沐雪季星锚路线 ›","index.html"))}window.extraInfo=detailsExtra;const item=byId.get(new URLSearchParams(location.hash.slice(1)||location.search).get("item"));if(item){selected=item;details();$("dialog").showModal();window.history.replaceState(null,"",location.pathname+location.hash)}window.addEventListener("storage",e=>{if([K,F].includes(e.key)&&$("dialog").open)details()});const qualities={3:"金",2:"紫",0:"白"};function plan(){const box=panel("hunt","缺失生物速查"),filters=el("div",void 0,"filters"),list=el("div",void 0,"huntList"),hint=el("p"),status=el("b");const bar=el("div",void 0,"hubRow");const controls={};for(const[k,opts]of Object.entries({type:["全部生物",...pages.b],area:["全部地区","禾夏","塔法","沐雪季星屿特产","星屿特产","全地区"],time:["不限时段","白天可捕","夜晚可捕","白天限定","夜晚限定","全天"],season:["不限季节","春季","夏季","秋季","冬季","全年","季节限定"],sky:["不限天气","晴天可捕","雨天可捕","雪天可捕","仅雨天","仅雪天"],color:["全部品质","金色","紫色","白色"]})){let f=controls[k]=el("select");f.setAttribute("aria-label",opts[0]);for(let v of opts)f.add(new Option(v,v));f.onchange=refresh;filters.append(f)}const ending=el("input");ending.type="checkbox";ending.onchange=refresh;const endLabel=el("label"," 只看当季最后机会");endLabel.prepend(ending);const next=el("select");next.setAttribute("aria-label","游戏下个季节");for(const s of["下季未选","春季","夏季","秋季","冬季"])next.add(new Option(s,s));next.onchange=refresh;const seasonRow=el("div",void 0,"hubRow");seasonRow.append(endLabel,next);const exp=button("生成速查图",async()=>{exp.disabled=true;try{const copy=matches.slice(),desc=Object.values(controls).filter(x=>x.selectedIndex).map(x=>x.value).join(" · ")+(ending.checked?" · 下季为"+next.value:"");const pack=24,can=el("canvas"),c=can.getContext("2d");let target=box.querySelector(".exports");target.replaceChildren();for(let offset=0;offset<copy.length;offset+=pack){const part=copy.slice(offset,offset+pack);can.width=1380;can.height=148+Math.ceil(part.length/2)*156;c.fillStyle="#f9f5e6";c.fillRect(0,0,can.width,can.height);c.fillStyle="#205945";c.font="bold 40px sans-serif";c.fillText("万象收藏  /  待捕生物   "+copy.length+" 种",32,57);c.font="26px sans-serif";c.fillText((desc||"全部地区与时段")+"    "+(offset/pack+1)+" / "+Math.ceil(copy.length/pack),32,103,1290);const images=await Promise.all(part.map(async r=>{const im=new Image;im.src=r.src;await im.decode();return im}));part.forEach((r,i)=>{const x=24+i%2*672,y=130+Math.floor(i/2)*156;c.fillStyle="#fffef6";c.fillRect(x,y,656,144);c.fillStyle={3:"#e5b539",2:"#af81c4",0:"#c1c4b5"}[r.q]||"#c1c4b5";c.fillRect(x,y,9,144);c.drawImage(images[i],x+16,y+14,116,116);c.fillStyle="#4d382b";c.font="bold 32px sans-serif";c.fillText((qualities[r.q]||"")+" · "+r.name,x+144,y+42,490);c.font="24px sans-serif";c.fillStyle=r.region.includes("塔法")?"#a4442c":"#296a58";c.fillText(r.region+" · "+r.habitat,x+144,y+84,492);c.fillStyle="#574631";c.fillText([r.time,r.weather,r.season].join(" · "),x+144,y+121,495)});const a=link("保存第 "+(offset/pack+1)+" 张",can.toDataURL());a.download="待捕生物-"+(offset/pack+1)+".png";target.append(a);if(copy.length<=pack)a.click()}if(copy.length>pack)target.prepend("已分成 "+Math.ceil(copy.length/pack)+" 张，点击保存 ")}catch{hint.textContent="生成失败，请缩小筛选范围再试。"}finally{exp.disabled=false}},"primary");let matches=[];function refresh(){read();list.replaceChildren();box.querySelector(".exports").replaceChildren();const{type,area,time,season,sky,color}=controls;hint.textContent="按游戏里实际时段、天气和季节选择。未联网读取游戏实况，星屿开放和活动期限请在游戏内确认。";const incomplete=ending.checked&&(![1,2,3,4].includes(season.selectedIndex)||!next.selectedIndex||next.value===season.value);if(incomplete)hint.textContent="请在季节栏选当前季节，再选择游戏中的下个季节。";matches=incomplete?[]:rows.filter(r=>r.kind==="b"&&!saved.has(r.id)).map(r=>({...r,...Object.fromEntries(r.info.map(([k,v])=>[{地区:"region",出没地点:"habitat",时段:"time",天气:"weather",季节:"season"}[k],v]))})).filter(r=>{if(type.selectedIndex&&type.selectedIndex-1!==r.page)return false;if(color.selectedIndex&&qualities[r.q]!==color.value[0])return false;if(area.selectedIndex&&!(r.region.includes(area.value)||area.selectedIndex<3&&r.region==="全地区"))return false;if(time.selectedIndex&&r.time!==time.value.slice(0,2)&&!(time.selectedIndex<=2&&r.time==="全天"))return false;if(sky.selectedIndex&&r.weather!==sky.value.replace("仅","").slice(0,2)&&!(sky.selectedIndex<=3&&r.weather==="任意天气"))return false;if(ending.checked&&(r.season==="全年"||r.season.includes(next.value)))return false;return!season.selectedIndex||(season.value==="季节限定"?r.season!=="全年":r.season==="全年"||r.season.includes(season.value))}).sort((a,b)=>b.q-a.q||["白天","夜晚","全天"].indexOf(a.time)-["白天","夜晚","全天"].indexOf(b.time));status.textContent="待捕 "+matches.length+" 种";exp.disabled=!matches.length;let last="";for(let r of matches){const group=qualities[r.q]+"色 · "+r.time;if(last!==group)list.append(el("strong",last=group));const b=button("",()=>{box.close();trail.length=0;selected=r;details();$("dialog").showModal();$("dialog").addEventListener("close",()=>{if(kind==="b"){document.body.append(box);box.showModal();const y=box.scrollTop;refresh();box.scrollTop=y}},{once:true})},"huntCard");const img=el("img");img.src=r.src;img.alt="";img.loading="lazy";const text=el("span");text.append(el("b",r.name),el("small",r.region+" · "+r.habitat),el("small",r.time+" · "+r.weather+" · "+r.season));b.append(img,text);list.append(b)}if(!matches.length&&!incomplete)list.append(el("strong","所选条件下没有待捕生物"))}bar.append(status,button("重置",()=>{for(let f of Object.values(controls))f.selectedIndex=0;ending.checked=false;next.selectedIndex=0;refresh()}),exp);box.append(hint,filters,seasonRow,bar,el("div",void 0,"exports"),list);refresh();box.showModal()}const tools=el("div",void 0,"deskTools");const openHunt=button("缺失生物速查",()=>{location.hash="hunt"});openHunt.id="huntNow";tools.append(openHunt,$("#importAlbum"));$(".scene").append(tools);function direct(){if(location.hash!=="#hunt")return;window.history.replaceState(null,"",location.pathname+"#b");route();if(!$("#hunt"))plan()}window.addEventListener("hashchange",direct);direct();$("#huntOpen").onclick=()=>{$("#menu").hidden=true;plan()}})();
-</script></body><script>/*sw-register*/if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="127.0.0.1"||location.hostname==="localhost")){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script></html>
-
+@media(min-aspect-ratio:1001/1000) and (max-width:680px){.deskTools #importAlbum,.deskTools #huntNow{font-size:2.05cqw;padding:.5em .65em}}
+</style><script>(()=>{
+const {A,W,K,F,L,H,map,keys,get,snapshot,history:backup,change,linked,merge}=WX
+const el=(tag,text,cl)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;return e}
+const button=(name,action,cl)=>{const b=el('button',name,cl);b.onclick=action;return b}
+const link=(name,href)=>{let a=el('a',name,'moreInfo');a.href=href;return a}
+const desk=$('.top'),winter=desk.querySelector('a')
+for(const [url,title,icon] of [['index.html','沐雪季图鉴','雪丽旗鳉'],['flowers.html','花朵杂交','堇紫雏菊'],['cooking.html','烹饪手册','梦幻草莓奶蛋糕']]){
+ const a=url==='index.html'?winter:el('a')
+ a.href=url;a.textContent=title
+ const r=rows.find(x=>x.name===icon)
+ if(r){const i=el('img');i.alt='';i.src=r.src;a.prepend(i)}
+ if(a!==winter)desk.insertBefore(a,$('.searchBtn'))
+}
+const when=n=>new Date(n).toLocaleString('zh-CN',{hour12:false})
+function download(blob,name){
+ const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function panel(id,name){
+ const box=el('dialog',undefined,'hub');box.id=id
+ const bar=el('div',undefined,'hubBar'),close=button('×',()=>box.close());close.setAttribute('aria-label','关闭')
+ bar.append(el('strong',name),close);box.append(bar)
+ box.onclose=()=>box.remove();document.body.append(box)
+ return box
+}
+function check(ok){if(!ok)throw Error('数据格式不匹配')}
+const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
+function validate(data){
+ check(data&&keys.every(k=>Object.hasOwn(data,k)))
+ const album=data[A],winter=data[W],garden=data[F],cook=data[K]
+ if(album!==null)check(Array.isArray(album)&&album.every(id=>byId.has(id)))
+ check(data[L]===null||int(data[L],2))
+ if(winter!==null){
+ check(int(winter.slot,2)&&Array.isArray(winter.slots)&&winter.slots.length===3)
+ for(let s of winter.slots){
+ check(Array.isArray(s.ids)&&new Set(s.ids).size===s.ids.length&&s.ids.every(v=>map.winter.some(id=>'item-'+id.slice(1)===v)))
+ check(typeof s.open==='boolean'&&(s.art===undefined||int(s.art,255))&&(!s.skipped||Array.isArray(s.skipped)&&s.skipped.every(n=>typeof n==='string')))
+ }}
+ if(cook!==null)check(Array.isArray(cook.learned)&&cook.learned.every(n=>map.recipes.includes(n))&&int(cook.level,9))
+ if(cook)for(const k of ['fromAlbum','skipAlbum'])if(k in cook)check(Array.isArray(cook[k])&&cook[k].every(n=>Object.hasOwn(map.dish,n)))
+ if(garden!==null){
+ check(garden.s)
+ for(let g of [garden.s,garden.prev].filter(Boolean)){
+ const dims=o=>[o.w,o.h].every(v=>int(v,24)&&v>=3)
+ const stock=o=>Object.entries(o).every(([k,v])=>Object.hasOwn(map.flower,k)&&int(v,999))
+ check(dims(g)&&stock(g.stock)&&Array.isArray(g.targets)&&g.targets.every(t=>map.targets.includes(t)))
+ check(['yield','checks','keep'].includes(g.mode)&&Array.isArray(g.blocks)&&g.blocks.every(i=>int(i,g.w*g.h-1)))
+ check(Object.entries(g.locks||{}).every(([i,n])=>int(+i,g.w*g.h-1)&&(n===''||Object.hasOwn(map.flower,n))))
+ for(let r of [g.current,g.result].filter(Boolean)){
+ check(dims(r)&&Array.isArray(r.grid)&&r.grid.length===r.w*r.h&&r.grid.every(n=>n===''||n==='#'||Object.hasOwn(map.flower,n)))
+ if(r.targets)check(Array.isArray(r.targets)&&r.targets.every(n=>map.targets.includes(n)))
+ if(r.stock)check(stock(r.stock))
+ }
+ }}
+ return Object.fromEntries(keys.map(k=>[k,data[k]]))
+}
+function parse(k,v){
+ if(['__proto__','constructor','prototype'].includes(k)||/[<>&"'\\`]/.test(k)||typeof v==='string'&&/[<>&"'\\`]/.test(v))throw Error()
+ return v
+}
+function center(){
+ read()
+ const box=panel('personal','我的收藏与存档'),msg=el('p','','message')
+ msg.setAttribute('role','status')
+ function action(title,f){try{f();read();render();paint();msg.textContent=title}catch{msg.textContent='操作失败，请检查存档格式和浏览器存储空间。'}}
+ function restore(data){
+ const safe=WX.withDishes(validate(data))
+ if(!confirm('将恢复 '+(safe[A]?.length||0)+' 项图鉴、'+(safe[K]?.learned?.length||0)+' 道已学配方、花园和沐雪季全部存档。当前进度会先保留一份，继续吗？'))return
+ action('已恢复四页进度。',()=>change({...backup('恢复前'),...safe}))
+ }
+ function paint(){
+ const card=el('div',undefined,'totals')
+ for(let k of ['p','b','c']){const list=rows.filter(r=>r.kind===k),v=count(list),b=button(kinds[k][0],()=>{box.close();location.hash=k});b.append(el('b',v+' / '+list.length),el('small',Math.floor(100*v/list.length)+'%'));card.append(b)}
+ const file=el('input');file.type='file';file.hidden=true;file.accept='.json';file.id='restoreAll'
+ file.onchange=async()=>{
+ const f=file.files[0];file.value='';if(!f)return
+ try{check(f.size<6000000);let obj=JSON.parse(await f.text(),parse);check(obj.format==='wanxiang-1');restore(obj.data)}
+ catch{msg.textContent='无法读取这份全站备份。原存档未改动。'}
+ }
+ const controls=el('div',undefined,'hubRow')
+ controls.append(button('导出全站备份',()=>{try{
+ const data=snapshot();validate(JSON.parse(JSON.stringify(data),parse))
+ download(new Blob([JSON.stringify({format:'wanxiang-1',time:Date.now(),data})],{type:'application/json'}),'万象收藏_'+Date.now()+'.json')
+ msg.textContent='已生成备份，请保存下载的 JSON 文件。'
+ }catch{msg.textContent='备份失败，请检查本机存档。'}},'primary'),button('导入备份',()=>file.click()),file)
+ const slots=el('select');slots.setAttribute('aria-label','关联沐雪季存档')
+ get(W,WX.empty()).slots.forEach((s,i)=>slots.add(new Option('存档 '+(i+1)+' · '+s.ids.length+'/48',i)))
+ slots.value=linked()
+ const winter=el('div',undefined,'hubRow')
+ winter.append(el('b','关联沐雪季'),slots,button('切换并合并',()=>{
+ const n=+slots.value;if(n===linked())return
+ if(confirm('将此图鉴与沐雪季存档 '+(n+1)+' 的已收集生物合并，之后双向同步。其他存档保持独立。'))action('已切换关联。',()=>merge(n,backup('关联切换前')))
+ }))
+ const records=el('div',undefined,'history')
+ const list=get(H,[]),last=list.find(r=>r.added?.length&&!r.undone)
+ if(last){
+ const undo=last.added.filter(id=>saved.has(id))
+ if(undo.length)records.append(button('撤销上次截图或录屏导入 · '+undo.length+' 项',()=>{
+ if(!confirm('只撤销该次新增且仍点亮的 '+undo.length+' 项，保留其他记录。'))return
+ action('已撤销导入。',()=>{
+ const s=WX.ids();undo.forEach(id=>s.delete(id));const b=backup('撤销导入前');for(let r of b[H])if(r.time===last.time)r.undone=true
+ WX.album(s,b)
+ })
+ },'primary'))}
+ for(let r of list){let line=el('div',undefined,'hubRow');line.append(el('span',r.title+' · '+when(r.time)),button('恢复',()=>restore(r.data)));records.append(line)}
+ if(!list.length)records.append(el('small','导入、恢复或手动保存后，这里会保留最近五份快照。'))
+ const snap=el('div',undefined,'hubRow');snap.append(el('b','历史记录'),button('保存当前快照',()=>action('已保存。',()=>change(backup('手动保存')))))
+ box.replaceChildren(box.firstChild,card,el('p','截图和录屏仅在本机识别，不上传、不保存原图或视频。进度和历史只存在当前浏览器。换设备前请导出备份，文件含四页个人记录，请勿公开分享。'),controls,msg,winter,snap,records)
+ }
+ try{paint()}catch{box.append(el('p','无法读取进度，请允许本站使用本地存储。'))}
+ box.showModal()
+}
+$('#total').onclick=center
+function detailsExtra(r){
+ const out=$('#related');out.replaceChildren()
+ if(r.kind==='c'){
+ let known=WX.view(K,{learned:[]}).learned?.includes(r.name)
+ out.append(link((known?'已学会':'未登记学会')+' · 查看烹饪手册 ›','cooking.html#dish='+encodeURIComponent(r.name)))
+ }
+ if(r.kind==='p'&&r.page===1&&map.targets.includes(r.name))out.append(link('查看培育路线 ›','flowers.html#flower='+encodeURIComponent(r.name)))
+ if(r.food)out.append(link('查看食材用途 ›','cooking.html#food='+encodeURIComponent(r.food[0])+'&grade='+r.food[1]))
+ if(map.winter.includes(r.id))out.append(link('查看沐雪季星锚路线 ›','index.html'))
+}
+window.extraInfo=detailsExtra
+const item=byId.get(new URLSearchParams(location.hash.slice(1)||location.search).get('item'))
+if(item){selected=item;details();$('dialog').showModal();window.history.replaceState(null,'',location.pathname+location.hash)}
+window.addEventListener('storage',e=>{if([K,F].includes(e.key)&&$('dialog').open)details()})
+const qualities={3:'金',2:'紫',0:'白'}
+function plan(){
+ const box=panel('hunt','缺失生物速查'),filters=el('div',undefined,'filters'),list=el('div',undefined,'huntList'),hint=el('p'),status=el('b')
+ const bar=el('div',undefined,'hubRow')
+ const controls={},areaOptions=['禾夏','塔法','沐雪季星屿特产','星屿特产'],areaChecks=[]
+ const savedFilters=(()=>{try{const v=JSON.parse(localStorage.getItem('wanxiang.hunt.filters.v1'));return v&&typeof v==='object'?v:{}}catch{return {}}})()
+ for(const [k,opts] of Object.entries({
+  type:['全部生物',...pages.b],
+  time:['不限时段','白天可捕','夜晚可捕','白天限定','夜晚限定','全天'],
+  season:['不限季节','春季','夏季','秋季','冬季','全年','季节限定'],
+  sky:['不限天气','晴天可捕','雨天可捕','雪天可捕','仅雨天','仅雪天'],
+  color:['全部品质','金色','紫色','白色']
+ })){
+ let f=controls[k]=el('select');f.setAttribute('aria-label',opts[0]);for(let v of opts)f.add(new Option(v,v));f.onchange=refresh;filters.append(f)
+ }
+ const areaBox=el('fieldset',undefined,'areaFilters');areaBox.append(el('legend','地区（可多选）'))
+ for(const name of areaOptions){const label=el('label'),check=el('input');check.type='checkbox';check.value=name;check.checked=Array.isArray(savedFilters.area)&&savedFilters.area.includes(name);check.onchange=refresh;label.append(check,el('span',name));areaBox.append(label);areaChecks.push(check)}
+ filters.prepend(areaBox)
+ const ending=el('input');ending.type='checkbox';ending.onchange=refresh
+ const endLabel=el('label',' 只看当季最后机会');endLabel.prepend(ending)
+ const next=el('select');next.setAttribute('aria-label','游戏下个季节')
+ for(const s of ['下季未选','春季','夏季','秋季','冬季'])next.add(new Option(s,s))
+ next.onchange=refresh
+ const seasonRow=el('div',undefined,'hubRow');seasonRow.append(endLabel,next)
+ const exp=button('生成速查图',async()=>{
+ exp.disabled=true
+ try{
+ const copy=matches.slice(),selectedAreas=areaChecks.filter(x=>x.checked).map(x=>x.value),desc=[...Object.values(controls).filter(x=>x.selectedIndex).map(x=>x.value),...selectedAreas].join(' · ')+(ending.checked?' · 下季为'+next.value:'')
+ const can=el('canvas'),c=can.getContext('2d')
+ let target=box.querySelector('.exports');target.replaceChildren()
+ {
+ const part=copy
+ can.width=1380;can.height=148+Math.ceil(part.length/2)*156
+ c.fillStyle='#f9f5e6';c.fillRect(0,0,can.width,can.height)
+ c.fillStyle='#205945';c.font='bold 40px sans-serif';c.fillText('万象收藏  /  待捕生物   '+copy.length+' 种',32,57)
+ c.font='26px sans-serif';c.fillText(desc||'全部地区与时段',32,103,1290)
+ const images=await Promise.all(part.map(async r=>{const im=new Image();im.src=r.src;await im.decode();return im}))
+ part.forEach((r,i)=>{
+ const x=24+(i%2)*672,y=130+Math.floor(i/2)*156
+ c.fillStyle='#fffef6';c.fillRect(x,y,656,144)
+ c.fillStyle=({3:'#e5b539',2:'#af81c4',0:'#c1c4b5'})[r.q]||'#c1c4b5';c.fillRect(x,y,9,144)
+ c.drawImage(images[i],x+16,y+14,116,116)
+ c.fillStyle='#4d382b';c.font='bold 32px sans-serif';c.fillText((qualities[r.q]||'')+' · '+r.name,x+144,y+42,490)
+ c.font='24px sans-serif';c.fillStyle=r.region.includes('塔法')?'#a4442c':'#296a58';c.fillText(r.region+' · '+r.habitat,x+144,y+84,492)
+ c.fillStyle='#574631';c.fillText([r.time,r.weather,r.season].join(' · '),x+144,y+121,495)
+ })
+ const a=link('保存这 1 张速查图',can.toDataURL());a.download='待捕生物-速查图.png';target.append(a);a.click()
+ }
+ }catch{hint.textContent='生成失败，请缩小筛选范围再试。'}finally{exp.disabled=false}
+ },'primary')
+ let matches=[]
+ function refresh(){
+ read();list.replaceChildren();box.querySelector('.exports').replaceChildren()
+ const {type,time,season,sky,color}=controls
+ const selectedAreas=areaChecks.filter(x=>x.checked).map(x=>x.value)
+ try{localStorage.setItem('wanxiang.hunt.filters.v1',JSON.stringify({type:type.selectedIndex,time:time.selectedIndex,season:season.selectedIndex,sky:sky.selectedIndex,color:color.selectedIndex,area:selectedAreas,ending:ending.checked,next:next.selectedIndex}))}catch{}
+ hint.textContent='按游戏里实际时段、天气和季节选择。未联网读取游戏实况，星屿开放和活动期限请在游戏内确认。'
+ const incomplete=ending.checked&&(![1,2,3,4].includes(season.selectedIndex)||!next.selectedIndex||next.value===season.value)
+ if(incomplete)hint.textContent='请在季节栏选当前季节，再选择游戏中的下个季节。'
+ matches=incomplete?[]:rows.filter(r=>r.kind==='b'&&!saved.has(r.id)).map(r=>({...r,...Object.fromEntries(r.info.map(([k,v])=>[({地区:'region',出没地点:'habitat',时段:'time',天气:'weather',季节:'season'})[k],v]))})).filter(r=>{
+ if(type.selectedIndex&&type.selectedIndex-1!==r.page)return false
+ if(color.selectedIndex&&qualities[r.q]!==color.value[0])return false
+ if(selectedAreas.length&&!selectedAreas.some(area=>r.region.includes(area)||((area==='禾夏'||area==='塔法')&&r.region==='全地区')||(area==='星屿特产'&&r.region.includes('星屿'))))return false
+ if(time.selectedIndex&&r.time!==time.value.slice(0,2)&&!(time.selectedIndex<=2&&r.time==='全天'))return false
+ if(sky.selectedIndex&&r.weather!==sky.value.replace('仅','').slice(0,2)&&!(sky.selectedIndex<=3&&r.weather==='任意天气'))return false
+ if(ending.checked&&(r.season==='全年'||r.season.includes(next.value)))return false
+ return !season.selectedIndex||(season.value==='季节限定'?r.season!=='全年':r.season==='全年'||r.season.includes(season.value))
+ }).sort((a,b)=>b.q-a.q||['白天','夜晚','全天'].indexOf(a.time)-['白天','夜晚','全天'].indexOf(b.time))
+ status.textContent='待捕 '+matches.length+' 种';exp.disabled=!matches.length
+ let last=''
+ for(let r of matches){
+ const group=qualities[r.q]+'色 · '+r.time
+ if(last!==group)list.append(el('strong',last=group))
+ const b=button('',()=>{box.close();trail.length=0;selected=r;details();$('dialog').showModal()
+ $('dialog').addEventListener('close',()=>{if(kind==='b'){document.body.append(box);box.showModal();const y=box.scrollTop;refresh();box.scrollTop=y}},{once:true})},'huntCard')
+ const img=el('img');img.src=r.src;img.alt='';img.loading='lazy'
+ const text=el('span');text.append(el('b',r.name),el('small',r.region+' · '+r.habitat),el('small',r.time+' · '+r.weather+' · '+r.season))
+ b.append(img,text);list.append(b)
+ }
+ if(!matches.length&&!incomplete)list.append(el('strong','所选条件下没有待捕生物'))
+ }
+ const reset=button('重置',()=>{for(let f of Object.values(controls))f.selectedIndex=0;for(const check of areaChecks)check.checked=false;ending.checked=false;next.selectedIndex=0;refresh()})
+ for(const [k,f] of Object.entries(controls)){const n=savedFilters[k];if(Number.isInteger(n)&&n>=0&&n<f.options.length)f.selectedIndex=n}
+ ending.checked=!!savedFilters.ending;if(Number.isInteger(savedFilters.next)&&savedFilters.next>=0&&savedFilters.next<next.options.length)next.selectedIndex=savedFilters.next
+ bar.append(status,reset,exp)
+ box.append(hint,filters,seasonRow,bar,el('div',undefined,'exports'),list);refresh();box.showModal()
+}
+const tools=el('div',undefined,'deskTools')
+const openHunt=button('缺失生物速查',()=>{location.hash='hunt'})
+openHunt.id='huntNow'
+tools.append(openHunt,$('#importAlbum'))
+$('.scene').append(tools)
+function direct(){
+ if(location.hash!=='#hunt')return
+ window.history.replaceState(null,'',location.pathname+'#b')
+ route()
+ if(!$('#hunt'))plan()
+}
+window.addEventListener('hashchange',direct)
+direct()
+$('#huntOpen').onclick=()=>{$('#menu').hidden=true;plan()}
+})()
+</script></body></html>
