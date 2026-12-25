@@ -366,6 +366,7 @@ body .toolrail{padding-inline:110px}
 .areaFilters{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:7px 10px;border:1px solid #dbc99e;border-radius:14px;background:#fff8e8}
 .areaFilters legend{padding:0 4px;font-size:14px}.areaFilters label{display:inline-flex;align-items:center;gap:4px;font-size:14px;cursor:pointer}.areaFilters input{accent-color:#21755e}
 .huntConflict{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px solid #d59a58;border-radius:12px;background:#fff0d1;color:#7c4b25;font-size:14px}
+.huntConflict:empty{display:none}
 .huntConflict b{color:#9b4b20}.huntConflict span{flex:1;min-width:260px}.huntConflict button{padding:5px 10px;background:#f4d59d;border-radius:16px;font-size:14px}
 .huntList strong{grid-column:1/-1;padding-top:10px}
 .huntList .huntCard{display:flex;align-items:center;text-align:left;gap:10px;background:#f8efd7;border-radius:16px;padding:8px}
@@ -601,13 +602,14 @@ function plan(){
  try{localStorage.setItem('wanxiang.hunt.filters.v1',JSON.stringify({type:type.selectedIndex,time:time.selectedIndex,season:season.selectedIndex,sky:sky.selectedIndex,color:color.selectedIndex,area:selectedAreas,ending:ending.checked,next:next.selectedIndex}))}catch{}
  hint.textContent='按游戏里实际时段、天气和季节选择。未联网读取游戏实况，星屿开放和活动期限请在游戏内确认。'
  const incomplete=ending.checked&&(![1,2,3,4].includes(season.selectedIndex)||!next.selectedIndex||next.value===season.value)
+ const starIslandConflict=selectedAreas.includes('沐雪季星屿特产')&&![0,5].includes(time.selectedIndex)
  if(incomplete)hint.textContent='请在季节栏选当前季节，再选择游戏中的下个季节。'
- conflict.replaceChildren();const starIslandConflict=selectedAreas.includes('沐雪季星屿特产')&&['白天限定','夜晚限定'].includes(time.value)
+ conflict.replaceChildren()
  if(starIslandConflict){
   conflict.append(el('b','当前条件互相冲突'),el('span','沐雪季星屿特产只按“全天”记录筛选，你选择了“'+time.value+'”，所以不会有结果。'))
   conflict.append(button('改为不限时段',()=>{time.selectedIndex=0;refresh()}),button('改为全天',()=>{time.selectedIndex=5;refresh()}))
  }
- matches=incomplete?[]:rows.filter(r=>r.kind==='b'&&!saved.has(r.id)).map(r=>({...r,...Object.fromEntries(r.info.map(([k,v])=>[({地区:'region',出没地点:'habitat',时段:'time',天气:'weather',季节:'season'})[k],v]))})).filter(r=>{
+ matches=incomplete||starIslandConflict?[]:rows.filter(r=>r.kind==='b'&&!saved.has(r.id)).map(r=>({...r,...Object.fromEntries(r.info.map(([k,v])=>[({地区:'region',出没地点:'habitat',时段:'time',天气:'weather',季节:'season'})[k],v]))})).filter(r=>{
  if(type.selectedIndex&&type.selectedIndex-1!==r.page)return false
  if(color.selectedIndex&&qualities[r.q]!==color.value[0])return false
  if(selectedAreas.length&&!selectedAreas.some(area=>r.region.includes(area)||((area==='禾夏'||area==='塔法')&&r.region==='全地区')||(area==='星屿特产'&&r.region.includes('星屿'))))return false
