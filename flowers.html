@@ -553,7 +553,7 @@ body .toolrail{padding-inline:110px}
 #qqDrawer:hover,#qqDrawer:focus-visible{background:#ffdd6a26;box-shadow:0 0 26px 9px #ffed8880}
 #qqDrawer span{opacity:0;position:absolute;top:84%;left:48%;transform:translateX(-50%) rotate(-6deg);background:#493125;color:#fff3bb;border-radius:30px;padding:.45em 1em;font-size:clamp(12px,1.12vw,20px);white-space:nowrap}
 #qqDrawer:hover span,#qqDrawer:focus-visible span{opacity:1}
-@media(max-aspect-ratio:1/1){#qqDrawer{display:none}}
+@media(max-aspect-ratio:1/1) and (pointer:coarse),(max-aspect-ratio:1/1) and (max-width:620px){#qqDrawer{display:none}}
 @media(max-width:760px){#communityLinks{font-size:12px;gap:4px}#communityLinks #qqOpen,#communityLinks #rights summary{padding:.58em .65em}}
 @media(max-height:590px) and (min-aspect-ratio:1001/1000){#communityLinks{font-size:clamp(8px,1.55vw,13px);font-size:clamp(8px,1.55cqw,13px);gap:.3em}#communityLinks #qqOpen,#communityLinks #rights summary{padding:.55em .6em}}
 @media(max-width:350px) and (max-aspect-ratio:1/1){#communityLinks{font-size:11.5px}}
@@ -581,7 +581,7 @@ body .toolrail{padding-inline:110px}
 @media(max-width:840px){body .toolrail{padding-left:48px}}
 @media(max-width:420px){body .toolrail{padding-left:36px}#wgLaunch{left:2px;width:31px;height:32px}}
 @media(max-width:360px){body .toolrail a,body .toolrail span{font-size:11.5px}body .toolrail{gap:5px}body .railItems{justify-content:space-around}body .railItems a,body .railItems span{flex:0 0 auto}}
-@media(max-aspect-ratio:1/1){.scene #wgLaunch{left:112%;font-size:13px}}
+@media(max-aspect-ratio:1/1) and (pointer:coarse),(max-aspect-ratio:1/1) and (max-width:620px){.scene #wgLaunch{left:112%;font-size:13px}}
 @media(min-aspect-ratio:1001/1000) and (max-width:720px){.scene #wgLaunch{font-size:1.95vw;font-size:1.95cqw}}
 #wgPanel:not([open]){display:none!important}
 #wgPanel{--accent:#206d5c;position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;width:min(494px,94vw);height:fit-content;max-width:none;max-height:93vh;max-height:93vh;max-height:93dvh;border-radius:26px;border:3px solid #fff3cf;background:#fffaf0;color:#51422f;text-shadow:none;text-align:left;font:500 15px/1.55 "Microsoft YaHei",sans-serif;box-shadow:0 12px 52px #281b1760;z-index:2147483647}
