@@ -365,6 +365,8 @@ body .toolrail{padding-inline:110px}
 .filters select{width:100%}
 .areaFilters{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:7px 10px;border:1px solid #dbc99e;border-radius:14px;background:#fff8e8}
 .areaFilters legend{padding:0 4px;font-size:14px}.areaFilters label{display:inline-flex;align-items:center;gap:4px;font-size:14px;cursor:pointer}.areaFilters input{accent-color:#21755e}
+.huntConflict{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px solid #d59a58;border-radius:12px;background:#fff0d1;color:#7c4b25;font-size:14px}
+.huntConflict b{color:#9b4b20}.huntConflict span{flex:1;min-width:260px}.huntConflict button{padding:5px 10px;background:#f4d59d;border-radius:16px;font-size:14px}
 .huntList strong{grid-column:1/-1;padding-top:10px}
 .huntList .huntCard{display:flex;align-items:center;text-align:left;gap:10px;background:#f8efd7;border-radius:16px;padding:8px}
 .huntCard img{width:24%;height:80px}
@@ -543,7 +545,7 @@ if(item){selected=item;details();$('dialog').showModal();window.history.replaceS
 window.addEventListener('storage',e=>{if([K,F].includes(e.key)&&$('dialog').open)details()})
 const qualities={3:'金',2:'紫',0:'白'}
 function plan(){
- const box=panel('hunt','缺失生物速查'),filters=el('div',undefined,'filters'),list=el('div',undefined,'huntList'),hint=el('p'),status=el('b')
+ const box=panel('hunt','缺失生物速查'),filters=el('div',undefined,'filters'),list=el('div',undefined,'huntList'),hint=el('p'),conflict=el('div',undefined,'huntConflict'),status=el('b')
  const bar=el('div',undefined,'hubRow')
  const controls={},areaOptions=['禾夏','塔法','沐雪季星屿特产','星屿特产'],areaChecks=[]
  const savedFilters=(()=>{try{const v=JSON.parse(localStorage.getItem('wanxiang.hunt.filters.v1'));return v&&typeof v==='object'?v:{}}catch{return {}}})()
@@ -600,6 +602,11 @@ function plan(){
  hint.textContent='按游戏里实际时段、天气和季节选择。未联网读取游戏实况，星屿开放和活动期限请在游戏内确认。'
  const incomplete=ending.checked&&(![1,2,3,4].includes(season.selectedIndex)||!next.selectedIndex||next.value===season.value)
  if(incomplete)hint.textContent='请在季节栏选当前季节，再选择游戏中的下个季节。'
+ conflict.replaceChildren();const starIslandConflict=selectedAreas.includes('沐雪季星屿特产')&&['白天限定','夜晚限定'].includes(time.value)
+ if(starIslandConflict){
+  conflict.append(el('b','当前条件互相冲突'),el('span','沐雪季星屿特产只按“全天”记录筛选，你选择了“'+time.value+'”，所以不会有结果。'))
+  conflict.append(button('改为不限时段',()=>{time.selectedIndex=0;refresh()}),button('改为全天',()=>{time.selectedIndex=5;refresh()}))
+ }
  matches=incomplete?[]:rows.filter(r=>r.kind==='b'&&!saved.has(r.id)).map(r=>({...r,...Object.fromEntries(r.info.map(([k,v])=>[({地区:'region',出没地点:'habitat',时段:'time',天气:'weather',季节:'season'})[k],v]))})).filter(r=>{
  if(type.selectedIndex&&type.selectedIndex-1!==r.page)return false
  if(color.selectedIndex&&qualities[r.q]!==color.value[0])return false
@@ -620,13 +627,13 @@ function plan(){
  const text=el('span');text.append(el('b',r.name),el('small',r.region+' · '+r.habitat),el('small',r.time+' · '+r.weather+' · '+r.season))
  b.append(img,text);list.append(b)
  }
- if(!matches.length&&!incomplete)list.append(el('strong','所选条件下没有待捕生物'))
+ if(!matches.length&&!incomplete&&!starIslandConflict)list.append(el('strong','所选条件下没有待捕生物'))
  }
  const reset=button('重置',()=>{for(let f of Object.values(controls))f.selectedIndex=0;for(const check of areaChecks)check.checked=false;ending.checked=false;next.selectedIndex=0;refresh()})
  for(const [k,f] of Object.entries(controls)){const n=savedFilters[k];if(Number.isInteger(n)&&n>=0&&n<f.options.length)f.selectedIndex=n}
  ending.checked=!!savedFilters.ending;if(Number.isInteger(savedFilters.next)&&savedFilters.next>=0&&savedFilters.next<next.options.length)next.selectedIndex=savedFilters.next
  bar.append(status,reset,exp)
- box.append(hint,filters,seasonRow,bar,el('div',undefined,'exports'),list);refresh();box.showModal()
+ box.append(hint,conflict,filters,seasonRow,bar,el('div',undefined,'exports'),list);refresh();box.showModal()
 }
 const tools=el('div',undefined,'deskTools')
 const openHunt=button('缺失生物速查',()=>{location.hash='hunt'})
