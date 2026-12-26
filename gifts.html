@@ -1,0 +1,314 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>友邻赠礼 · 鹤玉预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102949;color:#fff6d7;font:bold 16px "Microsoft YaHei",sans-serif;--gold:#ffdb6a}button,input{font:inherit;color:inherit;border:0}button{cursor:pointer;background:none;padding:0}button:hover{filter:brightness(1.18)}button:focus-visible{outline:3px solid white}#scene{position:fixed;inset:0;background:linear-gradient(90deg,transparent 48%,#071d3777 69%),var(--pic) 54% center/cover;z-index:-1}
+header,nav,.line,.chips,.items{display:flex;align-items:center}header{padding:2.5vh 3vw;justify-content:space-between}h1{font-size:clamp(19px,1.8vw,34px);white-space:nowrap;margin:0}nav{gap:7px;overflow:auto;scrollbar-width:none;max-width:58vw;padding:4px}nav button,.round{background:#071d3288;border-radius:50%;flex:none;width:clamp(44px,4.4vw,76px);aspect-ratio:1;display:grid;place-items:center}nav img{width:78%}nav .active{box-shadow:inset 0 0 0 4px var(--gold);background:#163550}header .line{gap:12px}.round{width:44px;font-size:25px}svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5}
+main{width:36vw;margin:2vh 5vw 3vh auto;font-size:clamp(15px,min(1.3vw,2.2vh),26px)}.line{justify-content:space-between}h2{margin:0;font-size:2em}small{color:#d2e6eb;font-size:.86em}#art{display:block;width:100%;aspect-ratio:4.15;object-fit:cover;border-radius:2em .95em 2em .95em;margin:1.8vh 0 0;box-shadow:0 0 0 5px #0b233c}section{padding:2.3vh 0;border-bottom:3px dotted #9bb5bc55}h3{margin:0 0 1.5vh;font-size:1.18em}b{color:var(--gold)}.items{align-items:flex-start;gap:2%;justify-content:flex-start}.items button{width:23.5%;font-size:.86em}.items img{display:block;width:min(85%,9.4vh);aspect-ratio:1;object-fit:contain;background:#ffdb68;padding:7%;border-radius:50%;margin:0 auto .6em}.chips{gap:.6em;flex-wrap:wrap}.chips button{background:#286579;border-radius:2em;padding:.43em 1.26em}.bad button{background:#764457;color:#ffe4dc}.bad b{color:#ffaaaa}footer{margin-top:2vh;font-size:.77em;line-height:1.7;color:#bbd1df;font-weight:400}dialog{width:min(460px,92vw);background:#102d49;border:1px solid #56748b;border-radius:24px;color:inherit}dialog::backdrop{background:#020d21aa}input{width:84%;background:#081f35;border-radius:30px;padding:12px}#hits button{display:flex;align-items:center;width:100%;gap:12px;padding:10px;text-align:left}#hits img{width:44px}#hits small{margin-left:auto}#portrait{position:absolute;top:32vh;left:26vw;width:20vw}body.other #scene{background:radial-gradient(ellipse at 35% 60%,#346684,#0e2540 64%)}[hidden]{display:none!important}
+@media(min-aspect-ratio:19/10){#scene{background-size:100% 100%,auto 100%;background-repeat:no-repeat;background-position:center}main{margin-top:0}}
+@media(max-aspect-ratio:6/5){#scene{position:absolute;height:56vw;background-size:auto 127%;background-position:1% 68%;background-image:var(--pic)}header{flex-wrap:wrap;padding:12px 4vw;gap:8px;background:#102948}nav{order:3;max-width:92vw;width:100%}#scene{top:125px}main{margin:56vw auto 24px;width:min(90vw,600px);padding-top:12px}#portrait{top:calc(125px + 10vw);left:34vw;width:32vw}.items img{width:80%}.items button{font-size:13px}.chips button{padding:.45em 1em}section{padding:16px 0}#art{margin-top:15px}}
+@media(min-aspect-ratio:6/5) and (max-height:820px){section{padding:1.55vh 0}main{margin-top:0}footer{margin-top:1vh}}
+.rail{display:flex;align-items:center;gap:8px;min-width:0}.rail>button{font: bold 32px Arial;min-width:26px}
+@media (orientation:landscape){
+body{height:100dvh;display:grid;grid-template-rows:14dvh 86dvh}
+header{grid-row:1;align-self:center;padding:0 3vw}
+nav{max-width:53vw}nav button{width:min(calc(5.3vw - 7.3px),9vh)}.round{width:min(4vw,7vh)}
+#scene{top:0;height:100dvh;background:linear-gradient(90deg,#10294900 44%,#0c24418a 61%,#0c2441 100%),var(--pic) calc(30vw - 71vh) center/auto 100% no-repeat;mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 98%,transparent)}
+#portrait{left:19vw}
+main{grid-row:2;align-self:center;justify-self:end;margin:0 6vw 3vh 0;width:40vw;font-size:min(1.56vw,2.38vh);position:relative}
+h2{font-size:1.85em}#art{margin-top:1.6vh;height:min(11vw,15vh);object-position:center 55%}
+section{padding:2vh 0}h3{margin-bottom:1.35vh}.items img{width:min(84%,10.6vh);padding:5%}
+.chips{gap:.55em}.chips button{padding:.44em 1.16em}
+footer{font-size:.74em;margin-top:1.5vh}footer br:first-child{display:none}
+}
+@media (orientation:portrait){
+.rail{order:3;width:100%;gap:2px}nav{order:0;max-width:calc(100% - 56px)}
+header{height:125px}
+}
+@media(orientation:portrait){section{padding:1.2dvh 0}h3{margin-bottom:.9dvh}footer{margin-top:1dvh}#art{margin-top:10px}main{margin-bottom:0}.items img{width:min(78%,7vh)}.chips{gap:5px}.chips button{padding:.35em .9em}} body.tika #scene{background:linear-gradient(90deg,transparent 42%,#0c2441 60%),var(--pic) calc(30vw - 99vh) center/auto 100% no-repeat} @media(orientation:portrait){body.tika #scene{mask-image:linear-gradient(90deg,transparent,#000 21%,#000 78%,transparent);background:var(--pic) calc(50vw - 63.7vw) center/auto 115% no-repeat}} 
+#links a{display:block;color:inherit;padding:16px;text-decoration:none;border-top:1px solid #ffffff30}#links button{padding:16px;color:var(--gold)}
+.items button{min-width:0;overflow-wrap:anywhere}.items img{padding:4%}
+@media(orientation:landscape){#scene{background:linear-gradient(90deg,transparent 43%,#0c2441 59%),var(--pic) calc(28vw - var(--offset)) bottom/auto 95% no-repeat;mask-image:linear-gradient(transparent,#000 9%)}}
+@media(orientation:portrait){#scene{mask-image:linear-gradient(90deg,transparent,#000 21%,#000 78%,transparent);background:var(--pic) calc(50vw - var(--mobile)) center/auto 104% no-repeat}main small{max-width:59%;text-align:right;font-size:12px}}
+@media(orientation:portrait) and (max-height:760px){#scene{height:40vw;mask-image:linear-gradient(90deg,transparent 20%,#000 35%,#000 65%,transparent 80%);background-size:auto 100%;background-position:calc(50vw - var(--mobile)*.69) center}main{margin-top:40vw}section{padding:6px 0}}
+</style>
+<div id="scene"></div>
+<header><h1><button onclick="document.getElementById(&quot;links&quot;).showModal()">☰　友邻赠礼</button></h1><div class="rail"><button aria-label="上一位" onclick="step(-1)">‹</button><nav aria-label="选择友邻"></nav><button aria-label="下一位" onclick="step(1)">›</button></div><div class="line"><button class="round" id="search" aria-label="搜索礼物或友邻"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button class="round" id="fav" aria-label="收藏友邻">☆</button></div></header>
+<dialog id="links"><button onclick="this.parentNode.close()">×　网站导航</button><a href="album.html">万象收藏</a><a href="index.html">沐雪季图鉴</a><a href="flowers.html">花朵杂交</a><a href="cooking.html">烹饪手册</a></dialog><main></main><dialog><div class="line"><input placeholder="搜友邻、礼物、词条或地区"><button class="round" id="closeBtn">×</button></div><div id="hits"></div></dialog>
+<script>const people=[
+ {
+  "name": "绵朵莉",
+  "area": "诺森 · 沐雪季遇见于禾夏 H84",
+  "birth": "7月5日",
+  "rows": [
+   [
+    "毛绒天空玩偶",
+    "杂草",
+    "眠月睡袍",
+    "云朵小饼干"
+   ],
+   [
+    "玩偶",
+    "蓝色",
+    "白色",
+    "连衣裙",
+    "含番茄",
+    "鲜花"
+   ],
+   [
+    "金属",
+    "海岸生物",
+    "含海鲜"
+   ]
+  ]
+ },
+ {
+  "name": "鹤玉",
+  "area": "沐雪季 · 禾夏 H84",
+  "birth": "2月15日",
+  "rows": [
+   [
+    "得闲茶炉",
+    "鹤长生书法组",
+    "迎客松种子",
+    "地三鲜"
+   ],
+   [
+    "白色",
+    "黑色",
+    "甜点",
+    "浴缸",
+    "水景"
+   ],
+   [
+    "荤菜"
+   ]
+  ]
+ },
+ {
+  "name": "热贝尔",
+  "area": "诺森 · 沐雪季遇见于禾夏 H84",
+  "birth": "2月9日",
+  "rows": [
+   [
+    "流金石",
+    "轰炸大菇肉"
+   ],
+   [
+    "绿色",
+    "石制",
+    "青色",
+    "荤菜",
+    "冰箱"
+   ],
+   [
+    "素菜",
+    "古典",
+    "塑料"
+   ]
+  ]
+ },
+ {
+  "name": "蛮蛮",
+  "area": "禾夏 H83",
+  "birth": "2月22日",
+  "rows": [
+   [
+    "桃林侠风木人桩",
+    "桃林侠风梅花桩",
+    "专业放映机"
+   ],
+   [
+    "黑色",
+    "白色",
+    "含水果",
+    "拖鞋"
+   ],
+   [
+    "浅黄循环回收箱",
+    "辣椒"
+   ]
+  ]
+ },
+ {
+  "name": "云果",
+  "area": "禾夏 H83",
+  "birth": "9月19日",
+  "rows": [
+   [
+    "竹子",
+    "苹果",
+    "竹香苹果冰",
+    "外婆菜饭"
+   ],
+   [
+    "农牧装饰",
+    "绿色",
+    "红色",
+    "肥料",
+    "竹制",
+    "神秘菜肴"
+   ],
+   [
+    "黑色",
+    "塑料"
+   ]
+  ]
+ },
+ {
+  "name": "伊佐奇",
+  "area": "禾夏 H83",
+  "birth": "7月22日",
+  "rows": [
+   [
+    "野趣犬屋",
+    "黄金大兜丸雕像",
+    "独角仙",
+    "独角仙米面包"
+   ],
+   [
+    "甲虫",
+    "黄色",
+    "街道装饰",
+    "运动",
+    "木制"
+   ],
+   [
+    "水生生物",
+    "古典"
+   ]
+  ]
+ },
+ {
+  "name": "多杰朗",
+  "area": "禾夏 H83",
+  "birth": "5月2日",
+  "rows": [
+   [
+    "牧流云制帽箱",
+    "冬虫夏草煲"
+   ],
+   [
+    "红色",
+    "橙色",
+    "浪漫",
+    "藤草",
+    "含海鲜",
+    "烧烤",
+    "头部饰品"
+   ],
+   [
+    "甲虫",
+    "金属"
+   ]
+  ]
+ },
+ {
+  "name": "萨飞里",
+  "area": "塔法 T31",
+  "birth": "8月8日",
+  "rows": [
+   [
+    "黄花仙人球盆栽",
+    "拾穗麦草垛",
+    "手作虎斑猫玩偶",
+    "落日原风滚草",
+    "骄阳橙运动鞋"
+   ],
+   [
+    "烧烤",
+    "棕色",
+    "藤草"
+   ],
+   [
+    "果蔬沙拉",
+    "浴缸",
+    "饮品"
+   ]
+  ]
+ },
+ {
+  "name": "哈佩诺",
+  "area": "塔法 T31",
+  "birth": "12月7日",
+  "rows": [
+   [
+    "有电充电桩",
+    "泊光充能书柜",
+    "泊光启航氛围灯",
+    "卡拉红汁炖肉"
+   ],
+   [
+    "彩色",
+    "炖菜",
+    "木制",
+    "眼镜"
+   ],
+   [
+    "笔记本电脑",
+    "玻璃"
+   ]
+  ]
+ },
+ {
+  "name": "缇卡",
+  "area": "塔法 T31",
+  "birth": "8月16日",
+  "rows": [
+   [
+    "果果乐实验箱",
+    "牛油果",
+    "时尚黑猫眼墨镜",
+    "百果甜甜圈"
+   ],
+   [
+    "毛线",
+    "木制",
+    "绿色",
+    "树生水果",
+    "农牧装饰",
+    "含水果"
+   ],
+   [
+    "杂草",
+    "学术用品"
+   ]
+  ]
+ }
+]</script><script>
+const $=s=>document.querySelector(s),nav=$('nav'),dlg=$('dialog:not(#links)'),q=$('input'),fav=$('#fav')
+let current=1,stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('h84GiftStars')||'[]'))}catch{}
+const order=[1,8,7,6,4,5,2,0,3,9]
+function draw(i){
+ current=i;const d=people[i];document.title=d.name+" · 友邻赠礼"
+ const scene=$('#scene')
+ scene.style.setProperty('--pic','url("gifts/'+i+'.jpg")')
+ scene.style.setProperty('--offset',i===9?'94vh':i===5?'103vh':i===6?'62vh':'68vh')
+ scene.style.setProperty('--mobile',i===9?'64vw':i===5?'69vw':i===6?'38vw':'43vw')
+ const giftOrder=[[1,2,3,0],[1,3,0,2],[0,1],[0,1,2],[3,2,1,0],[2,0,1,3],[0,1],[1,0,2,3,4],[2,3,1,0],[1,2,3,0]]
+ nav.innerHTML=order.map(n=>'<button title="'+people[n].name+'" class="'+(i===n?'active':'')+'" onclick="draw('+n+')"><img alt="'+people[n].name+'" src="gifts/'+n+'-0.png"></button>').join('')
+ const btn=nav.querySelector('.active');nav.scrollLeft+=btn.getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+btn.offsetWidth/2
+ fav.textContent=stars.has(i)?'★':'☆';fav.style.color=stars.has(i)?'#ffda62':''
+ $('main').innerHTML='<div class="line"><h2>✦ '+d.name+'</h2><small>'+d.area+'　·　'+d.birth+'</small></div>'+'<img id="art" src="gifts/'+i+'b.jpg" alt="'+d.name+'横幅">'+d.rows.map((r,k)=>'<section class="'+(k===2?'bad':'')+'"><h3><b>'+['♥','✦','×'][k]+'</b> '+['喜爱','好感','反感'][k]+'</h3><div class="'+(k?'chips':'items')+'">'+(!k?giftOrder[i]:r.map((_,j)=>j)).map(j=>'<button onclick="findGift(this.textContent)">'+(k?'':'<img alt="" src="gifts/'+i+'-'+(j+1)+'.png">')+r[j]+'</button>').join('')+'</div></section>').join('')+'<footer>玩家自制 · 非官方　依据游戏截图及星布谷星笺等玩家资料，部分词条和顺序待核实。</footer>'
+ $('main').style.width='';fit()
+}
+function results(){
+ let w=q.value.trim();$('#hits').innerHTML=order.slice().sort((a,b)=>stars.has(b)-stars.has(a)).map(i=>{let d=people[i],s=w?d.rows.flatMap((r,k)=>r.filter(t=>t.includes(w)).map(t=>['喜爱','好感','反感'][k]+' · '+t)).join(' / '):'';return !s&&!(d.name+d.area).includes(w)?'':'<button onclick="draw('+i+');dlg.close()"><img src="gifts/'+i+'-0.png">'+d.name+(stars.has(i)?' ★':'')+'<small>'+(s||d.area)+'</small></button>'}).join('')||'暂未收录'}
+function findGift(w){q.value=w;results();dlg.showModal()}
+q.oninput=results;$('#search').onclick=()=>findGift('');$('#closeBtn').onclick=()=>dlg.close()
+fav.onclick=()=>{stars.has(current)?stars.delete(current):stars.add(current);try{localStorage.setItem('h84GiftStars',JSON.stringify([...stars]))}catch{alert('浏览器未允许保存，收藏仅在本次打开时有效')};draw(current)}
+function step(delta){draw(order[(order.indexOf(current)+delta+order.length)%order.length])}
+document.addEventListener('keydown',e=>{if(!document.querySelector("dialog[open]")&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}})
+function fit(){
+const m=$('main');m.style.zoom='';m.style.marginTop=''
+if(innerWidth<=innerHeight){const room=innerHeight-m.getBoundingClientRect().top-8;const scale=Math.max(.78,Math.min(1,room/m.offsetHeight));m.style.zoom=scale;m.style.marginTop=(innerHeight<=760?40:56)/scale+'vw';m.style.width=90/scale+'vw'}else{
+const height=m.offsetHeight
+if(height>innerHeight*.81){const z=innerHeight*.81/height;m.style.zoom=z;m.style.width=40/z+'vw'}
+}
+}
+window.addEventListener('resize',()=>{ $('main').style.width='';fit();nav.querySelector('.active').scrollIntoView({block:'nearest',inline:'center'}) })
+window.onhashchange=()=>draw(location.hash==="#tika"?9:1);draw(location.hash==="#tika"?9:1)
+</script></html>
+
+
+
+
+
