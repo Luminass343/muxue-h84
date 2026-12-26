@@ -28,7 +28,7 @@ header{height:125px}
 .items button{min-width:0;overflow-wrap:anywhere}.items img{padding:4%}
 @media(orientation:landscape){#scene{background:linear-gradient(90deg,transparent 43%,#0c2441 59%),var(--pic) calc(28vw - var(--offset)) bottom/auto 95% no-repeat;mask-image:linear-gradient(transparent,#000 9%)}}
 @media(orientation:portrait){#scene{mask-image:linear-gradient(90deg,transparent,#000 21%,#000 78%,transparent);background:var(--pic) calc(50vw - var(--mobile)) center/auto 104% no-repeat}main small{max-width:59%;text-align:right;font-size:12px}}
-@media(orientation:portrait) and (max-height:760px){#scene{height:40vw;mask-image:linear-gradient(90deg,transparent 20%,#000 35%,#000 65%,transparent 80%);background-size:auto 100%;background-position:calc(50vw - var(--mobile)*.69) center}main{margin-top:40vw}section{padding:6px 0}}
+@media(orientation:portrait) and (max-height:760px){#scene{height:40vw;mask-image:linear-gradient(90deg,transparent 20%,#000 35%,#000 65%,transparent 80%);background-size:auto 100%;background-position:calc(50vw - var(--mobile)*.69) center}main{margin-top:40vw}section{padding:4px 0}header{height:108px}#scene{top:108px}footer{line-height:1.4}}
 </style>
 <div id="scene"></div>
 <header><h1><button onclick="document.getElementById(&quot;links&quot;).showModal()">☰　友邻赠礼</button></h1><div class="rail"><button aria-label="上一位" onclick="step(-1)">‹</button><nav aria-label="选择友邻"></nav><button aria-label="下一位" onclick="step(1)">›</button></div><div class="line"><button class="round" id="search" aria-label="搜索礼物或友邻"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button class="round" id="fav" aria-label="收藏友邻">☆</button></div></header>
@@ -299,7 +299,7 @@ function step(delta){draw(order[(order.indexOf(current)+delta+order.length)%orde
 document.addEventListener('keydown',e=>{if(!document.querySelector("dialog[open]")&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}})
 function fit(){
 const m=$('main');m.style.zoom='';m.style.marginTop=''
-if(innerWidth<=innerHeight){const room=innerHeight-m.getBoundingClientRect().top-8;const scale=Math.max(.78,Math.min(1,room/m.offsetHeight));m.style.zoom=scale;m.style.marginTop=(innerHeight<=760?40:56)/scale+'vw';m.style.width=90/scale+'vw'}else{
+if(innerWidth<=innerHeight){const room=innerHeight-m.getBoundingClientRect().top-8;const scale=Math.max(.76,Math.min(1,room/m.offsetHeight));m.style.zoom=scale;m.style.marginTop=(innerHeight<=760?40:56)/scale+'vw';m.style.width=90/scale+'vw'}else{
 const height=m.offsetHeight
 if(height>innerHeight*.81){const z=innerHeight*.81/height;m.style.zoom=z;m.style.width=40/z+'vw'}
 }
