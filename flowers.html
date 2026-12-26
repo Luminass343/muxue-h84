@@ -1,10 +1,26 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data: blob:; media-src blob: data:; worker-src 'self' blob:; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>花朵杂交规划器 · 星布谷地</title><meta name="description" content="星布谷地花朵杂交规划器：按目标花查看亲本、规划花园摆位，估算出苗与新色概率，进度保存在本机。"><meta name="theme-color" content="#24486c"><meta property="og:type" content="website"><meta property="og:site_name" content="星布谷地"><meta property="og:title" content="花朵杂交规划器 · 星布谷地"><meta property="og:description" content="星布谷地花朵杂交规划器：按目标花查看亲本、规划花园摆位，估算出苗与新色概率，进度保存在本机。"><meta property="og:url" content="https://luminass343.github.io/muxue-h84/flowers.html"><meta property="og:image" content="https://luminass343.github.io/muxue-h84/og-cover.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="1.webp">
 <script>
+window.addEventListener('error', function (event) {
+    const image = event.target
+    if (!(image instanceof HTMLImageElement) || !image.isConnected || image.dataset.retried) return
+    if (!image.src || !/^https?:/.test(image.src)) return
+    const url = new URL(image.src)
+    if (url.origin !== location.origin) return
+    const original = image.src
+    setTimeout(function () {
+        if (!image.isConnected || image.src !== original) return
+        image.dataset.retried = '1'
+        url.searchParams.set('imgRetry', '1')
+        image.src = url.href
+    }, 450)
+}, true);
+
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
  if(!window.structuredClone)window.structuredClone=function(v){return JSON.parse(JSON.stringify(v))}
  if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){this.textContent='';this.append.apply(this,arguments)}
  var note,timer=setInterval(function(){
+   if(performance.now()>60000)clearInterval(timer)
    var el=document.querySelector('#catalog')
    if(el&&el.firstChild){clearInterval(timer);if(note)note.remove();return}
    if(!document.body)return
