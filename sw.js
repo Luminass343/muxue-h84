@@ -1,5 +1,5 @@
 // pages_mobile.py derives this version from the pages, worker and static files.
-const VERSION = "muxue-h84-de06ef173041c0fe";
+const VERSION = "muxue-h84-06a87dda5e92c321";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html", "gifts.html",
   "1.webp", "flower.png"
@@ -10,6 +10,7 @@ self.addEventListener("install", (event) => {
     try {
       const cache = await caches.open(VERSION);
       await cache.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
+      await Promise.allSettled(["gifts/0-0.webp", "gifts/0-1.webp", "gifts/0-2.webp", "gifts/0-3.webp", "gifts/0-4.webp", "gifts/0.webp", "gifts/0b.webp", "gifts/1-0.webp", "gifts/1-1.webp", "gifts/1-2.webp", "gifts/1-3.webp", "gifts/1-4.webp", "gifts/1.webp", "gifts/1b.webp", "gifts/2-0.webp", "gifts/2-1.webp", "gifts/2-2.webp", "gifts/2.webp", "gifts/2b.webp", "gifts/3-0.webp", "gifts/3-1.webp", "gifts/3-2.webp", "gifts/3-3.webp", "gifts/3.webp", "gifts/3b.webp", "gifts/4-0.webp", "gifts/4-1.webp", "gifts/4-2.webp", "gifts/4-3.webp", "gifts/4-4.webp", "gifts/4.webp", "gifts/4b.webp", "gifts/5-0.webp", "gifts/5-1.webp", "gifts/5-2.webp", "gifts/5-3.webp", "gifts/5-4.webp", "gifts/5.webp", "gifts/5b.webp", "gifts/6-0.webp", "gifts/6-1.webp", "gifts/6-2.webp", "gifts/6.webp", "gifts/6b.webp", "gifts/7-0.webp", "gifts/7-1.webp", "gifts/7-2.webp", "gifts/7-3.webp", "gifts/7-4.webp", "gifts/7-5.webp", "gifts/7.webp", "gifts/7b.webp", "gifts/8-0.webp", "gifts/8-1.webp", "gifts/8-2.webp", "gifts/8-3.webp", "gifts/8-4.webp", "gifts/8.webp", "gifts/8b.webp", "gifts/9-0.webp", "gifts/9-1.webp", "gifts/9-2.webp", "gifts/9-3.webp", "gifts/9-4.webp", "gifts/9.webp", "gifts/9b.webp"].map(u=>cache.add(new Request(u,{cache:"reload"}))));
     } catch (e) { /* 预缓存失败不阻塞激活，后续按需缓存 */ }
     await self.skipWaiting();
   })());
@@ -88,3 +89,5 @@ self.addEventListener("fetch", (event) => {
     return response;
   })());
 });
+
+// 61d4e46123ebe8d88f7f8d128af067b4d5e6376f8a3bd9eaca25f81b615bebae
