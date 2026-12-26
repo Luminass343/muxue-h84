@@ -1,7 +1,7 @@
 /* 星布谷地 · 离线缓存 Service Worker
    只在 muxue-h84 站点作用域内工作；任何出错都直接走网络，不会阻止页面打开。
    发布新版本时若改了同名图片/图标，请把 VERSION 末尾日期或序号 +1。 */
-const VERSION = "muxue-h84-v1-20261224";
+const VERSION = "muxue-h84-v1-20261226";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html",
   "1.webp", "flower.png"
@@ -55,21 +55,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 其他静态资源：先用缓存，同时后台更新（stale-while-revalidate）
+  // 其他静态资源：缓存命中直接返回，避免回访时后台重拉全部图片；
+  // 发布新版本时递增 VERSION，activate 会清掉旧缓存并重新拉取。
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(request, { ignoreSearch: true });
-    const network = fetch(request).then((res) => {
+    if (hit) return hit;
+    try {
+      const res = await fetch(request);
       if (res && res.ok && res.type === "basic") cache.put(request, res.clone());
       return res;
-    }).catch(() => null);
-    if (hit) {
-      event.waitUntil(network.catch(() => {}));
-      return hit;
+    } catch (e) {
+      const fallback = await caches.match(request, { ignoreSearch: true });
+      return fallback || Response.error();
     }
-    const res = await network;
-    if (res) return res;
-    const fallback = await caches.match(request, { ignoreSearch: true });
-    return fallback || Response.error();
   })());
 });
