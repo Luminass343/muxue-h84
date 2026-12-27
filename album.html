@@ -458,6 +458,10 @@ body .toolrail{padding-inline:110px}
  file.type='file';file.accept='image/*';file.hidden=true;pane.hidden=true
  const zone=el('div',undefined,'xdrop'),hint=el('strong'),status=el('p'),chips=el('div')
  status.setAttribute('role','status');zone.append(hint,pick,file,status,chips)
+ const movie=el('input'),videoPick=button('导入录屏',()=>movie.click()),stop=button('停止识别',()=>{batch.cancel=true})
+ movie.type='file';movie.accept='video/*';movie.hidden=stop.hidden=true
+ movie.onchange=()=>{add(movie.files);movie.value=''}
+ pick.after(videoPick,movie,stop)
  pane.append(back,title,zone,note,out);box.append(pane)
  let bag=false,run=0
  let batch
@@ -474,16 +478,17 @@ body .toolrail{padding-inline:110px}
   box.scrollTop=0
  }
  function show(b){
-  resetBatch();file.multiple=b
+  resetBatch();file.multiple=b;videoPick.hidden=!b;stop.hidden=true
   hint.textContent=b?'Ctrl + V 连续粘贴，或拖入多张截图':'Ctrl + V 粘贴，或拖入一张互助卡'
   ++run;bag=b;maker.hidden=true;nav.hidden=b;back.hidden=!b;pane.hidden=false
   make.classList.remove('primary');match.classList.add('primary')
   out.replaceChildren();file.value='';note.hidden=false
-  title.textContent=b?'背包识图 · 1 / 2  选择截图':'收到别人的互助卡，怎么找出能互补的生物？'
+  title.textContent=b?'背包识图 · 1 / 2  选择截图或录屏':'收到别人的互助卡，怎么找出能互补的生物？'
   pick.textContent=b?'选择截图（可多选）':'选择对方的互助卡'
   note.replaceChildren()
   const steps=b?[
    ['打开游戏背包','只统计沐雪季紫色和白色生物。切到「生物」分类，保留背包完整高度。多张截图尽量不要重叠。保留格子右下角的数量，没露全的格子会跳过。'],
+   ['录屏怎么拍','从顶部往下翻，每屏停留约 1 秒，前后留一行重叠。保持背包完整入镜，识别后请检查重复格和漏项。'],
    ['核对后再填入','下一步可按原图排除想留下的三星或炫彩生物，再调整每种愿意分享的数量。']
   ]:[
    ['准备自己的记录','在「制作互助卡」里勾选想求助的生物，再到「互助卡」填写多余数量。没填库存时，仍能看对方有哪些是你缺的。'],
@@ -522,8 +527,11 @@ body .toolrail{padding-inline:110px}
   }))
  }
  function matchCard(im,refs){
-  const h=Math.round(960*im.height/im.width),extra=Math.abs(h-616-98*Math.round((h-616)/98))<=5?236:0,rows=Math.round((h-380-extra)/98)
-  if(rows<1||rows>48||Math.abs(h-380-extra-98*rows)>5)throw Error('请使用完整的试验版互助卡原图。')
+  const h=Math.round(960*im.height/im.width)
+  const extra=[0,120,236,356].find(v=>Math.abs(h-380-v-98*Math.round((h-380-v)/98))<=5)
+  if(extra===undefined)throw Error('请使用完整互助卡原图。')
+  const rows=Math.round((h-380-extra)/98)
+  if(rows<1||rows>48||Math.abs(h-380-extra-98*rows)>5)throw Error('请使用完整的沐雪季互助卡原图。')
   const c=canvas(960,380+extra+98*rows),ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height)
   const a=pixels(c),need=[],have=[]
   let split=-1
@@ -542,9 +550,9 @@ body .toolrail{padding-inline:110px}
    const [[name,d]]=rank(refs,c,x,y,[76])
    if(d<27&&all.some(r=>r.name===name))(j<split?need:have).push(name)
   }
-  if(extra){
+  if(extra>=236){
    const footer=canvas(960,236)
-   footer.getContext('2d').drawImage(c,0,c.height-236,960,236,0,0,960,236)
+   footer.getContext('2d').drawImage(c,0,c.height-extra,960,236,0,0,960,236)
    out.append(el('strong','对方的留言 · 仅供阅读，不参与自动匹配'),footer)
   }
   const give=all.filter(r=>qty[r.id]&&need.includes(r.name)).map(r=>r.name)
@@ -590,6 +598,7 @@ body .toolrail{padding-inline:110px}
    // 金色格在匹配前排除，避免相似图标被误判成紫白生物。
    if(ring.filter(([dx,dy])=>{const i=index(x+dx*52,y+dy*52);return a[i]>180&&a[i+1]>130&&a[i+2]<105}).length>12)continue
    const [[name,d],second]=rank(refs,c,x,y,[88,94,100,106,112,118])
+   if(d>=38||second[1]-d<=2||!all.some(r=>r.name===name))continue
    const [one,e]=digit(x+36,y+34),[ten,f]=digit(x+28,y+34),[unit,g]=digit(x+43,y+34)
    let amount=f<58&&g<58&&ten&&f+g<e*2+25?10*ten+unit:g<42&&g+12<e&&unit?unit:e<55&&one?one:1
    if(d<38&&second[1]-d>2&&all.some(r=>r.name===name))result.push({name,amount,x,y})
@@ -607,11 +616,12 @@ body .toolrail{padding-inline:110px}
   note.hidden=!!result.length
   title.textContent=result.length?'背包识图 · 2 / 2  核对分享数量':'背包识图 · 1 / 2  选择截图'
   pick.textContent=result.length?'继续添加截图':'选择截图（可多选）'
-  for(const item of batch.images)chips.append(button('图 '+item.id+' · '+item.rows.length+' 格 ×',()=>{
+  for(const item of batch.images)chips.append(button((item.video?'录屏 ':'图 ')+item.id+' · '+item.rows.length+' 格 ×',()=>{
    batch.images=batch.images.filter(v=>v!==item)
    for(const r of item.rows)batch.custom.delete(r.name)
    renderBag();report()
   }))
+  for(const item of batch.images)if(item.video)chips.append(el('p',item.summary))
   for(const item of batch.images)if(!item.rows.length)chips.append(el('p','图 '+item.id+' 未认出沐雪季紫色或白色生物，请核对原图，必要时手动添加。'))
   if(!result.length)return
   const grouped=new Map()
@@ -639,7 +649,7 @@ body .toolrail{padding-inline:110px}
      batch.custom.delete(name);field.refresh()
     })
     toggle.textContent=r.skip?'恢复':'×';toggle.setAttribute('aria-label',(r.skip?'恢复':'排除')+name+'这格')
-    slot.append(pic,toggle,el("small","图 "+r.id));strip.append(slot)
+    slot.append(pic,toggle,el("small",r.time||"图 "+r.id));strip.append(slot)
    }
    label.append(title,input);group.append(strip,label);out.append(group);field.refresh();fields.push(field)
   }
@@ -658,8 +668,90 @@ body .toolrail{padding-inline:110px}
   status.textContent=(batch.pending?'识别中，剩余 '+batch.pending+' 张':bag?'已添加 '+batch.images.length+' 张，点图号可移除。':'')+batch.errors.join(' ')
   const ok=out.querySelector('button.primary');if(ok)ok.disabled=!!batch.pending
  }
+ async function scanVideo(url,state,id){
+  const v=el('video')
+  v.muted=true;v.playsInline=true;v.preload='auto'
+  const active=()=>id===run&&!state.cancel&&box.open
+  function wait(event,action){
+   return new Promise((resolve,reject)=>{
+    const done=()=>finish(),bad=()=>finish(Error('浏览器无法读取这段录屏，请用 MP4 或改用截图。'))
+    const timer=setTimeout(bad,12000)
+    function finish(err){
+     clearTimeout(timer);v.removeEventListener(event,done);v.removeEventListener('error',bad)
+     if(err)reject(err);else resolve()
+    }
+    v.addEventListener(event,done);v.addEventListener('error',bad)
+    try{action()}catch(e){finish(e)}
+   })
+  }
+  const small=canvas(96,128),sc=small.getContext('2d',{willReadFrequently:true})
+  const diff=(a,b)=>{
+   if(!b)return Infinity
+   let sum=0
+   for(let i=0;i<a.length;i+=4)sum+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])
+   return sum*4/(3*a.length)
+  }
+  function stars(pic){
+   const data=pixels(pic)
+   // 星标沿左上圆弧排列，以亮色区域定位，避免把同种不同星级合并。
+   let n=0
+   for(const [x,y] of [[22,31],[34,20],[47,13]]){
+    let light=0
+    for(let j=y-7;j<=y+7;j++)for(let k=x-7;k<=x+7;k++){
+     const i=(j*132+k)*4
+     if(data[i]>237&&data[i+1]>229&&data[i+2]>162)light++
+    }
+    if(light>45)n++
+   }
+   return n
+  }
+  const seen=[],rows=[],groups=new Map()
+  let last=null,scanned=0,repeats=0
+  try{
+   await wait('loadeddata',()=>{v.src=url;v.load()})
+   if(!isFinite(v.duration)||v.duration<=0)throw Error('无法读取视频长度，请换一段录屏。')
+   const refs=await (state.refs??=templates(true))
+   const h=Math.min(1440,v.videoHeight),w=Math.round(v.videoWidth*h/v.videoHeight)
+   if(w/h<.42||w/h>2.77)throw Error('请保留背包完整高度，使用原始比例的录屏。')
+   const frame=canvas(w,h),ctx=frame.getContext('2d')
+   const span=Math.min(v.videoWidth,v.videoHeight*.57)
+   for(let step=0;step<Math.ceil(v.duration*3)&&active();step++){
+    const time=step/3
+    if(step)await wait('seeked',()=>{v.currentTime=time})
+    if(!active())return
+    sc.drawImage(v,v.videoWidth-span,v.videoHeight*.1,span,v.videoHeight*.78,0,0,96,128)
+    const sample=pixels(small),stable=diff(sample,last)<8
+    last=sample
+    status.textContent='录屏识别中 '+Math.floor(100*time/v.duration)+'% · 已找到 '+rows.length+' 格'
+    if(!stable&&v.duration>.34)continue
+    if(seen.some(a=>diff(a,sample)<6))continue
+    seen.push(sample);if(seen.length>48)seen.shift()
+    ctx.drawImage(v,0,0,w,h)
+    let found
+    try{found=findBag(frame,refs)}catch(e){if(e.message.includes('未检测到背包格'))continue;throw e}
+    scanned++
+    const counts=new Map()
+    for(const r of found){
+     const key=r.name+'|'+stars(r.pic),pos=counts.get(key)||0
+     counts.set(key,pos+1)
+     if(!groups.has(key))groups.set(key,[])
+     const group=groups.get(key)
+     if(group[pos]){repeats++;continue}
+     r.time=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
+     group.push(r);rows.push(r)
+    }
+   }
+   if(!active()){if(id===run)state.errors.push('已停止，本次录屏未加入。');return}
+   if(!scanned)throw Error('没有找到停稳的背包画面，请每屏停留约 1 秒，或改用截图。')
+   const number=++state.serial
+   for(const r of rows)r.id=number
+   state.images.push({id:number,video:true,rows,summary:'录屏 '+number+' 识别了 '+scanned+' 个画面，合并 '+repeats+' 个疑似重复格。同种同星级可能合并，请按时间核对数量。'})
+   renderBag()
+  }finally{v.removeAttribute('src');v.load()}
+ }
+
  function add(files){
-  const images=[...files].filter(f=>f.type.startsWith('image/'))
+  const images=[...files].filter(f=>f.type.startsWith('image/')||(bag&&f.type.startsWith('video/')))
   if(!images.length)return
   if(!bag){++run;resetBatch();out.replaceChildren()}
   const state=batch,id=run
@@ -670,6 +762,11 @@ body .toolrail{padding-inline:110px}
     if(id!==run)return
     const url=URL.createObjectURL(f),im=new Image()
     try{
+     if(f.type.startsWith('video/')){
+      state.cancel=false;stop.hidden=false
+      try{await scanVideo(url,state,id)}finally{if(id===run)stop.hidden=true}
+      return
+     }
      im.src=url;await im.decode()
      if(id!==run)return
      const refs=await (state.refs??=templates(bag))
@@ -698,6 +795,8 @@ body .toolrail{padding-inline:110px}
  pane.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)}
  return {show}
 }
+
+
 
 
 function exchange(){
@@ -729,7 +828,7 @@ function exchange(){
   bagLink.hidden=!g
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g)
   toggle.hidden=g||!missing.length;top.hidden=g;bottom.hidden=search.hidden=!g
-  tip.textContent=g?'仅限沐雪季紫色、白色生物。导入自己的背包截图，或在下方手填愿意分享的数量。点 × 移除。':missing.length?'已勾选图鉴缺的紫色和白色生物。取消勾选只影响本次发图。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。':missing.length?'已勾选图鉴缺的紫色和白色生物。取消勾选只影响本次发图。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('全选 / 清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,bagLink,toggle,search,top,bottom);layout.append(editor)
@@ -741,7 +840,13 @@ function exchange(){
  memo.append(title,count,reset,message,el('small','留言会印在图片下方，星级和焕彩需求请双方自行核对。'))
  count.textContent='0 / 60'
  message.oninput=()=>{count.textContent=message.value.length+' / 60';draw()}
- maker.append(bar,warning,memo,layout);box.append(nav,maker)
+ const share=el('div',undefined,'xshare'),invite=el('input'),choice=el('label')
+ invite.type='checkbox'
+ try{invite.checked=localStorage.getItem('wanxiang.exchange.invite')==='1'}catch{}
+ invite.onchange=()=>{try{localStorage.setItem('wanxiang.exchange.invite',invite.checked?'1':'0')}catch{}}
+ choice.append(invite,el('span','在图片底部附上「星布谷地小乐园」QQ群 745822909'))
+ share.append(el('strong','发给好友，或发到你常去的星布谷地玩家群'),el('p','谁都能免费制卡，不用加群。也可以来我们的小乐园找人互补。'),choice,el('small','转发前请确认群规允许分享其他群号。'))
+ maker.append(bar,warning,share,memo,layout);box.append(nav,maker)
  const scan=installScan({box,maker,nav,all,qty,missing,bottom,switchTo,button,el,omit})
  box.showModal()
  const icons=new Map(),checks=new Map()
@@ -780,7 +885,7 @@ function exchange(){
   if(!ready||!generate)return
   const sheet=el('canvas'),ctx=sheet.getContext('2d')
   const text=message.value.trim()
-  sheet.width=960;sheet.height=380+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
+  sheet.width=960;sheet.height=380+(invite.checked?120:0)+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
   function rect(x,y,w,h,color,r=20){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
   function write(t,x,y,size,color,max=900){ctx.fillStyle=color;ctx.font='bold '+size+'px "Microsoft YaHei",sans-serif';ctx.fillText(t,x,y,max)}
   rect(0,0,960,sheet.height,'#e3f2fa',0)
@@ -805,7 +910,7 @@ function exchange(){
    y+=98*Math.ceil(list.length/2)+36
   }
   if(text){
-   const top=sheet.height-236
+   const top=sheet.height-236-(invite.checked?120:0)
    rect(24,top,912,212,'#fff9eb',26)
    write('互助留言',52,top+49,31,'#905824')
    ctx.font='bold 32px "Microsoft YaHei",sans-serif'
@@ -816,6 +921,13 @@ function exchange(){
     line+=ch
    }
    write(line,52,base,32,'#413c36',848)
+  }
+  if(invite.checked){
+   const y=sheet.height-120
+   rect(24,y,912,98,'#cee6f5')
+   write('星布谷地小乐园',52,y+42,31,'#224967')
+   write('互补图鉴 · 交流攻略 · 分享游戏日常',52,y+78,24,'#385e76')
+   write('QQ 群  745822909',604,y+61,32,'#224967',304)
   }
   preview.src=sheet.toDataURL()
  }
@@ -898,4 +1010,9 @@ const openHunt=button("缺失生物速查",()=>{location.hash="hunt"});openHunt.
 #exchange #xpreview>div{display:flex;justify-content:space-between;position:sticky;top:0;background:#e3f2fa;padding:9px 0}
 #exchange #xpreview img{display:block;border-radius:12px}
 @media(max-width:620px){.deskTools{flex-wrap:wrap;justify-content:center;width:96%}}
+#exchange .xshare{background:#e1eff9;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:14px;line-height:1.6}
+#exchange .xshare p{margin:2px 0 6px}
+#exchange .xshare label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#exchange .xshare input{width:18px;height:18px;flex:none;accent-color:#24577d}
+#exchange .xshare small{color:#486479;margin-left:27px}
 </style>
