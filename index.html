@@ -960,7 +960,11 @@ function exchange(){
  const bagLink=button('背包识图',()=>scan.show(true),'primary')
  const ask=button('求助卡',()=>switchTo(false)),give=button('互助卡',()=>switchTo(true))
  const third=button('上岛抓金',()=>switchTo('gold')),goldPanel=el('div'),include=el('input'),goldChecks=new Map()
- const goldList=homeGold.filter(r=>!saved.has(r.id))
+ // 只限制本次制卡，保留完整图标库以识别旧卡。换季时手动调整。
+ const goldList=homeGold.filter(r=>{
+  const info=Object.fromEntries(r.info)
+  return !saved.has(r.id)&&(info.季节==='全年'||info.季节.split('、').includes('冬季'))&&info.天气!=='雨天'
+ })
  include.type='checkbox';include.disabled=!goldList.length
  const enable=el('label',undefined,'goldInclude')
  enable.append(include,el('span','把上岛求助附到本次互助卡'))
@@ -974,7 +978,7 @@ function exchange(){
   bagLink.hidden=g!==true
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g===true)
   toggle.hidden=g||!missing.length;top.hidden=!!g;bottom.hidden=search.hidden=g!==true
-  tip.textContent=gold?(goldList.length?'按万象图鉴列出自家岛还缺的金色昆虫和赶海生物。朋友岛上刷到时，请他们邀请你去抓。勾选只影响这张图。':'万象图鉴里的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。':missing.length?'已勾选图鉴缺的紫色和白色生物。取消勾选只影响本次发图。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。':missing.length?'已勾选图鉴缺的紫色和白色生物。取消勾选只影响本次发图。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('全选 / 清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,bagLink,toggle,search,top,goldPanel,bottom);layout.append(editor)
