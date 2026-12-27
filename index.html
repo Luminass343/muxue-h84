@@ -305,7 +305,7 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 <div class="line"><h1>沐雪季万象</h1><b id="quickcount">0 / 48</b><button id="goto">查看补图路线</button></div>
 <div class="entry"><strong>游戏里怎么打开图鉴？</strong><span>按 <kbd>F1</kbd> 或点雪花，进入「沐雪季星海」，再点禾夏 H84 右上角的<b>「沐雪季生物」</b>。</span></div><div class="folio"><div id="pages"></div>
 <div class="binding"><div id="pan"><div id="book"><div id="fish"><button data-page="0">河鱼</button><button data-page="2">海鱼</button></div><div id="pieces"></div></div></div>
-</div></div><div class="line control"><span id="tip" role="status">点灰色剪影，标记为已收集。点彩色生物，改回待补。</span><button id="reveal">显示名称</button><button id="fill">本页全部标为已收集</button><button id="undo" disabled>撤销</button></div></section><button id="xentry"><b>✦ 星屿互助</b><span></span><small>和群友互补，省星锚，更快集齐图鉴</small><strong>制卡 ›</strong></button><section class="hero"><div class="intro"><h2>收集奖励</h2><div id="deadline">限定称号「风雪无阻的探索者」<br>国服截止 2027 年 2 月 22 日 05:59</div></div>
+</div></div><div class="line control"><span id="tip" role="status">点灰色剪影，标记为已收集。点彩色生物，改回待补。</span><button id="reveal">显示名称</button><button id="fill">本页全部标为已收集</button><button id="undo" disabled>撤销</button></div></section><button id="xentry"><b>✦ 星屿互助</b><span></span><small>和其他玩家互补，省星锚，更快集齐图鉴</small><strong>制卡 ›</strong></button><section class="hero"><div class="intro"><h2>收集奖励</h2><div id="deadline">限定称号「风雪无阻的探索者」<br>国服截止 2027 年 2 月 22 日 05:59</div></div>
 <div class="track"><div><b id="count"></b> <span id="saved"></span></div><progress value="0" max="48"></progress><div id="reward"></div></div></section>
 <div class="layout"><div class="rail"><aside><div class="line"><h2>下一站去哪</h2><button id="map">看星图</button></div>
 
@@ -622,7 +622,7 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    ['准备自己的记录','在「制作互助卡」里勾选想求助的生物，再到「我多的」填写多余数量。没填库存时，仍能看对方有哪些是你缺的。'],
    ['保存对方发来的图片','优先使用「保存图片」生成的完整原图。保留标题和底部，不要裁掉生物格。'],
    ['查看双方能互补什么','「我能提供」是对方求助、你有多余的生物。「我还需要」是你勾选求助、对方有多余的生物。'],
-   ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后在群里 @ 对方。匹配不会自动发消息、扣库存或点亮图鉴。']
+   ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后发给对方。匹配不会自动发消息、扣库存或点亮图鉴。']
   ]
   steps.forEach(([h,d],i)=>note.append(el('strong',(i+1)+'  '+h),el('p',d)))
   note.append(el('small','图片仅在本机识别，不会上传。'))
@@ -1096,8 +1096,8 @@ function exchange(){
    const blob=new Blob([Uint8Array.from(atob(imageData),v=>v.charCodeAt(0))],{type:'image/png'})
    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
    copyImage.textContent='已复制 ✓'
-   caption.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'图片已复制，长按 QQ 输入框粘贴。':'图片已复制，到 QQ 聊天框按 Ctrl+V 粘贴。'
-  }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后用 QQ 的图片按钮发送。'}
+   caption.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'图片已复制，长按聊天输入框粘贴。':'图片已复制，到聊天框按 Ctrl+V 粘贴。'
+  }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后通过相册分享。'}
  })
  actions.append(back,copyImage,download)
  caption.setAttribute('role','status')
@@ -1111,8 +1111,8 @@ function exchange(){
   copyImage.textContent='复制图片'
   copyImage.classList.add('primary')
   download.classList.toggle('primary',copyImage.hidden)
-  caption.textContent=copyImage.hidden?'可长按保存，再用 QQ 的图片按钮发送。':'发 QQ 推荐点「复制图片」，然后到聊天框粘贴。'
-  caption.textContent+=reply?' 在群里 @ 对方即可。':' 收到对方的卡后，点「识图匹配」看能互补什么。'
+  caption.textContent=copyImage.hidden?'可长按保存原图，再分享给其他玩家。':'可保存原图，或复制图片发给其他玩家。'
+  caption.textContent+=reply?' 可以直接发给对方。':' 收到对方的卡后，点「识图匹配」看能互补什么。'
   modal.showModal();modal.scrollTop=0
  }
  const save=button('生成互助卡',()=>{draw(true);showImage(false)},'primary')
@@ -1150,7 +1150,7 @@ function exchange(){
  const bar=el('div');bar.className='xbar';bar.append(summary,save)
  const tabs=el('div'), editor=el('div'),layout=el('div')
  layout.className='xlayout';top.className=bottom.className='xgrid'
- preview.alt='发群图片预览';preview.style.width='100%'
+ preview.alt='互助图片预览';preview.style.width='100%'
 
  const bagLink=button('背包识图',()=>scan.show(true),'primary')
  const ask=button('我缺的',()=>switchTo(false)),give=button('我多的',()=>switchTo(true))
@@ -1315,4 +1315,47 @@ function exchange(){
  Promise.all([...icons.values()].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
 }
 
-})();</script>
+})();</script><script>
+;(()=>{
+const mode=new URLSearchParams(location.search).get('setup')
+if(!['winter','full'].includes(mode)){
+ document.addEventListener('click',()=>{
+ const bar=document.querySelector('#exchange .hubBar')
+ if(!bar||bar.querySelector('a'))return
+ const link=document.createElement('a')
+ link.textContent='万象互助 ›';link.href='exchange.html'
+ link.style.cssText='font-size:14px;color:#175471;margin-left:auto;margin-right:10px'
+ bar.insertBefore(link,bar.lastElementChild)
+ })
+ return
+}
+const full=mode==='full',label=full?'全部图鉴':'沐雪季 48 种生物'
+const btn=document.createElement('button')
+btn.id='finishMx'
+btn.textContent='已录完，回互助'
+const target=full?[...document.querySelectorAll('button')].find(b=>b.textContent==='沐雪互助'):document.querySelector('#xentry')
+if(full&&target){
+ btn.className=target.className
+ btn.style.cssText='background:#ffd26a;color:#503618;font-size:14px;border:0;border-radius:25px;padding:9px 12px;font-weight:bold'
+ target.replaceWith(btn)
+}else{
+ btn.style.cssText='display:block;margin:9px auto;padding:12px 18px;color:#503618;background:#ffda78;border:2px solid #fff5cd;border-radius:24px;cursor:pointer;font:bold 16px sans-serif'
+ if(target){target.hidden=true;target.style.display='none';target.before(btn)}
+ else document.body.prepend(btn)
+}
+const d=document.createElement('dialog')
+d.style.cssText='max-width:min(88vw,390px);box-sizing:border-box;border:0;border-radius:22px;background:#fff8e9;color:#20405a;font:16px/1.65 Microsoft YaHei;padding:24px'
+d.innerHTML='<strong style="font-size:21px">核对'+label+'</strong><p></p><button style="padding:10px;border:0;border-radius:16px;background:#ffd26a;color:#432;font-weight:bold">已核对，回互助</button> <button style="padding:10px;border:0;border-radius:16px">继续录入</button>'
+document.body.append(d)
+btn.onclick=()=>{
+ const ids=WX.ids(),n=full?ids.size:WX.map.winter.filter(x=>ids.has(x)).length
+ d.querySelector('p').textContent='已记录 '+n+' 种。请确认已对照游戏勾选所有收集过的条目，未收集的留空。'+(full?'确认后可用上岛抓金。':'本次仅用于制卡和识图匹配。')
+ d.showModal()
+}
+d.lastElementChild.onclick=()=>d.close()
+d.querySelector('button').onclick=()=>{
+ localStorage.setItem('mx.scope.v1',mode)
+ location.href='exchange.html'
+}
+})()
+</script>

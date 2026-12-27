@@ -1,8 +1,8 @@
 // pages_mobile.py derives this version from the pages, worker and static files.
-const VERSION = "muxue-h84-23bba0ac254e8df5";
+const VERSION = "muxue-h84-1c5a197db97b6901";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html", "gifts.html",
-  "1.webp", "flower.png"
+  "1.webp", "flower.png", "exchange.html", "exchange-sky.png"
 ];
 
 self.addEventListener("install", (event) => {
