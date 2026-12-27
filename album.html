@@ -537,6 +537,59 @@ body .toolrail{padding-inline:110px}
    const i=4*(y*w+x)
    return Math.abs(a[i]-r)<t&&Math.abs(a[i+1]-g)<t&&Math.abs(a[i+2]-b)<t
   }
+  // 星簿版：上下两条金边中心间距为卡高减 20，横向用边框两侧复原原图。
+  function rim(y){
+   const i=4*(y*w+(w>>1))
+   return a[i]>172&&a[i+1]>140&&a[i+1]-a[i+2]>22
+  }
+  // 小图的金边经 JPEG 压缩可能断开，结合星空标题、浅色面板和整卡比例定位。
+  if(w<600&&[215,451,362,598].some(v=>Math.abs(960*h/w-380-v-98*Math.round((960*h/w-380-v)/98))<2)){
+   let votes=0
+   for(let j=1;j<20;j++){
+    const x=Math.floor(w*j/20),i=4*(Math.round(w*.035)*w+x),k=4*(Math.round(w*.185)*w+x)
+    if(a[i]<110&&a[i+2]>a[i]+30&&a[k]>190&&a[k+1]>150)votes++
+   }
+   if(votes>=7){view.starCard=true;return view}
+  }
+  function frame(){
+   const bands=[]
+   for(let y=0;y<h;y++){
+    if(!rim(y))continue
+    let hits=0
+    for(let j=2;j<19;j++)if(near(Math.floor(w*j/20),y,246,214,144,58))hits++
+    if(hits>=13)bands.push(y)
+   }
+   if(!bands.length)return
+   const edge=(start,step)=>{let end=start;while(bands.includes(end+step))end+=step;return (start+end+1)/2}
+   const top=edge(bands[0],1),bottom=edge(bands.at(-1),-1)
+   if(bottom-top<w*.55)return
+   let left=[],right=[]
+   for(let j=1;j<30;j++){
+    const y=Math.round(top+(bottom-top)*j/30)
+    for(const side of [0,1]){
+     let x=side?w-1:0,d=side?-1:1
+     while(x>=0&&x<w&&!near(x,y,246,214,144,55))x+=d
+     const begin=x
+     while(x>=0&&x<w&&near(x,y,246,214,144,55))x+=d
+     if(Math.abs(begin-x)>0&&Math.abs(begin-x)<w*.02)(side?right:left).push((begin+x+1-d)/2)
+    }
+   }
+   if(left.length<10||right.length<10)return
+   const mid=v=>v.sort((a,b)=>a-b)[v.length>>1]
+   const l=mid(left),r=mid(right),sc=(r-l)/940
+   if(sc<.18)return
+   // 无外边的缩略图直接用整幅宽高，避免金边半像素偏差在长卡上放大。
+   if(Math.abs(l-10*sc)<1.6&&Math.abs(r+10*sc-w)<1.6&&Math.abs(top-10*sc)<1.6&&(Math.abs(bottom+10*sc-h)<1.6||[215,451,362,598].some(v=>Math.abs(960*h/w-380-v-98*Math.round((960*h/w-380-v)/98))<2))){
+    view.starCard=true
+    return view
+   }
+   const cut=canvas(960,Math.round((bottom-top)/sc+20))
+   cut.starCard=true
+   cut.getContext('2d').drawImage(view,l-10*sc,top-10*sc,960*sc,cut.height*sc,0,0,960,cut.height)
+   return cut
+  }
+  const framed=frame()
+  if(framed)return framed
   const blue=(x,y)=>near(x,y,34,73,103,22)
   // 用标题上下的连续蓝色带定位，避开聊天侧栏和弹窗按钮。
   let start=-1,l=0,width=0
@@ -573,6 +626,13 @@ body .toolrail{padding-inline:110px}
    }
    return im
   }
+  // 旧聊天截图：由首个白色内容框修正左右裁边。
+  const y0=start+Math.round(175*width/960)
+  let x0=l,x1=l+width-1
+  while(x0<l+width*.06&&!near(x0,y0,255,255,255,9))x0++
+  while(x1>l+width*.94&&!near(x1,y0,255,255,255,9))x1--
+  const full=(x1+1-x0)*960/912
+  if(Math.abs(full-width)<width*.035){l=Math.round(x0-full*.025);width=full}
   const sc=width/960
   // 新版群号在中间，旧版两侧都有文字，分别检查多处底色。
   const cols=[.08,.13,.18,.22,.45,.5,.55,.78,.82,.87,.92].map(v=>l+Math.round(width*v))
@@ -603,10 +663,10 @@ body .toolrail{padding-inline:110px}
   const [red,green,blue]=pixels(probe)
   probe.getContext('2d').drawImage(im,80*scale,im.height-17*scale,20*scale,2*scale,0,0,1,1)
   const slim=pixels(probe)[0]<214&&Math.abs(red-198)<12&&Math.abs(green-225)<12&&Math.abs(blue-241)<12
-  const sizes=slim?[56,292,203,439]:[0,120,236,356,147,267,383,503]
+  const sizes=im.starCard?[215,451,362,598]:slim?[56,292,203,439]:[0,120,236,356,147,267,383,503]
   const error=v=>Math.abs(h-380-v-98*Math.round((h-380-v)/98))
   const extra=sizes.sort((a,b)=>error(a)-error(b)).find(v=>error(v)<=5)
-  const hasGold=[147,267,383,503,203,439].includes(extra)
+  const hasGold=[147,267,383,503,203,439,362,598].includes(extra)
   const tail=extra-(hasGold?147:0)
   if(extra===undefined)throw Error('请使用完整互助卡原图。')
   const rows=Math.round((h-380-extra)/98)
@@ -638,9 +698,10 @@ body .toolrail{padding-inline:110px}
    if(border===rows)throw Error('上岛求助栏无法识别，请使用完整原图。')
    for(let j=border;j<rows;j++)for(const x of [92,534]){
     const y=362+155+j*98
-    if(a[4*(y*960+x+48)+2]>245)continue
-    const [[name,d]]=rank(refs,c,x,y,[76])
-    if(d<28&&homeGold.some(r=>r.name===name))wants.push(name);else missed++
+    if(a[4*(y*960+x+48)+2]>(im.starCard?207:245))continue
+    const tiny=im.starCard&&im.width<600
+    const [[name,d],runner]=rank(refs,c,x,y,tiny?[74,76,78]:[76])
+    if((d<28||(tiny&&d<35&&runner?.[1]>d+8))&&homeGold.some(r=>r.name===name))wants.push(name);else missed++
    }
   }
   for(let j=0;j<border;j++)for(const x of [93,535]){
@@ -649,6 +710,7 @@ body .toolrail{padding-inline:110px}
    const [[name,d]]=rank(refs,c,x,y,[76])
    if(d<27&&all.some(r=>r.name===name))(j<split?need:have).push(name);else missed++
   }
+  if([wants,need,have].some(v=>new Set(v).size!==v.length))throw Error("卡片位置不清晰，请改用完整原图。")
   if(!wants.length&&!need.length&&!have.length){out.replaceChildren();throw Error('未识别出生物，请用清晰的互助卡原图重试。')}
   note.hidden=true;title.textContent='互助匹配结果'
   const result=el('div',undefined,'xresult'),line=el('div',undefined,'xmatchline')
@@ -951,6 +1013,7 @@ body .toolrail{padding-inline:110px}
 }
 
 
+
 function exchange(){
  const box=panel('exchange','沐雪季 · 星屿互助')
  const all=rows.filter(r=>map.winter.includes(r.id)&&[0,2].includes(r.q)).sort((a,b)=>b.q-a.q)
@@ -988,6 +1051,7 @@ function exchange(){
   caption.textContent+=reply?' 可以直接发给对方。':' 收到对方的卡后，点「识图匹配」看能互补什么。'
   modal.showModal();modal.scrollTop=0
  }
+ const sky=new Image();sky.src="exchange-sky.png"
  const save=button('生成互助卡',()=>{draw(true);showImage(false)},'primary')
  function replyImage(take,give){
   const parts=[[take,'我还缺','#614895','#f2edfc'],[give,'我有多余','#146759','#e0f6ee']].filter(([items])=>items.length)
@@ -1046,7 +1110,7 @@ function exchange(){
   bagLink.hidden=g!==true
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g===true)
   toggle.hidden=g||!missing.length;top.hidden=!!g;bottom.hidden=search.hidden=g!==true
-  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存仅保存在当前浏览器，不随备份迁移。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存保存在当前浏览器，可用万象互助的私人备份卡迁移。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,bagLink,toggle,search,top,goldPanel,bottom);layout.append(editor)
@@ -1128,17 +1192,38 @@ function exchange(){
   if(!ready||generate!==true)return
   const sheet=el('canvas'),ctx=sheet.getContext('2d')
   const text=message.value.trim()
-  sheet.width=960;sheet.height=380+(gold.length?147+98*Math.ceil(gold.length/2):0)+56+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
+  sheet.width=960;sheet.height=539+(gold.length?147+98*Math.ceil(gold.length/2):0)+56+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
   function rect(x,y,w,h,color,r=20){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
   function write(t,x,y,size,color,max=900){ctx.fillStyle=color;ctx.font='bold '+size+'px "Microsoft YaHei",sans-serif';ctx.fillText(t,x,y,max)}
-  rect(0,0,960,sheet.height,'#e3f2fa',0)
-  rect(0,0,960,116,'#224967',0)
-  write('沐雪季  ·  星屿互助',42,76,48,'white');write('❄   星布谷地',706,72,31,'#c3ebff')
+  const H=sheet.height
+  function outline(x,y,w,h,r,col,lw){
+   ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke()
+  }
+  function star(x,y,r){
+   ctx.beginPath()
+   for(let j=0;j<8;j++){const v=j%2?r*.32:r;ctx.lineTo(x+Math.cos(j*Math.PI/4)*v,y+Math.sin(j*Math.PI/4)*v)}
+   ctx.closePath();ctx.fillStyle='#ffda7d';ctx.fill()
+  }
+  function panel(y,h,title,color,w,empty=false){
+   rect(24,y,912,h,'#fff5dc',26);outline(24,y,912,h,26,'#da9d43',4)
+   outline(31,y+7,898,h-14,21,'#eac782',2)
+   rect(43,y+12,w,53,color,17);outline(43,y+12,w,53,17,'#f5ce86',3)
+   star(71,y+38,13);write(title,96,y+50,31,'#fff9dd',w-68)
+   if(!empty)for(let j=0;j<3;j++)star(828+j*35,y+38,j===1?17:9)
+  }
+  rect(0,0,960,H,'#09254b',0)
+  if(sky.naturalWidth&&location.protocol!=='file:'){
+   ctx.drawImage(sky,0,0,sky.width,310,0,0,960,H-600)
+   ctx.drawImage(sky,0,310,sky.width,600,-356,H-600,1672,600)
+  }
+  outline(10,10,940,H-20,34,'#f6d690',5)
+  star(52,59,20);write('沐雪季 · 星屿互助',88,77,48,'#fff7db')
+  write('万象星簿',754,73,36,'#ffe196');star(726,59,12)
+  rect(45,110,870,2,'#e4bf75',0);star(480,111,13)
   let y=138
   for(const [list,g] of [[need,false],[have,true]]){
    const color=g?'#177163':'#614895'
-   rect(24,y,912,94+98*Math.ceil(list.length/2),'white',26)
-   write((g?'互助卡   我有多余':'求助卡   我还缺')+'  ·  '+list.length+' 种',50,y+54,34,color)
+   panel(y,94+98*Math.ceil(list.length/2),(g?'我有多余':'我还缺')+'  ·  '+list.length+' 种',color,338,!list.length)
    if(!list.length)write(g?'暂无多余':'暂无求助',730,y+54,29,color)
    y+=76
    list.forEach((r,i)=>{
@@ -1153,12 +1238,11 @@ function exchange(){
    y+=98*Math.ceil(list.length/2)+36
   }
   if(gold.length){
-   rect(24,y,912,128+98*Math.ceil(gold.length/2),'white',26)
-   write('上岛抓金   ·   还缺 '+gold.length+' 种',50,y+49,34,'#875414')
-   write('岛上刷到这些生物的话，能邀请我来抓吗？',50,y+90,27,'#815f38')
+   panel(y,128+98*Math.ceil(gold.length/2),'上岛抓金   ·   还缺 '+gold.length+' 种','#95581a',460)
+   write('岛上刷到这些生物的话，能邀请我来抓吗？',50,y+95,26,'#815f38')
    gold.forEach((r,i)=>{
     const x=44+i%2*442,b=y+111+Math.floor(i/2)*98,info=Object.fromEntries(r.info)
-    rect(x,b,430,88,'#fff3d9')
+    rect(x,b,430,88,'#ffedc5')
     ctx.drawImage(icons.get(r.id),x+10,b+6,76,76)
     write(r.name,x+93,b+38,29,'#363e50',225)
     write(info.地区,x+326,b+37,23,info.地区==='塔法'?'#a24039':info.地区==='禾夏'?'#237258':'#596677',92)
@@ -1166,11 +1250,12 @@ function exchange(){
    })
   }
   if(text){
-   const top=sheet.height-236-56
-   rect(24,top,912,212,'#fff9eb',26)
-   write('互助留言',52,top+49,31,'#905824')
+   const top=sheet.height-236-215
+   panel(top,212,'互助留言','#974f28',238)
+   for(let j=0;j<3;j++)rect(50,top+119+j*40,859,1,'#e9cb9c',0)
+   rect(821,top+16,71,43,'#efc47c',6);write('✉',837,top+52,36,'#865022')
    ctx.font='bold 32px "Microsoft YaHei",sans-serif'
-   let line='',base=top+100
+   let line='',base=top+106
    const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('zh').segment(text),v=>v.segment):Array.from(text)
    for(const ch of chars){
     if(line&&ctx.measureText(line+ch).width>848){write(line,52,base,32,'#413c36',848);base+=43;line=''}
@@ -1178,14 +1263,14 @@ function exchange(){
    }
    write(line,52,base,32,'#413c36',848)
   }
-  const yFooter=sheet.height-56
-  rect(24,yFooter,912,44,'#c6e1f1',14)
+  const yFooter=sheet.height-68
+  rect(166,yFooter,628,49,'#102f51ed',24);outline(166,yFooter,628,49,24,'#f6d690',2)
   ctx.textAlign='center'
-  write(group.checked?'星布谷地小乐园   ·   QQ 群 745822909':'星布谷地小乐园   ·   沐雪季图鉴',480,yFooter+31,26,'#335a73')
+  write(group.checked?'星布谷地小乐园   ·   QQ 群 745822909':'万象星簿   ·   沐雪季图鉴',480,yFooter+34,25,'#fff6dc')
   preview.src=sheet.toDataURL()
  }
  sync();switchTo(false);draw()
- Promise.all([...icons.values()].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
+ Promise.all([sky.decode().catch(()=>{}),...[...icons.values()].map(i=>i.decode())]).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
 }
 
  tools.prepend(button('沐雪互助',exchange,'primary'));

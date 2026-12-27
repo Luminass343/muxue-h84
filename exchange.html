@@ -275,6 +275,59 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    const i=4*(y*w+x)
    return Math.abs(a[i]-r)<t&&Math.abs(a[i+1]-g)<t&&Math.abs(a[i+2]-b)<t
   }
+  // 星簿版：上下两条金边中心间距为卡高减 20，横向用边框两侧复原原图。
+  function rim(y){
+   const i=4*(y*w+(w>>1))
+   return a[i]>172&&a[i+1]>140&&a[i+1]-a[i+2]>22
+  }
+  // 小图的金边经 JPEG 压缩可能断开，结合星空标题、浅色面板和整卡比例定位。
+  if(w<600&&[215,451,362,598].some(v=>Math.abs(960*h/w-380-v-98*Math.round((960*h/w-380-v)/98))<2)){
+   let votes=0
+   for(let j=1;j<20;j++){
+    const x=Math.floor(w*j/20),i=4*(Math.round(w*.035)*w+x),k=4*(Math.round(w*.185)*w+x)
+    if(a[i]<110&&a[i+2]>a[i]+30&&a[k]>190&&a[k+1]>150)votes++
+   }
+   if(votes>=7){view.starCard=true;return view}
+  }
+  function frame(){
+   const bands=[]
+   for(let y=0;y<h;y++){
+    if(!rim(y))continue
+    let hits=0
+    for(let j=2;j<19;j++)if(near(Math.floor(w*j/20),y,246,214,144,58))hits++
+    if(hits>=13)bands.push(y)
+   }
+   if(!bands.length)return
+   const edge=(start,step)=>{let end=start;while(bands.includes(end+step))end+=step;return (start+end+1)/2}
+   const top=edge(bands[0],1),bottom=edge(bands.at(-1),-1)
+   if(bottom-top<w*.55)return
+   let left=[],right=[]
+   for(let j=1;j<30;j++){
+    const y=Math.round(top+(bottom-top)*j/30)
+    for(const side of [0,1]){
+     let x=side?w-1:0,d=side?-1:1
+     while(x>=0&&x<w&&!near(x,y,246,214,144,55))x+=d
+     const begin=x
+     while(x>=0&&x<w&&near(x,y,246,214,144,55))x+=d
+     if(Math.abs(begin-x)>0&&Math.abs(begin-x)<w*.02)(side?right:left).push((begin+x+1-d)/2)
+    }
+   }
+   if(left.length<10||right.length<10)return
+   const mid=v=>v.sort((a,b)=>a-b)[v.length>>1]
+   const l=mid(left),r=mid(right),sc=(r-l)/940
+   if(sc<.18)return
+   // 无外边的缩略图直接用整幅宽高，避免金边半像素偏差在长卡上放大。
+   if(Math.abs(l-10*sc)<1.6&&Math.abs(r+10*sc-w)<1.6&&Math.abs(top-10*sc)<1.6&&(Math.abs(bottom+10*sc-h)<1.6||[215,451,362,598].some(v=>Math.abs(960*h/w-380-v-98*Math.round((960*h/w-380-v)/98))<2))){
+    view.starCard=true
+    return view
+   }
+   const cut=canvas(960,Math.round((bottom-top)/sc+20))
+   cut.starCard=true
+   cut.getContext('2d').drawImage(view,l-10*sc,top-10*sc,960*sc,cut.height*sc,0,0,960,cut.height)
+   return cut
+  }
+  const framed=frame()
+  if(framed)return framed
   const blue=(x,y)=>near(x,y,34,73,103,22)
   // 用标题上下的连续蓝色带定位，避开聊天侧栏和弹窗按钮。
   let start=-1,l=0,width=0
@@ -311,6 +364,13 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    }
    return im
   }
+  // 旧聊天截图：由首个白色内容框修正左右裁边。
+  const y0=start+Math.round(175*width/960)
+  let x0=l,x1=l+width-1
+  while(x0<l+width*.06&&!near(x0,y0,255,255,255,9))x0++
+  while(x1>l+width*.94&&!near(x1,y0,255,255,255,9))x1--
+  const full=(x1+1-x0)*960/912
+  if(Math.abs(full-width)<width*.035){l=Math.round(x0-full*.025);width=full}
   const sc=width/960
   // 新版群号在中间，旧版两侧都有文字，分别检查多处底色。
   const cols=[.08,.13,.18,.22,.45,.5,.55,.78,.82,.87,.92].map(v=>l+Math.round(width*v))
@@ -341,10 +401,10 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
   const [red,green,blue]=pixels(probe)
   probe.getContext('2d').drawImage(im,80*scale,im.height-17*scale,20*scale,2*scale,0,0,1,1)
   const slim=pixels(probe)[0]<214&&Math.abs(red-198)<12&&Math.abs(green-225)<12&&Math.abs(blue-241)<12
-  const sizes=slim?[56,292,203,439]:[0,120,236,356,147,267,383,503]
+  const sizes=im.starCard?[215,451,362,598]:slim?[56,292,203,439]:[0,120,236,356,147,267,383,503]
   const error=v=>Math.abs(h-380-v-98*Math.round((h-380-v)/98))
   const extra=sizes.sort((a,b)=>error(a)-error(b)).find(v=>error(v)<=5)
-  const hasGold=[147,267,383,503,203,439].includes(extra)
+  const hasGold=[147,267,383,503,203,439,362,598].includes(extra)
   const tail=extra-(hasGold?147:0)
   if(extra===undefined)throw Error('请使用完整互助卡原图。')
   const rows=Math.round((h-380-extra)/98)
@@ -376,9 +436,10 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    if(border===rows)throw Error('上岛求助栏无法识别，请使用完整原图。')
    for(let j=border;j<rows;j++)for(const x of [92,534]){
     const y=362+155+j*98
-    if(a[4*(y*960+x+48)+2]>245)continue
-    const [[name,d]]=rank(refs,c,x,y,[76])
-    if(d<28&&homeGold.some(r=>r.name===name))wants.push(name);else missed++
+    if(a[4*(y*960+x+48)+2]>(im.starCard?207:245))continue
+    const tiny=im.starCard&&im.width<600
+    const [[name,d],runner]=rank(refs,c,x,y,tiny?[74,76,78]:[76])
+    if((d<28||(tiny&&d<35&&runner?.[1]>d+8))&&homeGold.some(r=>r.name===name))wants.push(name);else missed++
    }
   }
   for(let j=0;j<border;j++)for(const x of [93,535]){
@@ -387,6 +448,7 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    const [[name,d]]=rank(refs,c,x,y,[76])
    if(d<27&&all.some(r=>r.name===name))(j<split?need:have).push(name);else missed++
   }
+  if([wants,need,have].some(v=>new Set(v).size!==v.length))throw Error("卡片位置不清晰，请改用完整原图。")
   if(!wants.length&&!need.length&&!have.length){out.replaceChildren();throw Error('未识别出生物，请用清晰的互助卡原图重试。')}
   note.hidden=true;title.textContent='互助匹配结果'
   const result=el('div',undefined,'xresult'),line=el('div',undefined,'xmatchline')
@@ -689,6 +751,7 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
 }
 
 
+
 function exchange(){
  const box=panel('exchange','沐雪季 · 星屿互助')
  const all=rows.filter(r=>map.winter.includes(r.id)&&[0,2].includes(r.q)).sort((a,b)=>b.q-a.q)
@@ -726,6 +789,7 @@ function exchange(){
   caption.textContent+=reply?' 可以直接发给对方。':' 收到对方的卡后，点「识图匹配」看能互补什么。'
   modal.showModal();modal.scrollTop=0
  }
+ const sky=new Image();sky.src="exchange-sky.png"
  const save=button('生成互助卡',()=>{draw(true);showImage(false)},'primary')
  function replyImage(take,give){
   const parts=[[take,'我还缺','#614895','#f2edfc'],[give,'我有多余','#146759','#e0f6ee']].filter(([items])=>items.length)
@@ -784,7 +848,7 @@ function exchange(){
   bagLink.hidden=g!==true
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g===true)
   toggle.hidden=g||!missing.length;top.hidden=!!g;bottom.hidden=search.hidden=g!==true
-  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存仅保存在当前浏览器，不随备份迁移。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存保存在当前浏览器，可用万象互助的私人备份卡迁移。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,bagLink,toggle,search,top,goldPanel,bottom);layout.append(editor)
@@ -866,17 +930,38 @@ function exchange(){
   if(!ready||generate!==true)return
   const sheet=el('canvas'),ctx=sheet.getContext('2d')
   const text=message.value.trim()
-  sheet.width=960;sheet.height=380+(gold.length?147+98*Math.ceil(gold.length/2):0)+56+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
+  sheet.width=960;sheet.height=539+(gold.length?147+98*Math.ceil(gold.length/2):0)+56+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
   function rect(x,y,w,h,color,r=20){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
   function write(t,x,y,size,color,max=900){ctx.fillStyle=color;ctx.font='bold '+size+'px "Microsoft YaHei",sans-serif';ctx.fillText(t,x,y,max)}
-  rect(0,0,960,sheet.height,'#e3f2fa',0)
-  rect(0,0,960,116,'#224967',0)
-  write('沐雪季  ·  星屿互助',42,76,48,'white');write('❄   星布谷地',706,72,31,'#c3ebff')
+  const H=sheet.height
+  function outline(x,y,w,h,r,col,lw){
+   ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke()
+  }
+  function star(x,y,r){
+   ctx.beginPath()
+   for(let j=0;j<8;j++){const v=j%2?r*.32:r;ctx.lineTo(x+Math.cos(j*Math.PI/4)*v,y+Math.sin(j*Math.PI/4)*v)}
+   ctx.closePath();ctx.fillStyle='#ffda7d';ctx.fill()
+  }
+  function panel(y,h,title,color,w,empty=false){
+   rect(24,y,912,h,'#fff5dc',26);outline(24,y,912,h,26,'#da9d43',4)
+   outline(31,y+7,898,h-14,21,'#eac782',2)
+   rect(43,y+12,w,53,color,17);outline(43,y+12,w,53,17,'#f5ce86',3)
+   star(71,y+38,13);write(title,96,y+50,31,'#fff9dd',w-68)
+   if(!empty)for(let j=0;j<3;j++)star(828+j*35,y+38,j===1?17:9)
+  }
+  rect(0,0,960,H,'#09254b',0)
+  if(sky.naturalWidth&&location.protocol!=='file:'){
+   ctx.drawImage(sky,0,0,sky.width,310,0,0,960,H-600)
+   ctx.drawImage(sky,0,310,sky.width,600,-356,H-600,1672,600)
+  }
+  outline(10,10,940,H-20,34,'#f6d690',5)
+  star(52,59,20);write('沐雪季 · 星屿互助',88,77,48,'#fff7db')
+  write('万象星簿',754,73,36,'#ffe196');star(726,59,12)
+  rect(45,110,870,2,'#e4bf75',0);star(480,111,13)
   let y=138
   for(const [list,g] of [[need,false],[have,true]]){
    const color=g?'#177163':'#614895'
-   rect(24,y,912,94+98*Math.ceil(list.length/2),'white',26)
-   write((g?'互助卡   我有多余':'求助卡   我还缺')+'  ·  '+list.length+' 种',50,y+54,34,color)
+   panel(y,94+98*Math.ceil(list.length/2),(g?'我有多余':'我还缺')+'  ·  '+list.length+' 种',color,338,!list.length)
    if(!list.length)write(g?'暂无多余':'暂无求助',730,y+54,29,color)
    y+=76
    list.forEach((r,i)=>{
@@ -891,12 +976,11 @@ function exchange(){
    y+=98*Math.ceil(list.length/2)+36
   }
   if(gold.length){
-   rect(24,y,912,128+98*Math.ceil(gold.length/2),'white',26)
-   write('上岛抓金   ·   还缺 '+gold.length+' 种',50,y+49,34,'#875414')
-   write('岛上刷到这些生物的话，能邀请我来抓吗？',50,y+90,27,'#815f38')
+   panel(y,128+98*Math.ceil(gold.length/2),'上岛抓金   ·   还缺 '+gold.length+' 种','#95581a',460)
+   write('岛上刷到这些生物的话，能邀请我来抓吗？',50,y+95,26,'#815f38')
    gold.forEach((r,i)=>{
     const x=44+i%2*442,b=y+111+Math.floor(i/2)*98,info=Object.fromEntries(r.info)
-    rect(x,b,430,88,'#fff3d9')
+    rect(x,b,430,88,'#ffedc5')
     ctx.drawImage(icons.get(r.id),x+10,b+6,76,76)
     write(r.name,x+93,b+38,29,'#363e50',225)
     write(info.地区,x+326,b+37,23,info.地区==='塔法'?'#a24039':info.地区==='禾夏'?'#237258':'#596677',92)
@@ -904,11 +988,12 @@ function exchange(){
    })
   }
   if(text){
-   const top=sheet.height-236-56
-   rect(24,top,912,212,'#fff9eb',26)
-   write('互助留言',52,top+49,31,'#905824')
+   const top=sheet.height-236-215
+   panel(top,212,'互助留言','#974f28',238)
+   for(let j=0;j<3;j++)rect(50,top+119+j*40,859,1,'#e9cb9c',0)
+   rect(821,top+16,71,43,'#efc47c',6);write('✉',837,top+52,36,'#865022')
    ctx.font='bold 32px "Microsoft YaHei",sans-serif'
-   let line='',base=top+100
+   let line='',base=top+106
    const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('zh').segment(text),v=>v.segment):Array.from(text)
    for(const ch of chars){
     if(line&&ctx.measureText(line+ch).width>848){write(line,52,base,32,'#413c36',848);base+=43;line=''}
@@ -916,14 +1001,14 @@ function exchange(){
    }
    write(line,52,base,32,'#413c36',848)
   }
-  const yFooter=sheet.height-56
-  rect(24,yFooter,912,44,'#c6e1f1',14)
+  const yFooter=sheet.height-68
+  rect(166,yFooter,628,49,'#102f51ed',24);outline(166,yFooter,628,49,24,'#f6d690',2)
   ctx.textAlign='center'
-  write(group.checked?'星布谷地小乐园   ·   QQ 群 745822909':'星布谷地小乐园   ·   沐雪季图鉴',480,yFooter+31,26,'#335a73')
+  write(group.checked?'星布谷地小乐园   ·   QQ 群 745822909':'万象星簿   ·   沐雪季图鉴',480,yFooter+34,25,'#fff6dc')
   preview.src=sheet.toDataURL()
  }
  sync();switchTo(false);draw()
- Promise.all([...icons.values()].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
+ Promise.all([sky.decode().catch(()=>{}),...[...icons.values()].map(i=>i.decode())]).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
 }
 
 })();;const catalog=["b41082", "b41097", "b41098", "b41099", "b41100", "b41101", "b41102", "b41103", "b41104", "b41105", "b41106", "b41107", "b41318", "b41319", "b41320", "b41321", "b41322", "b41323", "b41324", "b41325", "b41326", "b41327", "b41328", "b41329", "b41002", "b41003", "b41006", "b41007", "b41008", "b41011", "b41013", "b41014", "b41017", "b41018", "b41019", "b41058", "b41059", "b41060", "b41061", "b41062", "b41069", "b41070", "b41074", "b41075", "b41012", "b41015", "b41048", "b41050", "b41264", "b41268", "b41277", "b41280", "b41251", "b41253", "b41254", "b41255", "b41256", "b41258", "b41259", "b41261", "b41262", "b41263", "b41267", "b41270", "b41285", "b41286", "b41287", "b41288", "b41077", "b41079", "b41080", "b41081", "b41083", "b41084", "b41085", "b41086", "b41087", "b41088", "b41298", "b41299", "b41300", "b41301", "b41302", "b41303", "b41304", "b41305", "b41307", "b41309", "b41004", "b41005", "b41009", "b41010", "b41016", "b41024", "b41049", "b41051", "b41067", "b41068", "b41252", "b41257", "b41260", "b41265", "b41266", "b41269", "b41278", "b41279", "b41293", "b41001", "b41020", "b41021", "b41022", "b41023", "b41064", "b41066", "b41119", "b41271", "b41272", "b41273", "b41274", "b41275", "b41289", "b41290", "b41292", "b41052", "b41053", "b41054", "b41055", "b41056", "b41071", "b41072", "b41073", "b41276", "b41281", "b41282", "b41283", "b41284", "b41295", "b41296", "b41297", "b44124", "b44134", "b44155", "b44156", "b44157", "b44158", "b44159", "b44160", "b44161", "b44162", "b44163", "b44164", "b44053", "b44073", "b44083", "b44093", "b44102", "b44103", "b44106", "b44108", "b44112", "b44052", "b44061", "b44064", "b44067", "b44078", "b44096", "b44107", "b44137", "b44054", "b44062", "b44066", "b44069", "b44094", "b44100", "b44101", "b44135", "b44136", "b44055", "b44074", "b44084", "b44087", "b44099", "b44114", "b44119", "b44120", "b44068", "b44098", "b44118", "b44121", "b44122", "b44123", "b44125", "b44126", "b44127", "b44128", "b44129", "b44130", "b44132", "b44133", "b44138", "b44139", "b44140", "b44056", "b44058", "b44059", "b44060", "b44063", "b44065", "b44070", "b44071", "b44072", "b44075", "b44076", "b44077", "b44085", "b44086", "b44095", "b44097", "b44113", "b44057", "b44079", "b44080", "b44081", "b44082", "b44109", "b44110", "b44111", "b44088", "b44089", "b44090", "b44091", "b44092", "b44115", "b44116", "b44117", "b43069", "b43072", "b43112", "b43113", "b43114", "b43115", "b43116", "b43117", "b43118", "b43119", "b43120", "b43121", "b43004", "b43007", "b43011", "b43014", "b43017", "b43018", "b43020", "b43023", "b43029", "b43030", "b43032", "b43034", "b43035", "b43036", "b43043", "b43044", "b43062", "b43064", "b43068", "b43070", "b43097", "b43133", "b43005", "b43026", "b43052", "b43053", "b43073", "b43075", "b43076", "b43077", "b43079", "b43080", "b43083", "b43090", "b43091", "b43092", "b43093", "b43094", "b43095", "b43096", "b43001", "b43016", "b43024", "b43025", "b43027", "b43031", "b43033", "b43056", "b43058", "b43085", "b43086", "b43087", "b43088", "b43089", "b43037", "b43038", "b43039", "b43040", "b43041", "b43042", "b43061", "b43063", "b43054", "b43055", "b43057", "b43059", "b43060", "b43065", "b43066", "b43067", "p30219", "p30220", "p30221", "p30222", "p30223", "p30214", "p30215", "p30216", "p30217", "p30218", "p120007", "p120008", "p120009", "p120010", "p120011", "p120081", "p120082", "p120083", "p120084", "p120085", "p120026", "p120027", "p120028", "p120029", "p120030", "p30260", "p30261", "p30262", "p30263", "p30264", "p120039", "p120040", "p120041", "p120042", "p120043", "p120053", "p120054", "p120055", "p120056", "p120057", "p120067", "p120068", "p120069", "p120070", "p120071", "p120095", "p120096", "p120097", "p120098", "p120099", "p120109", "p120110", "p120111", "p120112", "p120113", "p120123", "p120124", "p120125", "p120126", "p120127", "p120137", "p120138", "p120139", "p120140", "p120141", "p120151", "p120152", "p120153", "p120154", "p120155", "p120165", "p120166", "p120167", "p120168", "p120169", "p120179", "p120180", "p120181", "p120182", "p120183", "p120207", "p120208", "p120209", "p120210", "p120211", "p50194", "p50196", "p50303", "p56000", "p56001", "p56002", "p52009", "p52012", "p52015", "p56025", "p56026", "p56027", "p50214", "p50216", "p52060", "p56013", "p56014", "p56015", "p56016", "p52018", "p52021", "p52024", "p56028", "p56029", "p56030", "p52000", "p52003", "p52006", "p56022", "p56023", "p56024", "p50198", "p50202", "p50305", "p56003", "p56004", "p56005", "p50200", "p50204", "p50307", "p56006", "p56007", "p56008", "p50206", "p50208", "p52054", "p56009", "p56010", "p56011", "p56012", "p50210", "p50212", "p52057", "p56017", "p56018", "p56019", "p56020", "p56021", "p52027", "p52030", "p52033", "p56035", "p56036", "p56037", "p56038", "p52036", "p52039", "p52042", "p56039", "p56040", "p56041", "p56042", "p56043", "p52045", "p52048", "p52051", "p56031", "p56032", "p56033", "p56034", "p52063", "p52066", "p52069", "p56044", "p56045", "p56046", "p56047", "p52072", "p52075", "p52078", "p56048", "p56049", "p56050", "p50134", "p50135", "p50193", "p50232", "p50235", "p50270", "p50274", "p50295", "p50333", "p50337", "p50341", "p50345", "p50349", "p50353", "p50362", "p50366", "p51002", "p51006", "p51011", "p51016", "p50000", "p50130", "p50131", "p50132", "c2010029", "c2010036", "c2010038", "c2010040", "c2010043", "c2010046", "c2010047", "c2010075", "c2010096", "c2010028", "c2010031", "c2010049", "c2010050", "c2010051", "c2010059", "c2010061", "c2010064", "c2010066", "c2010067", "c2010068", "c2010077", "c2010089", "c2010502", "c2010300", "c2010301", "c2010302", "c2010305", "c2010306", "c2010307", "c2010310", "c2010311", "c2010314", "c2010320", "c2010321", "c2010333", "c2040013", "c2040014", "c2040015", "c2010027", "c2010032", "c2010037", "c2010041", "c2010052", "c2010054", "c2010065", "c2010076", "c2010082", "c2010090", "c2010091", "c2010095", "c2010504", "c2010048", "c2010056", "c2010057", "c2010060", "c2010080", "c2010097", "c2010098", "c2010099", "c2010312", "c2010313", "c2010315", "c2010316", "c2010318", "c2010322", "c2010323", "c2010325", "c2010326", "c2010327", "c2010328", "c2010329", "c2010330", "c2010331", "c2010334", "c2010336", "c2010024", "c2010025", "c2010026", "c2010069", "c2010100", "c2010101", "c2010102", "c2010103", "c2010104", "c2010105", "c2010106", "c2010107", "c2010108", "c2010109", "c2010110", "c2010111", "c2010112", "c2010113", "c2010114", "c2010115", "c2010116", "c2010117", "c2010118", "c2010119", "c2040010", "c2040011", "c2040012", "c2010053", "c2010055", "c2010058", "c2010083", "c2010324", "c2010335", "c2010030", "c2010033", "c2010034", "c2010035", "c2010039", "c2010042", "c2010044", "c2010045", "c2010062", "c2010063", "c2010074", "c2010078", "c2010079", "c2010081", "c2010084", "c2010085", "c2010086", "c2010087", "c2010088", "c2010092", "c2010093", "c2010094", "c2010303", "c2010304", "c2010308", "c2010309", "c2010317", "c2010319", "c2010332", "c2010500", "c2010501", "c2010503", "c2010505", "c2010506", "c2010507", "c2010508", "c2040020", "c2040021", "c2040022", "c2040023", "c2040024", "c2040025", "c2040026", "c2040027", "c2010070", "c2010071", "c2010072", "c2010073", "c2010340"];
