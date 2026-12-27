@@ -528,10 +528,16 @@ body .toolrail{padding-inline:110px}
  }
  function matchCard(im,refs){
   const h=Math.round(960*im.height/im.width)
-  const sizes=[0,120,236,356,147,267,383,503]
+  // 单行群号横条与旧版卡片的高度可能接近，按横条左侧底色识别。
+  const probe=canvas(1,1),scale=im.width/960
+  probe.getContext('2d').drawImage(im,80*scale,im.height-34*scale,20*scale,8*scale,0,0,1,1)
+  const [red,green,blue]=pixels(probe)
+  probe.getContext('2d').drawImage(im,80*scale,im.height-17*scale,20*scale,2*scale,0,0,1,1)
+  const slim=pixels(probe)[0]<214&&Math.abs(red-198)<12&&Math.abs(green-225)<12&&Math.abs(blue-241)<12
+  const sizes=slim?[56,292,203,439]:[0,120,236,356,147,267,383,503]
   const error=v=>Math.abs(h-380-v-98*Math.round((h-380-v)/98))
   const extra=sizes.sort((a,b)=>error(a)-error(b)).find(v=>error(v)<=5)
-  const hasGold=[147,267,383,503].includes(extra)
+  const hasGold=[147,267,383,503,203,439].includes(extra)
   const tail=extra-(hasGold?147:0)
   if(extra===undefined)throw Error('请使用完整互助卡原图。')
   const rows=Math.round((h-380-extra)/98)
@@ -824,6 +830,7 @@ body .toolrail{padding-inline:110px}
 
 
 
+
 function exchange(){
  const box=panel('exchange','沐雪季 · 星屿互助')
  const all=rows.filter(r=>map.winter.includes(r.id)&&[0,2].includes(r.q)).sort((a,b)=>b.q-a.q)
@@ -873,12 +880,7 @@ function exchange(){
  memo.append(title,count,reset,message,el('small','留言会印在图片下方，星级和焕彩需求请双方自行核对。'))
  count.textContent='0 / 60'
  message.oninput=()=>{count.textContent=message.value.length+' / 60';draw()}
- const share=el('div',undefined,'xshare'),invite=el('input'),choice=el('label')
- invite.type='checkbox'
- try{invite.checked=localStorage.getItem('wanxiang.exchange.invite')==='1'}catch{}
- invite.onchange=()=>{try{localStorage.setItem('wanxiang.exchange.invite',invite.checked?'1':'0')}catch{}}
- choice.append(invite,el('span','在图片底部附上「星布谷地小乐园」QQ群 745822909'))
- share.append(el('strong','发给好友，或发到你常去的星布谷地玩家群'),el('p','谁都能免费制卡，不用加群。也可以来我们的小乐园找人互补。'),choice,el('small','转发前请确认群规允许分享其他群号。'))
+ const share=el('p','图片含 QQ 群号，转发前请确认群规允许。','xshare')
  maker.append(bar,warning,share,memo,layout);box.append(nav,maker)
  const scan=installScan({box,maker,nav,all,qty,missing,bottom,switchTo,button,el,omit})
  box.showModal()
@@ -934,7 +936,7 @@ function exchange(){
   if(!ready||generate!==true)return
   const sheet=el('canvas'),ctx=sheet.getContext('2d')
   const text=message.value.trim()
-  sheet.width=960;sheet.height=380+(gold.length?147+98*Math.ceil(gold.length/2):0)+(invite.checked?120:0)+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
+  sheet.width=960;sheet.height=380+(gold.length?147+98*Math.ceil(gold.length/2):0)+56+(text?236:0)+98*(Math.ceil(need.length/2)+Math.ceil(have.length/2))
   function rect(x,y,w,h,color,r=20){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
   function write(t,x,y,size,color,max=900){ctx.fillStyle=color;ctx.font='bold '+size+'px "Microsoft YaHei",sans-serif';ctx.fillText(t,x,y,max)}
   rect(0,0,960,sheet.height,'#e3f2fa',0)
@@ -972,7 +974,7 @@ function exchange(){
    })
   }
   if(text){
-   const top=sheet.height-236-(invite.checked?120:0)
+   const top=sheet.height-236-56
    rect(24,top,912,212,'#fff9eb',26)
    write('互助留言',52,top+49,31,'#905824')
    ctx.font='bold 32px "Microsoft YaHei",sans-serif'
@@ -984,13 +986,10 @@ function exchange(){
    }
    write(line,52,base,32,'#413c36',848)
   }
-  if(invite.checked){
-   const y=sheet.height-120
-   rect(24,y,912,98,'#cee6f5')
-   write('星布谷地小乐园',52,y+42,31,'#224967')
-   write('互补图鉴 · 交流攻略 · 分享游戏日常',52,y+78,24,'#385e76')
-   write('QQ 群  745822909',604,y+61,32,'#224967',304)
-  }
+  const yFooter=sheet.height-56
+  rect(24,yFooter,912,44,'#c6e1f1',14)
+  ctx.textAlign='center'
+  write('星布谷地小乐园   ·   QQ 群 745822909',480,yFooter+31,26,'#335a73')
   preview.src=sheet.toDataURL()
  }
  sync();switchTo(false);draw()
@@ -1072,15 +1071,11 @@ const openHunt=button("缺失生物速查",()=>{location.hash="hunt"});openHunt.
 #exchange #xpreview>div{display:flex;justify-content:space-between;position:sticky;top:0;background:#e3f2fa;padding:9px 0}
 #exchange #xpreview img{display:block;border-radius:12px}
 @media(max-width:620px){.deskTools{flex-wrap:wrap;justify-content:center;width:96%}}
-#exchange .xshare{background:#e1eff9;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:14px;line-height:1.6}
-#exchange .xshare p{margin:2px 0 6px}
-#exchange .xshare label{display:flex;align-items:center;gap:6px;cursor:pointer}
-#exchange .xshare input{width:18px;height:18px;flex:none;accent-color:#24577d}
-#exchange .xshare small{color:#486479;margin-left:27px}
 #exchange .goldInclude{display:flex;align-items:center;gap:8px;color:#75490f;background:#fff1cb;padding:10px;border-radius:12px;font-weight:bold}
 #exchange .goldInclude input{width:20px;height:20px;accent-color:#845414}
 #exchange .goldHead{display:flex;align-items:center;margin-top:12px}
 #exchange .goldHead strong{margin-right:auto}
 #exchange .xgrid small{display:block;font-weight:400;font-size:12px}
 #exchange .xbar strong{min-width:0;line-height:1.4}
+#exchange .xshare{margin:0 0 8px;padding:0 2px;font-size:12px;line-height:1.5;color:#466578}
 </style>
