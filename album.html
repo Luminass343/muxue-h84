@@ -939,18 +939,23 @@ function exchange(){
    const imageData=preview.src.split(',')[1]
    const blob=new Blob([Uint8Array.from(atob(imageData),v=>v.charCodeAt(0))],{type:'image/png'})
    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
-   caption.textContent='图片已复制，去群里 @ 对方后粘贴即可。'
-  }catch{caption.textContent='浏览器未允许复制，请保存图片或长按图片。'}
+   copyImage.textContent='已复制 ✓'
+   caption.textContent='图片已复制，到 QQ 聊天框按 Ctrl+V 粘贴。'
+  }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后用 QQ 的图片按钮发送。'}
  })
  actions.append(back,copyImage,download)
- modal.append(actions,preview,caption)
+ caption.setAttribute('role','status')
+ modal.append(actions,caption,preview)
  box.append(modal)
  function showImage(reply){
   back.textContent=reply?'返回匹配':'返回修改'
   preview.alt=reply?'沐雪季互助回复':'沐雪季互助'
   modal.setAttribute('aria-label',preview.alt+'预览')
-  copyImage.hidden=!reply||!navigator.clipboard?.write||!window.ClipboardItem
-  caption.textContent=reply?'含 QQ 群号，请确认群规。保存或复制后，在群里 @ 对方发送。':'也可以长按图片保存'
+  copyImage.hidden=!navigator.clipboard?.write||!window.ClipboardItem
+  copyImage.textContent='复制图片'
+  copyImage.classList.add('primary')
+  download.classList.toggle('primary',copyImage.hidden)
+  caption.textContent=copyImage.hidden?'可长按保存，再用 QQ 的图片按钮发送。':'发 QQ 推荐点「复制图片」，然后到聊天框粘贴。'
   modal.showModal();modal.scrollTop=0
  }
  const save=button('生成互助卡',()=>{draw(true);showImage(false)},'primary')
@@ -1236,4 +1241,8 @@ const openHunt=button("缺失生物速查",()=>{location.hash="hunt"});openHunt.
 @media(max-width:380px){#exchange .xitems>div{grid-template-columns:1fr 1fr;font-size:12px}#exchange .xitems img{width:32px;height:32px}#exchange .xmatchline{font-size:12px}}
 @media(min-width:381px){#exchange .xitems>div{grid-template-columns:repeat(auto-fill,minmax(143px,1fr))}}
 
+
+#exchange #xpreview small{display:block;font-size:13px;line-height:1.45;padding:2px 0 9px}
+#exchange #xpreview>div{flex-wrap:wrap;z-index:1}
+@media(max-width:360px){#exchange #xpreview button{font-size:12px;padding:8px 5px}}
 </style>
