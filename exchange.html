@@ -133,7 +133,7 @@ canvas#face{width:100%;border-radius:16px;margin:12px 0}
 #setup span{margin-top:auto;border-top:1px solid #71471836;padding-top:10px;font-size:15px;width:100%}
 @media(max-width:780px){h1{margin-top:4svh}#setup>p:first-child{font-size:14px;margin-bottom:16px}#setup .actions{gap:12px}#setup .actions button{padding:12px 17px;width:min(350px,100%)}#setup small{font-size:14px;line-height:1.48;margin:4px 0 9px}#setup span{font-size:14px;padding-top:7px}#setup strong{font-size:20px}#hint{margin-top:14px;font-size:13px}}
 </style>
-<main><nav>✦　沐雪<button id="mine">我的万象　›</button></nav>
+<main><nav><button onclick="document.getElementById('mxNav').showModal()">☰　切换页面</button><button id="mine">我的万象　›</button></nav>
 <h1>万象互助</h1>
 <div id="setup"><p>快速找人互补，还是顺便查查去哪抓？</p>
 <div class="actions">
@@ -144,6 +144,8 @@ canvas#face{width:100%;border-radius:16px;margin:12px 0}
 <div id="readyArea" hidden><p>选出你缺的、你多的，做张卡分享给其他玩家。</p>
 <div class="actions"><button id="make">制作互助卡<small>勾选需求 · 填写多余数量</small></button><button id="match">识图匹配<small>收到别人的卡？看看能换什么</small></button></div>
 <p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更改录入范围</button> <button id="editData">更新记录</button></div><p style="margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
+<style>#mxNav a{display:block;margin:10px auto;padding:13px 20px}#mxNav a::after{content:'›';float:right}#mxNav{max-width:380px}</style>
+<dialog id="mxNav" aria-label="切换页面"><div class="hubBar"><strong>✦ 沐雪 · 切换页面</strong><button aria-label="关闭菜单" onclick="this.closest('dialog').close()">×</button></div><a href="album.html">万象收藏</a><a href="gifts.html">友邻赠礼</a><a href="index.html">沐雪季图鉴</a><a href="flowers.html">花朵杂交</a><a href="cooking.html">烹饪手册</a></dialog>
 <dialog id="profile"><div class="hubBar"><b>我的万象</b><button onclick="this.closest('dialog').close()">关闭</button></div>
 <canvas id="face" width="900" height="396"></canvas>
 <a href="album.html">管理图鉴</a><a href="index.html">沐雪季</a><button id="share">保存档案图</button>
