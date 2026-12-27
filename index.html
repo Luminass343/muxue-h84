@@ -604,7 +604,8 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
  }
  function show(b){
   pane.classList.remove("matched");resetBatch();file.multiple=b;videoPick.hidden=!b;stop.hidden=true
-  hint.textContent=b?'Ctrl + V 连续粘贴，或拖入多张截图':'Ctrl + V 粘贴，或拖入一张互助卡'
+  const touch=matchMedia('(pointer:coarse), (max-width: 760px)').matches
+  hint.textContent=touch?(b?'可多次添加背包截图，也可导入录屏':'从相册选择一张完整互助卡，原图更准'):b?'Ctrl + V 连续粘贴，或拖入多张截图':'Ctrl + V 粘贴，或拖入一张互助卡'
   ++run;bag=b;maker.hidden=true;nav.hidden=b;back.hidden=!b;pane.hidden=false
   make.classList.remove('primary');match.classList.add('primary')
   out.replaceChildren();file.value='';note.hidden=false
@@ -653,7 +654,7 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
  }
  // 从带弹窗边框的截图定位深蓝标题和群号条。无边框原图保留原始尺寸。
  function cardArea(im){
-  const w=Math.min(960,im.width),h=Math.round(im.height*w/im.width)
+  const w=Math.min(1920,im.width),h=Math.round(im.height*w/im.width)
   if(w<180||h<100||h>12000)throw Error('图片尺寸不适合识别，请使用完整互助卡。')
   const view=canvas(w,h);view.getContext('2d').drawImage(im,0,0,w,h)
   const a=pixels(view)
@@ -662,25 +663,35 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    return Math.abs(a[i]-r)<t&&Math.abs(a[i+1]-g)<t&&Math.abs(a[i+2]-b)<t
   }
   const blue=(x,y)=>near(x,y,34,73,103,22)
-  let start=-1
+  // 用标题上下的连续蓝色带定位，避开聊天侧栏和弹窗按钮。
+  let start=-1,l=0,width=0
   for(let y=0;y<h;y++){
-   let n=0
-   for(let x=0;x<w;x+=4)if(blue(x,y))n++
-   if(n*4>w*.55){start=y;break}
+   for(let x=0;x<w;){
+    if(!blue(x,y)){x++;continue}
+    const left=x
+    while(x<w&&blue(x,y))x++
+    const span=x-left
+    if(span<180||span<=width||y+span*.11>=h)continue
+    let hits=0
+    for(let k=1;k<20;k++)if(blue(left+Math.floor(k*span/20),y+Math.floor(span*.105)))hits++
+    if(hits>=15){width=span;l=left;start=y}
+   }
   }
   if(start<0)throw Error('没找到互助卡标题，请粘贴带完整蓝色标题的卡片。')
-  const cy=start+Math.round(w*.085)
-  let l=0,r=w-1
-  while(l<w&&!blue(l,cy))l++
-  while(r>l&&!blue(r,cy))r--
-  const width=r-l+1
+  while(start>0&&blue(l+Math.floor(width/2),start-1))start--
   if(start<3&&width>=w-5)return im
-  if(width<w*.6)throw Error('请使用完整互助卡原图。')
-  const sc=width/960,x=l+Math.round(width*.56)
+  const sc=width/960
+  // 新版群号在中间，旧版两侧都有文字，分别检查多处底色。
+  const cols=[.08,.13,.18,.22,.45,.5,.55,.78,.82,.87,.92].map(v=>l+Math.round(width*v))
+  function footer(y){
+   let n=0
+   for(const x of cols)if(near(x,y,202,228,243,11))n++
+   return n>=4
+  }
   for(let y=h-1;y>start+350*sc;y--){
-   if(!near(x,y,202,228,243,11))continue
+   if(!footer(y))continue
    let top=y
-   while(top>start&&near(x,top-1,202,228,243,11))top--
+   while(top>start&&footer(top-1))top--
    const size=(y-top+1)/sc
    if(Math.abs(size-44)>6&&Math.abs(size-98)>6){y=top;continue}
    const height=Math.round((y+1-start)/sc+(size<70?12:22))
@@ -890,7 +901,7 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
  }
  function report(){
   status.textContent=(batch.pending?'识别中，剩余 '+batch.pending+' 张':bag?'已添加 '+batch.images.length+' 张，点图号可移除。':'')+batch.errors.join(' ')
-  if(!bag&&!batch.pending&&!batch.errors.length&&out.children.length)status.textContent='已识别，继续粘贴或拖入可换一张。'
+  if(!bag&&!batch.pending&&!batch.errors.length&&out.children.length)status.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'已识别，可重新选择另一张卡。':'已识别，继续粘贴或拖入可换一张。'
   const ok=bag&&out.querySelector('button.primary');if(ok)ok.disabled=!!batch.pending
  }
  async function scanVideo(url,state,id){
@@ -1065,7 +1076,7 @@ function exchange(){
    const blob=new Blob([Uint8Array.from(atob(imageData),v=>v.charCodeAt(0))],{type:'image/png'})
    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
    copyImage.textContent='已复制 ✓'
-   caption.textContent='图片已复制，到 QQ 聊天框按 Ctrl+V 粘贴。'
+   caption.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'图片已复制，长按 QQ 输入框粘贴。':'图片已复制，到 QQ 聊天框按 Ctrl+V 粘贴。'
   }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后用 QQ 的图片按钮发送。'}
  })
  actions.append(back,copyImage,download)
@@ -1141,7 +1152,7 @@ function exchange(){
   bagLink.hidden=g!==true
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g===true)
   toggle.hidden=g||!missing.length;top.hidden=!!g;bottom.hidden=search.hidden=g!==true
-  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存仅保存在当前浏览器，不随备份迁移。':missing.length?'已勾选图鉴缺的紫色和白色生物。取消勾选只影响本次发图。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'仅限沐雪季紫色、白色生物。导入背包截图或录屏，或在下方手填愿意分享的数量。点 × 移除。多余库存仅保存在当前浏览器，不随备份迁移。':missing.length?'默认勾选图鉴缺的紫色和白色生物。取消后，制卡和识图匹配都会跳过它，不改图鉴。求助选择与留言只在当前标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('全选 / 清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,bagLink,toggle,search,top,goldPanel,bottom);layout.append(editor)
@@ -1151,7 +1162,13 @@ function exchange(){
  message.maxLength=60;message.placeholder='例如：我还有一条焕彩黑鱼，想换焕彩海鱼。'
  const reset=button('清空',()=>{message.value='';message.oninput();message.focus()})
  memo.append(title,count,reset,message,el('small','留言会印在图片下方，星级和焕彩需求请双方自行核对。'))
- count.textContent='0 / 60'
+ const draftKey=key+'.draft'
+ try{
+  const draft=JSON.parse(sessionStorage.getItem(draftKey)||'{}')
+  if(Array.isArray(draft.omit))for(const r of missing)if(draft.omit.includes(r.id))omit.add(r.id)
+  if(typeof draft.message==='string')message.value=draft.message.slice(0,60)
+ }catch{}
+ count.textContent=message.value.length+' / 60'
  message.oninput=()=>{count.textContent=message.value.length+' / 60';draw()}
  const share=el('p','图片含 QQ 群号，转发前请确认群规允许。','xshare')
  maker.append(bar,warning,share,memo,layout);box.append(nav,maker)
@@ -1202,6 +1219,7 @@ function exchange(){
  }
  let ready=false
  function draw(generate=false){
+  try{sessionStorage.setItem(draftKey,JSON.stringify({omit:[...omit],message:message.value}))}catch{}
   const need=missing.filter(r=>checks.get(r.id).checked),have=all.filter(r=>qty[r.id])
   const gold=include.checked?goldList.filter(r=>goldChecks.get(r.id).checked):[]
   summary.textContent='求助 '+need.length+' 种 · 多余 '+have.length+' 种'+(gold.length?' · 上岛 '+gold.length+' 种':'')
@@ -1266,7 +1284,7 @@ function exchange(){
   preview.src=sheet.toDataURL()
  }
  sync();switchTo(false);draw()
- Promise.all([...icons.values()].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开试验页。')
+ Promise.all([...icons.values()].map(i=>i.decode())).then(()=>{ready=true;draw()}).catch(()=>warning.textContent='图标未加载，请重新打开互助卡。')
 }
 
 })();</script>
