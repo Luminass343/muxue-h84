@@ -225,10 +225,174 @@ main h1{margin-top:clamp(12px,5vh,60px);font-size:clamp(36px,5vw,58px)}
 <div id="setup">
 <div class="actions">
 <button id="direct"><strong>直接选择</strong><small>我知道自己缺什么、能送什么</small><span>勾选供需即可制卡 · 不改图鉴</span></button>
-<button id="short"><strong>轻量录入</strong><small>我想对照游戏，看看沐雪季还缺什么</small><span>勾选 48 种生物 · 自动整理缺项</span></button>
+<button id="short"><strong>轻量录入</strong><small>我想快速核对沐雪季 48 种生物</small><span>截图、录屏或手动勾选 · 整理缺项</span></button>
 <button id="full"><strong>完整录入</strong><small>我想整理万象收藏，长期更新进度</small><span>截图、录屏或手动录入 · 可上岛抓金</span></button>
 </div>
 <button id="backMx" hidden style="margin-top:18px" onclick="renderHome()">‹ 返回制卡和识图匹配</button><p id="hint"></p></div>
+<style>
+#winterRead{width:min(940px,97vw);max-width:100vw;max-height:94dvh;text-align:left;padding:0 14px 12px;background:#f4faff}
+#winterRead header,#winterRead footer{display:flex;justify-content:space-between;align-items:center;gap:6px;position:sticky;background:#f4faff;z-index:2;padding:10px 0}
+#winterRead header{top:0}#winterRead footer{bottom:0;border-top:1px solid #bed4e5}
+#winterRead button{font-size:14px;padding:8px 12px;flex:none}
+#winterRead button:disabled{opacity:.5}
+#winterRead .wrMap{position:relative;aspect-ratio:800/450;overflow:hidden;border-radius:12px}
+#winterRead .wrMap img{width:100%;display:block}
+#winterRead .wrMap button{position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(22px,5vw,34px);height:clamp(22px,5vw,34px);background:#294d69bf;color:white;border:2px solid white;box-shadow:0 1px 4px #22354677}
+#winterRead .wrMap button[aria-pressed=true]{background:#137865}
+#winterRead .wrMap button:disabled{background:#3759a0;opacity:1}
+#winterRead h4{margin:14px 0 4px;color:#194c71}
+#winterRead .wrNames{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));font-size:14px;gap:4px;margin-top:6px}
+#winterRead .wrNames label{padding:5px;background:#e6eff7;border-radius:8px;cursor:pointer}
+#winterRead .wrNames label:has(:checked){background:#d8f1e8}
+#winterRead small,#wrState{font-size:14px;line-height:1.5;display:block;margin-top:6px}
+#winterRead footer{font-size:14px}
+</style>
+<dialog id="winterRead" aria-label="识别沐雪季图鉴">
+<header><b>沐雪季图鉴 · 核对已收集</b><button id="wrExit">取消</button></header>
+<div id="wrZone"><strong></strong><button class="primary" id="wrPic"></button><button id="wrMovie"></button><button id="wrReset">清空本次</button>
+<input id="wrImages" type="file" accept="image/*" hidden multiple><input id="wrVideo" type="file" accept="video/*" hidden></div>
+<div id="wrGuide"></div><div id="wrState" role="status"></div><div id="wrList"></div>
+<footer><span id="wrTotal"></span><button class="primary" id="wrApply" disabled>点亮所选</button></footer>
+</dialog>
+<script>
+;(()=>{
+const pages=[[["b41097", "淡红墨头鱼", 1436, 383, 156, 96], ["b41082", "银鱼", 1805, 364, 162, 72], ["b41100", "雪丽旗鳉", 2103, 398, 211, 126], ["b41099", "伯氏妊丽鱼", 587, 525, 190, 135], ["b41103", "黑鱼", 932, 512, 364, 161], ["b41098", "薄荷炫彩灯鱼", 1226, 596, 145, 74], ["b41102", "写鲤", 1649, 642, 341, 174], ["b41101", "带纹狗鱼", 2080, 653, 250, 112], ["b41106", "白斑狗鱼", 688, 854, 547, 240], ["b41107", "黑斑狗鱼", 1039, 1031, 524, 231], ["b41105", "多鳞沙粒魟", 1540, 884, 610, 324], ["b41104", "银龙鱼", 1954, 965, 570, 232]], [["b44134", "青山蜗牛", 584, 426, 169, 189], ["b44124", "血红环瓢虫", 855, 544, 139, 184], ["b44157", "酢浆灰蝶", 1108, 407, 185, 134], ["b44164", "暴风雪豹纹守宫", 1443, 534, 367, 156], ["b44162", "藤豹大蚕蛾", 1795, 450, 418, 245], ["b44163", "宝绿灰蝶", 2111, 511, 191, 169], ["b44160", "金斑黑花金龟", 598, 801, 378, 234], ["b44155", "白金龟", 903, 973, 239, 134], ["b44158", "白玉蜗牛", 1150, 774, 245, 272], ["b44161", "行军蚁", 1397, 950, 105, 208], ["b44156", "虎头蜂", 1700, 908, 388, 250], ["b44159", "蓝额疏脉蜻", 2068, 891, 389, 248]], [["b41323", "狮鲆", 626, 480, 198, 125], ["b41325", "蓝斑条尾魟", 959, 534, 326, 185], ["b41324", "豹鳎", 1556, 374, 202, 118], ["b41322", "半光密光鳃鱼", 2008, 369, 146, 91], ["b41326", "黑斑条尾魟", 1350, 682, 560, 317], ["b41321", "真多棘鳞鲀", 1806, 621, 215, 151], ["b41318", "角扳机鲀", 2107, 669, 222, 155], ["b41329", "金黄突额隆头鱼", 643, 864, 423, 248], ["b41328", "黑鲔", 1056, 980, 464, 261], ["b41319", "老虎斑", 1451, 956, 293, 212], ["b41320", "帝王鲑", 1775, 938, 298, 145], ["b41327", "孔雀鲆", 2092, 992, 248, 156]], [["b43117", "花斑箱蟹", 603, 468, 330, 300], ["b43072", "秀丽硬壳寄居蟹", 916, 425, 136, 167], ["b43113", "丑招潮蟹", 1220, 470, 191, 188], ["b43069", "水晶蟹", 1528, 463, 340, 293], ["b43115", "皇金鲍", 1840, 435, 117, 169], ["b43112", "白对虾", 2118, 465, 101, 362], ["b43114", "斑蘑海胆", 544, 886, 207, 173], ["b43116", "拥剑梭子蟹", 879, 871, 350, 330], ["b43119", "猩猩海菊蛤", 1237, 888, 315, 286], ["b43120", "大王具足虫", 1533, 907, 190, 288], ["b43118", "拟海螯虾", 1840, 867, 274, 390], ["b43121", "肥胖秃头蟹", 2113, 902, 181, 159]]],names=['河鱼','陆地','海鱼','海岸'],results=new Map()
+const dialog=document.querySelector('#winterRead'),zone=document.querySelector('#wrZone')
+window.mxImportPanel({zone,hint:zone.querySelector('strong'),pick:wrPic,video:wrMovie,note:wrGuide,steps:[
+ ['打开游戏里的沐雪季生物','按 F1 或点雪花，进入「沐雪季星海」，点禾夏 H84 右上角的「沐雪季生物」。'],
+ ['截图或录屏','用 16:9 横屏原图，保留左侧页签和整本图鉴。河鱼、海鱼、陆地、海岸可分开截，录屏时每页停 2 秒，避开切页动画。'],
+ ['对照原图核对','绿色勾表示本次选中，蓝色勾是已有收藏。点标记或名称修正。每页使用最近一次识别的画面，确认只新增，不改背包。']
+]})
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+canvas.width=800;canvas.height=450
+function inspect(media){
+ const w=media.videoWidth||media.naturalWidth,h=media.videoHeight||media.naturalHeight
+ if(w<640||Math.abs(w/h-16/9)>.025)return null
+ ctx.drawImage(media,0,0,800,450)
+ const data=ctx.getImageData(0,0,800,450).data
+ function red(x,y,w,h){
+  let sum=0
+  for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)sum+=data[4*(800*j+i)]
+  return sum/(w*h)
+ }
+ const tabs=[125,175,225].map(y=>red(78,y-6,7,12))
+ if(tabs.filter(v=>v>168).length!==1||tabs.filter(v=>v<110).length!==2)return null
+ let page=[0,1,3][tabs.findIndex(v=>v>168)]
+ if(!page){
+  const l=red(187,116,50,4),r=red(300,116,50,4)
+  if(Math.min(l,r)>120||Math.max(l,r)<155)return null
+  page=l<r?0:2
+ }
+ const slots=pages[page].map(([id,name,x,y,w,h])=>{
+  let colored=0,gray=0,count=0
+  for(let j=Math.round((y-.28*h)/3.2);j<(y+.28*h)/3.2;j++)for(let i=Math.round((x-.28*w)/3.2);i<(x+.28*w)/3.2;i++){
+   const p=4*(800*j+i),r=data[p],g=data[p+1],b=data[p+2]
+   count++
+   if(b<183||r>187&&g<213)colored++
+   if(Math.abs(r-165)<16&&Math.abs(g-189)<16&&Math.abs(b-204)<16)gray++
+  }
+  return {id,name,x,y,lit:colored/count>.13,uncertain:colored/count<=.13&&gray/count<.13}
+ })
+ if(slots.filter(x=>x.uncertain).length>2)return null
+ return {page,slots,key:page+':'+slots.map(x=>+x.lit).join('')}
+}
+let run=0,busy=false,stopMedia=null
+function refresh(){
+ const current=WX.ids(),count=[...results.values()].flatMap(r=>r.slots).filter(s=>s.lit&&!current.has(s.id)).length
+ wrTotal.textContent=results.size+' / 4 页 · 新增 '+count+' 种'
+ wrApply.disabled=busy||!count
+ wrPic.disabled=wrMovie.disabled=busy
+ wrReset.textContent=busy?'停止识别':'清空本次'
+ wrGuide.hidden=!!results.size
+}
+function render(){
+ wrList.replaceChildren()
+ const current=WX.ids()
+ for(const k of [0,2,1,3]){
+  const r=results.get(k);if(!r)continue
+  const head=document.createElement('h4'),map=document.createElement('div'),image=new Image(),list=document.createElement('div')
+  map.className='wrMap';list.className='wrNames';image.src=r.image;image.alt=names[k]+'原图';map.append(image)
+  for(const s of r.slots){
+   const label=document.createElement('label'),cb=document.createElement('input'),pin=document.createElement('button')
+   cb.type='checkbox';cb.disabled=pin.disabled=current.has(s.id);cb.checked=cb.disabled||s.lit
+   pin.style.left=s.x/25.6+'%';pin.style.top=s.y/14.4+'%';pin.setAttribute('aria-label',s.name)
+   function paint(){pin.textContent=cb.checked?'✓':'＋';pin.setAttribute('aria-pressed',String(cb.checked))}
+   cb.onchange=()=>{s.lit=cb.checked;paint();refresh()};pin.onclick=()=>cb.click()
+   paint();label.append(cb,s.name+(s.uncertain?'（待核）':''));list.append(label);map.append(pin)
+  }
+  head.textContent=names[k]+' · '+r.found+' / 12 种识别为已收集'
+  wrList.append(head,map,list)
+ }
+ refresh()
+}
+function save(r){
+ r.found=r.slots.filter(s=>s.lit).length
+ r.image=canvas.toDataURL('image/jpeg',.9)
+ results.set(r.page,r)
+}
+async function scan(file,token){
+ const url=URL.createObjectURL(file),video=file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name)
+ const media=video?document.createElement('video'):new Image()
+ function wait(event,start){return new Promise((ok,no)=>{
+  let timer=setTimeout(()=>finish(false),12000)
+  function finish(pass){clearTimeout(timer);stopMedia=null;media.onerror=media['on'+event]=null;pass?ok():no(Error())}
+  stopMedia=media.onerror=()=>finish(false);media['on'+event]=()=>finish(true);start()
+ })}
+ try{
+  media.muted=true;media.playsInline=true
+  await wait(video?'loadeddata':'load',()=>media.src=url)
+  if(token!==run)return false
+  if(!video){const r=inspect(media);if(r)save(r);return !!r}
+  if(!Number.isFinite(media.duration)||media.duration>180)throw Error()
+  let prev='',found=false
+  for(let time=.05;time<media.duration;time+=.42){
+   await wait('seeked',()=>media.currentTime=time)
+   if(token!==run)return false
+   const r=inspect(media)
+   if(r&&prev===r.key){save(r);found=true}
+   prev=r?.key||''
+   wrState.textContent='正在识别录屏 '+Math.floor(time)+' / '+Math.ceil(media.duration)+' 秒 · 已找到 '+results.size+' 页'
+  }
+  return found
+ }finally{URL.revokeObjectURL(url);media.removeAttribute('src');if(video)media.load()}
+}
+async function add(files){
+ if(busy||!files.length)return
+ const token=++run;busy=true;refresh();let errors=0
+ for(const file of files){
+  wrState.textContent='正在读取沐雪季图鉴…'
+  try{if(!await scan(file,token))errors++}catch{errors++}
+  if(token!==run)return
+ }
+ busy=false;render()
+ wrState.textContent=(errors?errors+' 个文件未识别，请用游戏内完整 16:9 原图或 3 分钟内的录屏。':'')+(results.size?'请检查各页数量。点标记或名称修正，已有收藏保持点亮。':'')
+}
+function reset(){
+ run++;stopMedia?.();busy=false;results.clear();wrState.textContent='';render()
+}
+wrPic.onclick=()=>wrImages.click();wrMovie.onclick=()=>wrVideo.click()
+for(const input of [wrImages,wrVideo])input.onchange=()=>{add([...input.files]);input.value=''}
+dialog.ondragover=e=>e.preventDefault()
+dialog.ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files])}
+document.addEventListener('paste',e=>{if(dialog.open&&e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}})
+wrReset.onclick=()=>{if(!busy)return reset();run++;stopMedia?.();busy=false;render();wrState.textContent='已停止，请核对已识别的画面。'}
+wrExit.onclick=()=>dialog.close()
+dialog.onclose=reset
+wrApply.onclick=()=>{
+ if(busy)return
+ const next=WX.ids(),added=[]
+ for(const r of results.values())for(const s of r.slots)if(s.lit&&!next.has(s.id)){next.add(s.id);added.push(s.id)}
+ try{if(added.length)WX.album(next,WX.history('沐雪季图鉴导入',added))}
+ catch{wrState.textContent='未能保存，请检查浏览器存储权限。';return}
+ const page=[...results.keys()][0]
+ dialog.close();refreshCount()
+ entryFrame.addEventListener('load',()=>entryFrame.contentDocument?.querySelector('#pages [data-page="'+page+'"]')?.click(),{once:true})
+ finishMx.disabled=importNow.disabled=true
+ entryFrame.contentWindow.location.reload()
+}
+window.openWinterReader=()=>{reset();dialog.showModal();dialog.scrollTop=0}
+})()
+</script>
 <dialog id="entryDesk">
 <header><strong id="entryTitle"></strong><button onclick="entryDesk.close()">关闭</button></header>
 <div id="guideText"></div>
@@ -878,12 +1042,16 @@ function exchange(direct=false){
  for(const item of actions.children)item.style.padding='8px 9px'
  caption.setAttribute('role','status')
  const partner=el('section')
- partner.style.cssText='background:#d4edf7;border-radius:14px;padding:10px;margin:4px 0 10px'
- const link=el('a','去星光小站发布 ↗')
- link.href='https://xbgd.sanha2333.cn/community/wanxiang'
- link.target='_blank';link.rel='noopener noreferrer'
- link.style.cssText='display:inline-block;background:#155877;color:white;border-radius:20px;padding:7px 14px;text-decoration:none;font-weight:bold'
- partner.append(link,el('small','先保存 PNG 原图，再到星屿互助大厅上传，填写星空码或游戏 UID。发布后原图和联系方式公开 7 天，可提前撤下。'))
+ partner.style.cssText='background:#d4edf7;border-radius:14px;padding:10px;margin:4px 0 10px;text-align:center'
+ const channels=el('nav')
+ channels.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%'
+ for(const [title,url,color] of [['去星光小站发布 ↗','https://xbgd.sanha2333.cn/community/wanxiang','#155877'],['加交流群交换 ↗','https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=hY9tztRT5G2Ue1fSWevbSYIfrlXWqhSE&authKey=QC4fnrsKimEjPXwMoGjqQZLeJ4AIGeYEy4AjZJZuqbnAPUYFwkDaK30%2FxDPzZWca&noverify=0&group_code=745822909','#126854']]){
+  const link=el('a',title)
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer'
+  link.style.cssText='display:inline-block;background:'+color+';color:white;border-radius:20px;padding:8px 12px;text-decoration:none;font:bold 14px/1.4 Microsoft YaHei,sans-serif'
+  channels.append(link)
+ }
+ partner.append(channels,el('small','把卡发到小乐园 QQ 群 745822909，直接找玩家交换。也可保存 PNG 原图，到星光小站上传并填写星空码或游戏 UID，原图与联系方式公开 7 天。'))
  modal.append(actions,partner,caption,preview)
  box.append(modal)
  function showImage(reply){
@@ -1244,10 +1412,11 @@ function refreshCount(){
 function go(mode){
  entryMode=mode
  const fullMode=mode==='full'
- importNow.hidden=!fullMode
- importNow.textContent='图鉴截图 / 录屏导入'
+ importNow.hidden=false
+ importNow.textContent=fullMode?'万象收藏截图 / 录屏导入':'沐雪季截图 / 录屏导入'
  importNow.disabled=true
  importNow.onclick=()=>{
+  if(!fullMode){openWinterReader();return}
   const doc=entryFrame.contentDocument
   const trigger=doc?.querySelector('#importAlbum')
   if(!trigger){guideText.textContent='图鉴加载失败，请重新加载。';return}
@@ -1259,7 +1428,7 @@ function go(mode){
   }
  }
  entryTitle.textContent=fullMode?'1 / 2　万象收藏 · 我缺的':'1 / 2　沐雪季 · 我缺的'
- guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'对照游戏里的沐雪季图鉴，点亮已收集的生物。核对四页后，下一步可整理背包或只发求助。'
+ guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'导入游戏内沐雪季四页图鉴，或手动点亮已收集的生物。核对后再整理背包。'
  refreshCount()
  finishMx.disabled=true
  entryFrame.onload=()=>{
