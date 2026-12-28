@@ -1214,15 +1214,11 @@ function exchange(){
  caption.setAttribute('role','status')
  const partner=el('section')
  partner.style.cssText='background:#d4edf7;border-radius:14px;padding:10px;margin:4px 0 10px;text-align:center'
- const channels=el('nav')
- channels.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%'
- for(const [title,url,color] of [['去星光小站发布 ↗','https://xbgd.sanha2333.cn/community/wanxiang','#155877'],['加交流群交换 ↗','https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=hY9tztRT5G2Ue1fSWevbSYIfrlXWqhSE&authKey=QC4fnrsKimEjPXwMoGjqQZLeJ4AIGeYEy4AjZJZuqbnAPUYFwkDaK30%2FxDPzZWca&noverify=0&group_code=745822909','#126854']]){
-  const link=el('a',title)
-  link.href=url;link.target='_blank';link.rel='noopener noreferrer'
-  link.style.cssText='display:inline-block;background:'+color+';color:white;border-radius:20px;padding:8px 12px;text-decoration:none;font:bold 14px/1.4 Microsoft YaHei,sans-serif'
-  channels.append(link)
- }
- partner.append(channels,el('small','把卡发到小乐园 QQ 群 745822909，直接找玩家交换。也可保存 PNG 原图，到星光小站上传并填写星空码或游戏 UID，原图与联系方式公开 7 天。'))
+ const link=el('a','前往星光小站发布 ↗')
+ link.href='https://xbgd.sanha2333.cn/community/wanxiang'
+ link.target='_blank';link.rel='noopener noreferrer'
+ link.style.cssText='display:inline-block;background:#155877;color:white;border-radius:20px;padding:8px 16px;text-decoration:none;font:bold 15px/1.4 Microsoft YaHei,sans-serif'
+ partner.append(link,el('small','先保存 PNG 原图，再到星屿互助大厅上传，填写星空码或游戏 UID。发布后原图和联系方式公开 7 天，可提前撤下。'))
  modal.append(actions,partner,caption,preview)
  box.append(modal)
  function showImage(reply){
@@ -1373,8 +1369,8 @@ function exchange(){
  count.textContent=message.value.length+' / 60'
  message.oninput=()=>{count.textContent=message.value.length+' / 60';draw()}
  const share=el('div',undefined,'xshare'),group=el('input'),option=el('label'),rules=el('span',' 转发前请确认群规允许。')
- group.type='checkbox';group.checked=true
- try{group.checked=localStorage.getItem(key+'.group')!=='off'}catch{}
+ group.type='checkbox';group.checked=false
+ try{group.checked=localStorage.getItem(key+'.group')==='on'}catch{}
  rules.hidden=!group.checked
  group.onchange=()=>{rules.hidden=!group.checked;try{localStorage.setItem(key+'.group',group.checked?'on':'off')}catch{}}
  option.append(group,'图片底部显示小乐园 QQ 群号')
