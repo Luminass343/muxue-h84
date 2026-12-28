@@ -1,5 +1,5 @@
 // pages_mobile.py derives this version from the pages, worker and static files.
-const VERSION = "muxue-h84-f93f5cff2447a190";
+const VERSION = "muxue-h84-2345e4dbf756155f";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html", "gifts.html",
   "1.webp", "flower.png", "exchange.html", "exchange-sky.png"

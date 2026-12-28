@@ -1271,11 +1271,18 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
 
 
 
+document.querySelector('#copyQQ')?.addEventListener('click',e=>copyGroup(e.currentTarget))
+async function copyGroup(btn){
+ const label=btn.firstChild
+ try{await navigator.clipboard.writeText('745822909');label.nodeValue='群号已复制 ✓'}
+ catch{label.nodeValue='请手动复制下方群号'}
+ setTimeout(()=>label.nodeValue='复制群号',2600)
+}
 function exchange(direct=false){
  direct=direct===true
  const flow=document.querySelector('#xentry')?.dataset.mode,fromBag=flow==='bag'
  let askOnly=flow==='askOnly'
- const box=panel('exchange',fromBag?'2 / 2　整理背包 · 我多的':direct?'直接选择 · 沐雪季紫白生物':'沐雪季 · 星屿互助')
+ const box=panel('exchange',fromBag?'2 / 2　整理背包 · 我多的':direct?'直接选择 · 制作互助卡':'沐雪季 · 星屿互助')
  const all=rows.filter(r=>map.winter.includes(r.id)&&[0,2].includes(r.q)).sort((a,b)=>b.q-a.q)
  const missing=direct?all:all.filter(r=>[2,0].includes(r.q)&&!saved.has(r.id))
  const key=direct?'mx.manual.v1':'wanxiang.exchange.muxue.1', qty={}, omit=new Set()
@@ -1286,11 +1293,15 @@ function exchange(direct=false){
  const {actions,back,copyImage,download}=mxToolbar(modal,preview,caption,()=>box.close())
  const partner=el('section')
  partner.style.cssText='background:#d4edf7;border-radius:14px;padding:10px;margin:4px 0 10px;text-align:center'
- const link=el('a','前往星光小站发布 ↗')
- link.href='https://xbgd.sanha2333.cn/community/wanxiang'
+ const pair=el('div',undefined,'mxDest')
+ const link=el('a','互助大厅 ↗')
+ link.href='https://xbgd.sanha2333.cn/help/Favorite'
  link.target='_blank';link.rel='noopener noreferrer'
- link.style.cssText='display:inline-block;background:#155877;color:white;border-radius:20px;padding:8px 16px;text-decoration:none;font:bold 15px/1.4 Microsoft YaHei,sans-serif'
- partner.append(link,el('small','先保存 PNG 原图，再到星屿互助大厅上传，填写星空码或游戏 UID。发布后原图和联系方式公开 7 天，可提前撤下。'))
+ link.append(el('span','星光小站 · 上传找人'))
+ const qq=button('复制群号',()=>copyGroup(qq))
+ qq.append(el('span','小乐园 · 745822909'))
+ pair.append(link,qq)
+ partner.append(pair,el('small','保存原图后去大厅上传，填星空码或游戏 UID。匹配后可在群里联系。只有你主动提交的图片和联系方式会在大厅公开，发布前请核对。'))
  modal.append(actions,partner,caption,preview)
  box.append(modal)
  function showImage(reply){
@@ -1346,17 +1357,13 @@ function exchange(direct=false){
 
  const bagLink=button('背包识图',()=>scan.show(true),'primary')
  const ask=button('我缺的',()=>switchTo(false)),give=button('我多的',()=>switchTo(true))
- const third=button('上岛抓金',()=>switchTo('gold')),goldPanel=el('div'),include=el('input'),goldChecks=new Map()
+ const third=button('上岛抓金',()=>switchTo('gold')),goldPanel=el('div'),goldChecks=new Map()
  // 只限制本次制卡，保留完整图标库以识别旧卡。换季时手动调整。
  const goldList=homeGold.filter(r=>{
   const info=Object.fromEntries(r.info)
-  return !saved.has(r.id)&&(info.季节==='全年'||info.季节.split('、').includes('冬季'))&&info.天气!=='雨天'
+  return (direct||!saved.has(r.id))&&(info.季节==='全年'||info.季节.split('、').includes('冬季'))&&info.天气!=='雨天'
  })
- include.type='checkbox';include.disabled=!goldList.length
- const enable=el('label',undefined,'goldInclude')
- enable.append(include,el('span','把上岛求助附到本次互助卡'))
- goldPanel.append(enable)
- tabs.append(ask,give,third);if(localStorage.getItem('mx.scope.v1')!=='full'){third.hidden=true;include.disabled=true;goldList.length=0};if(direct){third.hidden=true;goldList.length=0}
+ tabs.append(ask,give,third)
  const tip=el('p'),search=el('input');search.placeholder='搜索生物名称'
  const options=el('div'),hint=el('p'),totals={},stock={keep:1,apply}
  try{
@@ -1432,13 +1439,18 @@ function exchange(direct=false){
   if(direct){selected.checked=false;search.value=""}if(g===true){search.value="";filterStock()}
   ask.classList.toggle('primary',!g);give.classList.toggle('primary',g===true)
   toggle.hidden=g||!missing.length;top.hidden=!!g;bottom.hidden=search.hidden=g!==true
+  if(direct)only.hidden=gold
+  if(gold){
+   tip.textContent=goldList.length?'勾选即加入本次卡片，不改图鉴。'+(direct?'列出冬季非雨天可捕的本岛金色昆虫和赶海生物。':'只列冬季非雨天可捕、图鉴还缺的本岛金色昆虫和赶海生物。'):'冬季非雨天可捕的本岛金色昆虫和赶海生物已集齐。可用「直接选择」手动求助。'
+   return
+  }
   if(direct){
    search.hidden=false;toggle.hidden=true;options.hidden=bagLink.hidden=true
    search.placeholder='搜索生物名称'
    tip.textContent=g?'填写愿意分享的数量，清空即移除。只填多余也能制卡。':'勾选想要的生物，或切到「我多的」填数量。选择单独保存，不改图鉴。'
    filterBoth();return
   }
-  tip.textContent=gold?(goldList.length?'只列出冬季可捕、万象图鉴还缺的本岛金色昆虫和赶海生物。勾选只影响这张图。':'冬季可捕的本岛金色昆虫和赶海生物已集齐。'):g?'只列可给的沐雪季紫白生物。下方选项按识图数量计算，手填数字就是可给数。点 × 移除。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
+  tip.textContent=g?'只列可给的沐雪季紫白生物。下方选项按识图数量计算，手填数字就是可给数。点 × 移除。':missing.length?'默认勾选缺少的紫白生物。取消勾选后，制卡和匹配都会跳过它，不改图鉴。点「我多的」填分享数量。求助和留言在本标签页暂存。':'紫色和白色图鉴已齐，可以分享多余生物。'
  }
  const toggle=button('清空求助',()=>{const clear=[...checks.values()].some(c=>c.checked);for(const [id,c] of checks)if(!c.disabled){if(clear)omit.add(id);else omit.delete(id)}sync();draw()})
  editor.append(tabs,tip,options,bagLink,toggle,search,top,goldPanel,bottom);if(direct)search.after(only);layout.append(editor)
@@ -1489,17 +1501,16 @@ function exchange(direct=false){
   const x=el('label'),im=el('img');im.alt='';if(r.q!==3)artwork.then(()=>{im.src=exchangeIcons[r.id]||r.src});icons.set(r.id,im)
   x.dataset.q=r.q;x.append(im,el('span',r.name));return x
  }
- include.onchange=draw
  for(const group of ['昆虫','赶海生物']){
   const entries=goldList.filter(r=>r.group===group)
   if(!entries.length)continue
   const grid=el('div',undefined,'xgrid'),head=el('div',undefined,'goldHead')
   const change=value=>{for(const r of entries)goldChecks.get(r.id).checked=value;draw()}
-  head.append(el('strong',group+' · 缺 '+entries.length+' 种'),button('全选',()=>change(true)),button('清空',()=>change(false)))
+  head.append(el('strong',group+' · '+entries.length+' 种'),button('全选',()=>change(true)),button('清空',()=>change(false)))
   goldPanel.append(head,grid)
   for(const r of entries){
    const x=item(r),c=el('input'),info=Object.fromEntries(r.info)
-   c.type='checkbox';c.checked=true;c.onchange=draw;goldChecks.set(r.id,c)
+   c.type='checkbox';c.checked=false;c.onchange=draw;goldChecks.set(r.id,c)
    x.querySelector('span').append(el('small',info.地区+' · '+info.时段+' · '+info.天气+' · '+info.季节))
    x.append(c);grid.append(x)
   }
@@ -1543,7 +1554,8 @@ function exchange(direct=false){
  function draw(generate=false){
   try{draftStore.setItem(draftKey,JSON.stringify({omit:[...omit],message:message.value}))}catch{}
   const need=missing.filter(r=>checks.get(r.id).checked),have=askOnly?[]:all.filter(r=>qty[r.id])
-  const gold=include.checked?goldList.filter(r=>goldChecks.get(r.id).checked):[]
+  const gold=goldList.filter(r=>goldChecks.get(r.id).checked)
+  third.textContent='上岛抓金'+(gold.length?' · '+gold.length:'')
   toggle.textContent=need.length?'清空求助':'全选求助'
   summary.textContent='求助 '+need.length+' 种 · 多余 '+have.length+' 种'+(gold.length?' · 上岛 '+gold.length+' 种':'')
   const canDraw=ready&&(!gold.length||goldReady)
@@ -1999,3 +2011,10 @@ if(new URLSearchParams(location.search).get('backup')==='1')openMxVault()
 
 
 </script>
+<style>main .mxDest,#exchange .mxDest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:415px;margin:5px auto 21px}
+#exchange .mxDest{margin:0 auto 7px}
+main .mxDest>:is(a,button),#exchange .mxDest>:is(a,button){margin:0;padding:8px 2px!important;display:grid;place-content:center;line-height:1.45;font:bold 16px/1.45 'Microsoft YaHei',sans-serif;border-radius:17px;border:1px solid #a6dbf5;background:#e5f6ff;color:#164866;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px #051c3922}
+main .mxDest>a,#exchange .mxDest>a{background:linear-gradient(125deg,#155884,#17688b);color:white}
+.mxDest span{display:block;font-size:12px;font-weight:normal;user-select:text}
+.mxDest>*:hover{filter:brightness(1.07)}
+#exchange #xpreview .mxDest button{font-size:16px!important}</style>
