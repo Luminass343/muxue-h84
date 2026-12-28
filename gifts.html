@@ -34,7 +34,7 @@ header{height:125px}
 /*mobile-ux-patch*/html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,label,summary{touch-action:manipulation}@supports(min-height:100dvh){body{min-height:100dvh}}@media(max-width:660px){input:not([type=checkbox]):not([type=radio]),textarea{font-size:16px!important}}</style>
 <div id="scene"></div>
 <noscript>请启用 JavaScript 查看友邻礼物。</noscript><header><h1><button aria-haspopup="dialog" aria-controls="links" onclick="document.getElementById(&quot;links&quot;).showModal()">☰ 友邻赠礼</button></h1><div class="rail"><button aria-label="上一位" onclick="step(-1)">‹</button><nav aria-label="选择友邻"></nav><button aria-label="下一位" onclick="step(1)">›</button></div><div class="line"><button class="round" id="search" aria-label="搜索礼物或友邻"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button class="round" id="fav" aria-label="收藏友邻">☆</button></div></header>
-<dialog id="links" aria-label="网站导航"><button onclick="this.parentNode.close()">×　网站导航</button><a href="album.html">万象收藏</a><a href="index.html">沐雪季图鉴</a><a href="flowers.html">花朵杂交</a><a href="cooking.html">烹饪手册</a><a href="exchange.html"><svg class="mxBubble" style="width:22px;height:22px;vertical-align:middle;flex:none;margin-right:3px" aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffda78" d="M4 6h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 5v-5a4 4 0 0 1-4-4v-9a4 4 0 0 1 3-4Z"/><path fill="#285e85" d="m13 8 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/><circle cx="25" cy="8" r="6" fill="#fff"/></svg>万象互助</a></dialog><main></main><dialog><div class="line"><input placeholder="搜友邻、礼物、词条或地区"><button class="round" id="closeBtn">×</button></div><div id="hits"></div></dialog>
+<dialog id="links" aria-label="网站导航"><button onclick="this.parentNode.close()">×　网站导航</button><button data-vault>我的存档</button><a href="album.html">万象收藏</a><a href="index.html">沐雪季图鉴</a><a href="flowers.html">花朵杂交</a><a href="cooking.html">烹饪手册</a><a href="exchange.html"><svg class="mxBubble" style="width:22px;height:22px;vertical-align:middle;flex:none;margin-right:3px" aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffda78" d="M4 6h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 5v-5a4 4 0 0 1-4-4v-9a4 4 0 0 1 3-4Z"/><path fill="#285e85" d="m13 8 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/><circle cx="25" cy="8" r="6" fill="#fff"/></svg>万象互助</a></dialog><main></main><dialog><div class="line"><input placeholder="搜友邻、礼物、词条或地区"><button class="round" id="closeBtn">×</button></div><div id="hits"></div></dialog>
 <script>const people=[
  {
   "name": "绵朵莉",
@@ -314,3 +314,316 @@ window.onhashchange=()=>draw(location.hash==="#tika"?9:1);draw(location.hash==="
 
 
 
+<script>window.WX=(()=>{const map={"winter":["b41082","b41097","b41098","b41099","b41100","b41101","b41102","b41103","b41104","b41105","b41106","b41107","b41318","b41319","b41320","b41321","b41322","b41323","b41324","b41325","b41326","b41327","b41328","b41329","b44124","b44134","b44155","b44156","b44157","b44158","b44159","b44160","b44161","b44162","b44163","b44164","b43069","b43072","b43112","b43113","b43114","b43115","b43116","b43117","b43118","b43119","b43120","b43121"],"flower":{"白百合":"p50194","黄百合":"p50196","白雏菊":"p50198","粉月季":"p50200","黄雏菊":"p50202","蓝月季":"p50204","黄小丽花":"p50206","橙小丽花":"p50208","紫罗兰":"p50210","粉紫罗兰":"p50212","白风铃草":"p50214","青风铃草":"p50216","青百合":"p50303","青雏菊":"p50305","青月季":"p50307","红向日葵":"p52000","黄向日葵":"p52003","绿向日葵":"p52006","紫帝王花":"p52009","白帝王花":"p52012","红帝王花":"p52015","橘朱顶红":"p52018","红朱顶红":"p52021","白朱顶红":"p52024","橙美人蕉":"p52027","黄美人蕉":"p52030","红美人蕉":"p52033","白大花马齿苋":"p52036","紫大花马齿苋":"p52039","黄大花马齿苋":"p52042","蓝百子莲":"p52045","紫百子莲":"p52048","白百子莲":"p52051","青小丽花":"p52054","青紫罗兰":"p52057","黄风铃草":"p52060","橙冰凌花":"p52063","红冰凌花":"p52066","白冰凌花":"p52069","白矮牵牛":"p52072","红矮牵牛":"p52075","紫矮牵牛":"p52078","灿黄百合":"p56000","紫霞百合":"p56001","黑绒百合":"p56002","淡粉雏菊":"p56003","青夏雏菊":"p56004","堇紫雏菊":"p56005","紫霞月季":"p56006","奶黄月季":"p56007","黑绒月季":"p56008","淡粉小丽花":"p56009","奶黄小丽花":"p56010","嫣紫小丽花":"p56011","奶桃小丽花":"p56012","浅粉风铃草":"p56013","淡蓝风铃草":"p56014","绯粉风铃草":"p56015","星漫风铃草":"p56016","嫣红紫罗兰":"p56017","鹅黄紫罗兰":"p56018","嫣夜紫罗兰":"p56019","雾绒紫罗兰":"p56020","星什紫罗兰":"p56021","炽橙向日葵":"p56022","奶黄向日葵":"p56023","淡粉向日葵":"p56024","奶桃帝王花":"p56025","瑰茶帝王花":"p56026","炽霞帝王花":"p56027","雀黄朱顶红":"p56028","奶桃朱顶红":"p56029","青夏朱顶红":"p56030","蓝白百子莲":"p56031","奶桃百子莲":"p56032","摇蓝百子莲":"p56033","黑绒百子莲":"p56034","炽金美人蕉":"p56035","奶桃美人蕉":"p56036","玉金美人蕉":"p56037","香槟美人蕉":"p56038","嫣红大花马齿苋":"p56039","炽橙大花马齿苋":"p56040","奶桃大花马齿苋":"p56041","霞粉大花马齿苋":"p56042","绮霞大花马齿苋":"p56043","奶黄冰凌花":"p56044","奶桃冰凌花":"p56045","浅蓝冰凌花":"p56046","寒霜冰凌花":"p56047","浅紫矮牵牛":"p56048","朝颜矮牵牛":"p56049","浅蓝矮牵牛":"p56050"},"dish":{"炒鲜蔬":"c2010029","炒蟹贝":"c2010036","梦幻海岸虾鱼筵":"c2010038","刺锅海胆蒸蛋":"c2010040","满满大烩菜":"c2010043","汤汁番茄鱼":"c2010046","梦幻锦绣香蔬宴":"c2010047","地三鲜":"c2010075","鲜果叻沙海鲜":"c2010096","蒸海鲜":"c2010028","鲜风龙虾锅":"c2010031","果香鱼壶":"c2010049","梦幻双色升鱼筵":"c2010050","梦幻海贝海鲜烩":"c2010051","冬虫夏草煲":"c2010059","番笋红宋汤":"c2010061","家常什锦砂锅":"c2010064","珍稀什锦砂锅":"c2010066","梦幻什锦砂锅":"c2010067","卡拉红汁炖肉":"c2010068","胡萝卜炖肉":"c2010077","梦幻蒜辣蟹肉煲":"c2010089","辣龙虾过海":"c2010502","果酥烤鱼":"c2010300","炙鱼烤虾贝":"c2010301","菠香煨鱼串":"c2010302","蔬风烤鱼":"c2010305","梦幻水果烤虾拼盘":"c2010306","海岸风情烤串":"c2010307","梦幻奇迹蒜龙虾":"c2010310","炽汁多果烤串":"c2010311","蘑菇果蔬烤串":"c2010314","时蔬烧烤派对":"c2010320","露营方便烤鱼":"c2010321","梦幻蒜蓉海鲜咖":"c2010333","家常什锦烧烤":"c2040013","珍稀什锦烧烤":"c2040014","梦幻什锦烧烤":"c2040015","时鱼汤":"c2010027","番茄龙虾汤":"c2010032","靓仔鱼虾汤":"c2010037","菌菇鲜鱼羹":"c2010041","鲜笃鱼汤":"c2010052","珍蟹腌笃鲜":"c2010054","菌菇汤":"c2010065","海胆龙虾汤":"c2010076","梦幻胡萝卜浓汤":"c2010082","恰卡贝羹":"c2010090","肉饼蒸蛋":"c2010091","无限卷心暖汤锅":"c2010095","四时蔬果汤":"c2010504","花香蜜瓜派":"c2010048","竹香苹果冰":"c2010056","独角仙米面包":"c2010057","琉璃水果派":"c2010060","莓果拌拌碗":"c2010080","橙香桃包":"c2010097","斑斓桃包":"c2010098","蓝莓桃包":"c2010099","草莓奶蛋糕":"c2010312","三色果米糕":"c2010313","麦烘蛋糕":"c2010315","香米糕":"c2010316","烤米布丁":"c2010318","云朵小饼干":"c2010322","百果甜甜圈":"c2010323","果味爆米花":"c2010325","红穗绛桃包":"c2010326","蓝莓厚乳松饼":"c2010327","梦幻草莓奶蛋糕":"c2010328","梦幻冲击土豆派":"c2010329","梦幻流心菠萝挞":"c2010330","梦幻流心火蛋糕":"c2010331","梦幻星莓漫游派":"c2010334","蒜香流心奶面包":"c2010336","和煦花果茶":"c2010024","甜瓜珍色花茶":"c2010025","馥郁瓜果茶":"c2010026","甜饼果茶":"c2010069","绚烂果汁":"c2010100","漫香果麦奶":"c2010101","恬恬米果酿":"c2010102","青蔬果汁":"c2010103","绵绵麦奶":"c2010104","禾夏米麦奶":"c2010105","珍蔬麦饮":"c2010106","禾夏果米酿":"c2010107","甘蔬米酪":"c2010108","多彩萃蔬汁":"c2010109","潮汐优格":"c2010110","禾夏果一杯":"c2010111","花果罐罐奶":"c2010112","火龙果芒酪酪":"c2010113","烈火萝萝":"c2010114","莓莓花乳":"c2010115","梦幻百香溢满杯":"c2010116","梦幻甜瓜莓梦汁":"c2010117","树果一号派对":"c2010118","塔法果一杯":"c2010119","家常什锦饮":"c2040010","珍稀什锦饮":"c2040011","梦幻什锦饮":"c2040012","裹裹虾炸鱼":"c2010053","梦幻三仙过海鱼":"c2010055","轰炸大菇肉":"c2010058","梦幻茄鲞丸子宴":"c2010083","番茄烤薯饼":"c2010324","酥脆茄盒":"c2010335","谷物粥":"c2010030","果蔬沙拉":"c2010033","乡野粥":"c2010034","握鱼大手卷":"c2010035","拾贝粥":"c2010039","海鲜粥":"c2010042","多果流彩捞饭":"c2010044","晶彩蒸鱼饭":"c2010045","外婆菜饭":"c2010062","梦幻鱼鲜寿司":"c2010063","菠萝烩饭":"c2010074","茄茄擂辣饭":"c2010078","健康金玉沙拉":"c2010079","梦幻海胆丛林筵":"c2010081","梦幻金玉满堂饭":"c2010084","梦幻卷心仙春卷":"c2010085","梦幻炝爆辣鲜饭":"c2010086","梦幻全家福塔可":"c2010087","梦幻舒身沙拉":"c2010088","莎莎酱辣卷饼":"c2010092","蔬山土豆泥":"c2010093","天然沙拉":"c2010094","番茄炸鱼披萨":"c2010303","鱼香焗饭":"c2010304","美味海风披萨":"c2010308","海烩焗饭":"c2010309","田园蔬荟披萨":"c2010317","三色蔬焗饭":"c2010319","梦幻麦千层汉堡":"c2010332","鱼蔬大拉面":"c2010500","海鲜大铺面":"c2010501","沁凉水果面":"c2010503","暖暖阳汤面":"c2010505","年糕蔬菇面":"c2010506","乡蔬小麦面":"c2010507","梦幻番茄汤汁面":"c2010508","奇迹盛宴大锅炖":"c2040020","奇迹盛宴大烤串":"c2040021","奇迹盛宴丰年饭":"c2040022","奇迹盛宴极火炒":"c2040023","奇迹盛宴甜点塔":"c2040024","奇迹盛宴瓦罐汤":"c2040025","奇迹盛宴炸串碗":"c2040026","奇迹盛宴畅饮桶":"c2040027","新春饺子":"c2010070","新春汤圆":"c2010071","羊羊得意糕":"c2010072","年有余庆羹":"c2010073","姜饼曲奇":"c2010340"},"recipes":["和煦花果茶","菌菇汤","馥郁瓜果茶","天然沙拉","肉饼蒸蛋","乡蔬小麦面","乡野粥","时鱼汤","暖暖阳汤面","海胆龙虾汤","炒鲜蔬","番茄龙虾汤","菌菇鲜鱼羹","谷物粥","靓仔鱼虾汤","拾贝粥","汤汁番茄鱼","海鲜粥","炒蟹贝","蒸海鲜","鲜果叻沙海鲜","四时蔬果汤","胡萝卜炖肉","沁凉水果面","菠萝烩饭","蔬山土豆泥","果香鱼壶","海鲜大铺面","绚烂果汁","恬恬米果酿","烈火萝萝","甘蔬米酪","花果罐罐奶","青蔬果汁","绵绵麦奶","炽汁多果烤串","烤米布丁","番茄烤薯饼","麦烘蛋糕","菠香煨鱼串","蔬风烤鱼","鱼香焗饭","果酥烤鱼","海烩焗饭","莓果拌拌碗","果蔬沙拉","无限卷心暖汤锅","刺锅海胆蒸蛋","满满大烩菜","甜瓜珍色花茶","番笋红宋汤","茄茄擂辣饭","莎莎酱辣卷饼","健康金玉沙拉","恰卡贝羹","珍蟹腌笃鲜","裹裹虾炸鱼","鲜笃鱼汤","握鱼大手卷","晶彩蒸鱼饭","辣龙虾过海","鱼蔬大拉面","梦幻三仙过海鱼","梦幻锦绣香蔬宴","塔法果一杯","禾夏果一杯","禾夏米麦奶","多彩萃蔬汁","禾夏果米酿","漫香果麦奶","火龙果芒酪酪","莓莓花乳","珍蔬麦饮","蘑菇果蔬烤串","酥脆茄盒","果味爆米花","草莓奶蛋糕","香米糕","田园蔬荟披萨","番茄炸鱼披萨","蒜香流心奶面包","海岸风情烤串","花香蜜瓜派","蓝莓厚乳松饼","炙鱼烤虾贝","美味海风披萨","梦幻奇迹蒜龙虾","年糕蔬菇面","外婆菜饭","多果流彩捞饭","鲜风龙虾锅","梦幻双色升鱼筵","梦幻海胆丛林筵","梦幻卷心仙春卷","梦幻海岸虾鱼筵","梦幻胡萝卜浓汤","梦幻茄鲞丸子宴","梦幻金玉满堂饭","梦幻全家福塔可","梦幻舒身沙拉","梦幻鱼鲜寿司","梦幻炝爆辣鲜饭","梦幻番茄汤汁面","梦幻蒜辣蟹肉煲","树果一号派对","梦幻甜瓜莓梦汁","梦幻百香溢满杯","三色果米糕","时蔬烧烤派对","三色蔬焗饭","梦幻水果烤虾拼盘","梦幻星莓漫游派","梦幻海贝海鲜烩","梦幻草莓奶蛋糕","梦幻蒜蓉海鲜咖","梦幻麦千层汉堡","梦幻冲击土豆派","梦幻流心火蛋糕","梦幻流心菠萝挞","家常什锦砂锅","珍稀什锦砂锅","梦幻什锦砂锅","家常什锦饮","珍稀什锦饮","梦幻什锦饮","家常什锦烧烤","珍稀什锦烧烤","梦幻什锦烧烤","甜饼果茶","新春汤圆","羊羊得意糕","年有余庆羹","新春饺子","竹香苹果冰","冬虫夏草煲","地三鲜","斑斓桃包","橙香桃包","独角仙米面包","蓝莓桃包","卡拉红汁炖肉","轰炸大菇肉","潮汐优格","姜饼曲奇","庆祝时刻蛋糕","云朵小饼干","琉璃水果派","百果甜甜圈","红穗绛桃包","原香醇麦蛋糕","阳光菠菠蛋糕","露营方便烤鱼","鲜莓慕雪蛋糕","奇迹盛宴丰年饭","奇迹盛宴大烤串","奇迹盛宴大锅炖","奇迹盛宴极火炒","奇迹盛宴炸串碗","奇迹盛宴瓦罐汤","奇迹盛宴甜点塔","奇迹盛宴畅饮桶"],"targets":["淡粉雏菊","青夏雏菊","堇紫雏菊","紫霞月季","奶黄月季","黑绒月季","灿黄百合","紫霞百合","黑绒百合","炽橙向日葵","奶黄向日葵","淡粉向日葵","奶桃帝王花","瑰茶帝王花","炽霞帝王花","奶桃朱顶红","雀黄朱顶红","青夏朱顶红","奶黄小丽花","淡粉小丽花","奶桃小丽花","嫣紫小丽花","浅粉风铃草","淡蓝风铃草","绯粉风铃草","星漫风铃草","嫣红紫罗兰","鹅黄紫罗兰","嫣夜紫罗兰","雾绒紫罗兰","星什紫罗兰","奶桃美人蕉","炽金美人蕉","玉金美人蕉","香槟美人蕉","嫣红大花马齿苋","炽橙大花马齿苋","奶桃大花马齿苋","绮霞大花马齿苋","霞粉大花马齿苋","蓝白百子莲","奶桃百子莲","摇蓝百子莲","黑绒百子莲","奶黄冰凌花","奶桃冰凌花","浅蓝冰凌花","寒霜冰凌花"]};const A="wanxiang.album.v1",W="muxue-h84-v1",K="petit.kitchen.1",F="garden-planner-local-v1",L="wanxiang.winterSlot",H="wanxiang.history.v1";const keys=[A,W,K,L];const get=(k,f=null)=>{var _a,_b;return(_b=JSON.parse((_a=localStorage.getItem(k))!=null?_a:"null"))!=null?_b:f};function view(k,f){try{return get(k,f)}catch{return f}}const empty=()=>({slot:0,slots:Array.from({length:3},()=>({ids:[],open:false}))});const linked=()=>{const l=get(L);if(Number.isInteger(l)&&l>=0&&l<3)return l;const db=get(W,empty());return Number.isInteger(db==null?void 0:db.slot)&&db.slot>=0&&db.slot<3?db.slot:0};const ids=()=>new Set(get(A,[]));const name=id=>"item-"+id.slice(1);const dish=map.dish,dishIds=new Set(Object.values(dish));const isDish=n=>Object.prototype.hasOwnProperty.call(dish,n);const droppedRecipes=new Set(["神秘的菜","神秘的果汁","神秘的烘焙","神秘的茶"]);function withDishes(values){const hasA=A in values,hasK=K in values;if(!hasA&&!hasK)return values;const curA=(hasA?values[A]:view(A))||[];const prevK=(hasK?values[K]:view(K))||null;const lit=new Set(curA);const fromA=Object.keys(dish).filter(n=>lit.has(dish[n]));const prevLearned=Array.isArray(prevK==null?void 0:prevK.learned)?prevK.learned:[];const fromK=[...new Set(prevLearned.filter(isDish))];let learn;if(hasA&&hasK)learn=[...new Set([...fromA,...fromK])];else if(hasA)learn=fromA;else learn=fromK;const learnSet=new Set(learn);const out={...values};const newA=curA.filter(id=>!dishIds.has(id)||learnSet.has(id));for(const n of learn)if(!newA.includes(dish[n]))newA.push(dish[n]);if(hasA||JSON.stringify(newA)!==JSON.stringify(curA||[]))out[A]=newA;if(prevK!==null||learn.length){const keepOld=prevLearned.filter(n=>isDish(n)?learnSet.has(n):!droppedRecipes.has(n));const learned=[...new Set([...keepOld,...learn])];out[K]={level:0,tracking:true,...prevK||{},learned,fromAlbum:[],skipAlbum:[]}}return out}function saveKitchen(state){change({[K]:state})}function change(values){values=withDishes(values);const before=new Map;try{for(const[k,v]of Object.entries(values)){const old=localStorage.getItem(k),next=v==null?null:JSON.stringify(v);if(old===next)continue;if(next===null)localStorage.removeItem(k);else localStorage.setItem(k,next);before.set(k,old)}}catch(e){for(let[k,v]of[...before].reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw e}}function snapshot(){return Object.fromEntries(keys.map(k=>[k,get(k)]))}function history(title,added){const record={title,time:Date.now(),data:snapshot(),added};return{[H]:[record,...get(H,[])].slice(0,5)}}function album(set,extras={},slot=linked()){const db=get(W,empty());if(!db.slots[slot])db.slots[slot]={ids:[],open:false};db.slots[slot].ids=map.winter.filter(id=>set.has(id)).map(name);db.artFixed=2;change({...extras,[L]:slot,[A]:[...set],[W]:db})}function merge(slot=linked(),extras={}){const s=ids(),db=get(W,empty());if(!db.slots[slot])db.slots[slot]={ids:[],open:false};for(let id of map.winter)if(db.slots[slot].ids.includes(name(id)))s.add(id);album(s,extras,slot)}function saveWinter(db){const slot=linked();if(!db.slots[slot])db.slots[slot]={ids:[],open:false};db.slot=slot;db.artFixed=2;const s=ids();for(let id of map.winter)db.slots[slot].ids.includes(name(id))?s.add(id):s.delete(id);change({[A]:[...s],[L]:slot,[W]:db})}function legacySlots(){const db=get(W,empty()),cur=linked();return db.slots.map((s,i)=>({i,ids:s.ids||[],art:s.art||0})).filter(x=>x.i!==cur&&(x.ids.length||x.art))}function useSlot(from,extras={}){const db=get(W,empty()),cur=linked();if(from===cur||!db.slots[from]||!db.slots[cur])return false;const src=db.slots[from];db.slots[cur]={ids:[...src.ids||[]],open:!!src.open,art:src.art||0,skipped:[...src.skipped||[]]};db.slot=cur;db.artFixed=2;const s=ids();for(const id of map.winter)s.delete(id);for(const id of map.winter)if(db.slots[cur].ids.includes(name(id)))s.add(id);change({...extras,[A]:[...s],[L]:cur,[W]:db});return true}function normalizeSlot(){const slot=linked(),db=get(W);if(!(db==null?void 0:db.slots))return;let changed=false;if(db.slot!==slot){db.slot=slot;changed=true}if(get(L)!==slot)change({[L]:slot,[W]:db});else if(changed)change({[W]:db})}function resetArt(){const db=get(W);if(!(db==null?void 0:db.slots)||db.artFixed)return;if(db.slots.some(s=>s==null?void 0:s.art))db.legacyArt=db.slots.map(s=>(s==null?void 0:s.art)||0);for(const s of db.slots)if(s&&s.art)s.art=0;db.artFixed=2;change({[W]:db})}try{resetArt();if(get(L)===null&&(get(A)||get(W)))merge();const a=get(A),k=get(K),w=get(W);if(a||k||w){const v={};if(a)v[A]=a;if(k)v[K]=k;if(w)v[W]=w;change(v)}normalizeSlot()}catch{}return{withDishes,saveKitchen,map,A,W,K,F,L,H,keys,linked,get,view,ids,change,snapshot,history,album,merge,saveWinter,legacySlots,useSlot,empty}})();</script>
+<style>#mxVault,dialog.mxPicture{box-sizing:border-box;inset:0;margin:auto;width:min(94vw,580px);height:fit-content;max-height:90dvh;padding:0;border:none;border-radius:20px;background:#f4fbff;color:#20465d;font:15px/1.6 "Microsoft YaHei",sans-serif;text-align:left;overflow:auto;box-shadow:0 14px 70px #00162c55}
+#mxVault::backdrop,dialog.mxPicture::backdrop{background:#071d35aa}
+#mxVault .mxHead,dialog .mxBar{display:flex;align-items:center;justify-content:space-between;gap:4px;position:sticky;top:0;z-index:3;padding:12px;background:#e2f2fc;font-size:19px;flex-wrap:wrap}
+#mxVault section{display:block;padding:16px;background:none;border:0}
+#mxVault button,dialog .mxBar button,#identity [data-vault]{appearance:none;cursor:pointer;border:0;box-shadow:none;background:#d9edf8;color:#194965;font:bold 14px/1.5 "Microsoft YaHei",sans-serif;padding:9px 13px;border-radius:22px;min-height:38px;width:auto}
+#mxVault button.major,dialog .mxBar button.primary,dialog.mxPicture .mxBar button:nth-child(2){background:#1c6286;color:white}
+#mxVault button:hover,dialog .mxBar button:hover{filter:brightness(.93)}
+#mxVault .mxStats,#mxVault .mxBtns{display:flex;gap:6px;text-align:center}
+#mxVault .mxStats div,#mxVault .mxBtns button{flex:1}
+#mxVault .mxStats div{background:#e1f4fa;border-radius:13px;padding:8px 0;font-size:14px}
+#mxVault b{display:block;font-size:clamp(15px,4vw,19px)}
+#mxVault p,#mxVault details,#mxVault summary,#mxVault #mxMsg,dialog.mxPicture p{font:14px/1.6 "Microsoft YaHei",sans-serif;color:#285369;margin:10px 0;white-space:normal}
+#mxVault summary{cursor:pointer;font-weight:bold}
+#mxVault textarea{box-sizing:border-box;margin:12px 0;width:100%;display:block;background:white;border:1px solid #94c7dc;color:#20465d;border-radius:12px;padding:9px;font:16px/1.4 monospace;word-break:break-all}
+#mxVault #mxRecords>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;margin:6px 0}
+#mxVault #mxRecords button{flex-shrink:0}
+dialog.mxPicture{width:min(95vw,800px);padding:0 10px 10px}
+dialog.mxPicture img{width:100%;height:auto;display:block}
+#identity{flex-wrap:wrap}
+@media(max-width:520px){dialog .mxBar button,#xpreview .mxBar button{font-size:12px!important;padding:7px 5px!important}dialog .mxBar{padding:8px 3px!important}#mxVault section{padding:10px}#identity [data-vault]{font-size:12px;padding:6px}}
+#scanner .mxUpload{padding:12px;background:#edf8ff;border:2px dashed #91c3df;border-radius:14px;justify-content:center}
+</style><script>;(function(){
+window.mxToolbar=function(modal,preview,caption,finish){
+ const bar=document.createElement('div')
+ bar.className='mxBar'
+ function button(text,fn){
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;bar.append(b);return b
+ }
+ const back=button('返回修改',()=>modal.close())
+ const copyImage=button('复制图片',async()=>{
+  try{
+   const bytes=Uint8Array.from(atob(preview.src.split(',')[1]),c=>c.charCodeAt(0))
+   await navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([bytes],{type:'image/png'})})])
+   copyImage.textContent='已复制 ✓';caption.textContent='图片已复制，可以粘贴到聊天框。'
+  }catch{caption.textContent='复制失败，请长按图片或保存原图。'}
+ })
+ copyImage.hidden=!navigator.clipboard?.write||!window.ClipboardItem
+ const download=button('保存图片',()=>{
+  const a=document.createElement('a');a.href=preview.src;a.download=preview.alt+'.png';a.click()
+  caption.textContent='已请求下载 PNG，请在浏览器下载记录中查看。'
+ })
+ button('完成退出',()=>{modal.close();finish()})
+ caption.setAttribute('role','status')
+ return {actions:bar,back,copyImage,download}
+}
+window.mxPicture=function(src,name){
+ const box=document.createElement('dialog'),img=new Image(),note=document.createElement('p')
+ const parent=[...document.querySelectorAll('dialog[open]')].pop()
+ box.className='mxPicture';box.setAttribute('aria-label',name+'预览')
+ img.src=src;img.alt=name
+ box.append(mxToolbar(box,img,note,()=>parent?.close()).actions,note,img)
+ document.body.append(box);box.onclose=()=>box.remove();box.showModal()
+}
+})()
+;(()=>{
+'use strict'
+const {A,W,K,L,H,map,get}=WX
+const inventory='wanxiang.exchange.muxue.1',policy=inventory+'.stock',manual='mx.manual.v1',scope='mx.scope.v1',filters='wanxiang.hunt.filters.v1'
+const $=id=>document.getElementById(id)
+const check=v=>{if(!v)throw Error('存档内容不完整')}
+const int=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+const parse=(k,v)=>{check(!['constructor','__proto__','prototype'].includes(k));return v}
+const byId=new Map(Object.entries({"b41082": 0, "b41097": 0, "b41098": 2, "b41099": 2, "b41100": 2, "b41101": 2, "b41102": 2, "b41103": 2, "b41104": 3, "b41105": 3, "b41106": 3, "b41107": 3, "b41318": 0, "b41319": 0, "b41320": 2, "b41321": 2, "b41322": 2, "b41323": 2, "b41324": 2, "b41325": 2, "b41326": 3, "b41327": 3, "b41328": 3, "b41329": 3, "b41002": 0, "b41003": 2, "b41006": 0, "b41007": 2, "b41008": 3, "b41011": 2, "b41013": 2, "b41014": 2, "b41017": 3, "b41018": 3, "b41019": 0, "b41058": 2, "b41059": 0, "b41060": 2, "b41061": 0, "b41062": 2, "b41069": 2, "b41070": 2, "b41074": 2, "b41075": 2, "b41012": 0, "b41015": 2, "b41048": 0, "b41050": 2, "b41264": 2, "b41268": 0, "b41277": 0, "b41280": 2, "b41251": 0, "b41253": 3, "b41254": 0, "b41255": 3, "b41256": 2, "b41258": 2, "b41259": 3, "b41261": 2, "b41262": 2, "b41263": 0, "b41267": 3, "b41270": 0, "b41285": 2, "b41286": 0, "b41287": 2, "b41288": 2, "b41077": 3, "b41079": 3, "b41080": 2, "b41081": 2, "b41083": 0, "b41084": 0, "b41085": 3, "b41086": 2, "b41087": 2, "b41088": 2, "b41298": 2, "b41299": 2, "b41300": 3, "b41301": 2, "b41302": 3, "b41303": 0, "b41304": 2, "b41305": 2, "b41307": 3, "b41309": 2, "b41004": 2, "b41005": 2, "b41009": 2, "b41010": 2, "b41016": 3, "b41024": 0, "b41049": 2, "b41051": 3, "b41067": 0, "b41068": 3, "b41252": 0, "b41257": 2, "b41260": 2, "b41265": 2, "b41266": 2, "b41269": 3, "b41278": 2, "b41279": 3, "b41293": 3, "b41001": 2, "b41020": 0, "b41021": 2, "b41022": 2, "b41023": 3, "b41064": 3, "b41066": 3, "b41119": 3, "b41271": 0, "b41272": 2, "b41273": 2, "b41274": 2, "b41275": 3, "b41289": 3, "b41290": 3, "b41292": 0, "b41052": 2, "b41053": 2, "b41054": 3, "b41055": 3, "b41056": 3, "b41071": 0, "b41072": 2, "b41073": 3, "b41276": 2, "b41281": 2, "b41282": 3, "b41283": 3, "b41284": 3, "b41295": 0, "b41296": 0, "b41297": 2, "b44124": 2, "b44134": 2, "b44155": 0, "b44156": 0, "b44157": 0, "b44158": 0, "b44159": 2, "b44160": 2, "b44161": 2, "b44162": 2, "b44163": 3, "b44164": 3, "b44053": 0, "b44073": 3, "b44083": 0, "b44093": 2, "b44102": 0, "b44103": 0, "b44106": 0, "b44108": 2, "b44112": 0, "b44052": 2, "b44061": 0, "b44064": 0, "b44067": 2, "b44078": 3, "b44096": 2, "b44107": 3, "b44137": 3, "b44054": 0, "b44062": 0, "b44066": 2, "b44069": 2, "b44094": 0, "b44100": 0, "b44101": 2, "b44135": 0, "b44136": 2, "b44055": 0, "b44074": 3, "b44084": 0, "b44087": 2, "b44099": 3, "b44114": 0, "b44119": 3, "b44120": 0, "b44068": 2, "b44098": 2, "b44118": 3, "b44121": 0, "b44122": 2, "b44123": 2, "b44125": 0, "b44126": 0, "b44127": 2, "b44128": 2, "b44129": 2, "b44130": 3, "b44132": 3, "b44133": 2, "b44138": 2, "b44139": 2, "b44140": 3, "b44056": 3, "b44058": 2, "b44059": 2, "b44060": 2, "b44063": 0, "b44065": 0, "b44070": 2, "b44071": 2, "b44072": 2, "b44075": 3, "b44076": 3, "b44077": 3, "b44085": 3, "b44086": 2, "b44095": 2, "b44097": 2, "b44113": 0, "b44057": 2, "b44079": 0, "b44080": 0, "b44081": 2, "b44082": 3, "b44109": 2, "b44110": 2, "b44111": 2, "b44088": 2, "b44089": 0, "b44090": 2, "b44091": 2, "b44092": 3, "b44115": 0, "b44116": 2, "b44117": 2, "b43069": 2, "b43072": 2, "b43112": 0, "b43113": 0, "b43114": 0, "b43115": 2, "b43116": 2, "b43117": 2, "b43118": 2, "b43119": 2, "b43120": 3, "b43121": 3, "b43004": 2, "b43007": 0, "b43011": 0, "b43014": 0, "b43017": 0, "b43018": 2, "b43020": 2, "b43023": 2, "b43029": 0, "b43030": 3, "b43032": 3, "b43034": 3, "b43035": 3, "b43036": 0, "b43043": 2, "b43044": 3, "b43062": 0, "b43064": 3, "b43068": 2, "b43070": 0, "b43097": 2, "b43133": 0, "b43005": 3, "b43026": 3, "b43052": 2, "b43053": 2, "b43073": 2, "b43075": 3, "b43076": 3, "b43077": 2, "b43079": 0, "b43080": 2, "b43083": 0, "b43090": 2, "b43091": 2, "b43092": 3, "b43093": 3, "b43094": 3, "b43095": 2, "b43096": 2, "b43001": 2, "b43016": 2, "b43024": 0, "b43025": 2, "b43027": 3, "b43031": 2, "b43033": 3, "b43056": 2, "b43058": 3, "b43085": 2, "b43086": 0, "b43087": 3, "b43088": 2, "b43089": 3, "b43037": 2, "b43038": 2, "b43039": 2, "b43040": 3, "b43041": 0, "b43042": 0, "b43061": 2, "b43063": 3, "b43054": 2, "b43055": 2, "b43057": 2, "b43059": 3, "b43060": 2, "b43065": 0, "b43066": 3, "b43067": 0}).map(([id,q])=>[id,{q}]))
+// WX2 的物种顺序固定，不能随页面排序改变。
+const catalogV2='b41001 b41002 b41003 b41004 b41005 b41006 b41007 b41008 b41009 b41010 b41011 b41012 b41013 b41014 b41015 b41016 b41017 b41018 b41019 b41020 b41021 b41022 b41023 b41024 b41048 b41049 b41050 b41051 b41052 b41053 b41054 b41055 b41056 b41058 b41059 b41060 b41061 b41062 b41064 b41066 b41067 b41068 b41069 b41070 b41071 b41072 b41073 b41074 b41075 b41077 b41079 b41080 b41081 b41082 b41083 b41084 b41085 b41086 b41087 b41088 b41097 b41098 b41099 b41100 b41101 b41102 b41103 b41104 b41105 b41106 b41107 b41119 b41251 b41252 b41253 b41254 b41255 b41256 b41257 b41258 b41259 b41260 b41261 b41262 b41263 b41264 b41265 b41266 b41267 b41268 b41269 b41270 b41271 b41272 b41273 b41274 b41275 b41276 b41277 b41278 b41279 b41280 b41281 b41282 b41283 b41284 b41285 b41286 b41287 b41288 b41289 b41290 b41292 b41293 b41295 b41296 b41297 b41298 b41299 b41300 b41301 b41302 b41303 b41304 b41305 b41307 b41309 b41318 b41319 b41320 b41321 b41322 b41323 b41324 b41325 b41326 b41327 b41328 b41329 b43001 b43004 b43005 b43007 b43011 b43014 b43016 b43017 b43018 b43020 b43023 b43024 b43025 b43026 b43027 b43029 b43030 b43031 b43032 b43033 b43034 b43035 b43036 b43037 b43038 b43039 b43040 b43041 b43042 b43043 b43044 b43052 b43053 b43054 b43055 b43056 b43057 b43058 b43059 b43060 b43061 b43062 b43063 b43064 b43065 b43066 b43067 b43068 b43069 b43070 b43072 b43073 b43075 b43076 b43077 b43079 b43080 b43083 b43085 b43086 b43087 b43088 b43089 b43090 b43091 b43092 b43093 b43094 b43095 b43096 b43097 b43112 b43113 b43114 b43115 b43116 b43117 b43118 b43119 b43120 b43121 b43133 b44052 b44053 b44054 b44055 b44056 b44057 b44058 b44059 b44060 b44061 b44062 b44063 b44064 b44065 b44066 b44067 b44068 b44069 b44070 b44071 b44072 b44073 b44074 b44075 b44076 b44077 b44078 b44079 b44080 b44081 b44082 b44083 b44084 b44085 b44086 b44087 b44088 b44089 b44090 b44091 b44092 b44093 b44094 b44095 b44096 b44097 b44098 b44099 b44100 b44101 b44102 b44103 b44106 b44107 b44108 b44109 b44110 b44111 b44112 b44113 b44114 b44115 b44116 b44117 b44118 b44119 b44120 b44121 b44122 b44123 b44124 b44125 b44126 b44127 b44128 b44129 b44130 b44132 b44133 b44134 b44135 b44136 b44137 b44138 b44139 b44140 b44155 b44156 b44157 b44158 b44159 b44160 b44161 b44162 b44163 b44164 c2010024 c2010025 c2010026 c2010027 c2010028 c2010029 c2010030 c2010031 c2010032 c2010033 c2010034 c2010035 c2010036 c2010037 c2010038 c2010039 c2010040 c2010041 c2010042 c2010043 c2010044 c2010045 c2010046 c2010047 c2010048 c2010049 c2010050 c2010051 c2010052 c2010053 c2010054 c2010055 c2010056 c2010057 c2010058 c2010059 c2010060 c2010061 c2010062 c2010063 c2010064 c2010065 c2010066 c2010067 c2010068 c2010069 c2010070 c2010071 c2010072 c2010073 c2010074 c2010075 c2010076 c2010077 c2010078 c2010079 c2010080 c2010081 c2010082 c2010083 c2010084 c2010085 c2010086 c2010087 c2010088 c2010089 c2010090 c2010091 c2010092 c2010093 c2010094 c2010095 c2010096 c2010097 c2010098 c2010099 c2010100 c2010101 c2010102 c2010103 c2010104 c2010105 c2010106 c2010107 c2010108 c2010109 c2010110 c2010111 c2010112 c2010113 c2010114 c2010115 c2010116 c2010117 c2010118 c2010119 c2010300 c2010301 c2010302 c2010303 c2010304 c2010305 c2010306 c2010307 c2010308 c2010309 c2010310 c2010311 c2010312 c2010313 c2010314 c2010315 c2010316 c2010317 c2010318 c2010319 c2010320 c2010321 c2010322 c2010323 c2010324 c2010325 c2010326 c2010327 c2010328 c2010329 c2010330 c2010331 c2010332 c2010333 c2010334 c2010335 c2010336 c2010340 c2010500 c2010501 c2010502 c2010503 c2010504 c2010505 c2010506 c2010507 c2010508 c2040010 c2040011 c2040012 c2040013 c2040014 c2040015 c2040020 c2040021 c2040022 c2040023 c2040024 c2040025 c2040026 c2040027 p120007 p120008 p120009 p120010 p120011 p120026 p120027 p120028 p120029 p120030 p120039 p120040 p120041 p120042 p120043 p120053 p120054 p120055 p120056 p120057 p120067 p120068 p120069 p120070 p120071 p120081 p120082 p120083 p120084 p120085 p120095 p120096 p120097 p120098 p120099 p120109 p120110 p120111 p120112 p120113 p120123 p120124 p120125 p120126 p120127 p120137 p120138 p120139 p120140 p120141 p120151 p120152 p120153 p120154 p120155 p120165 p120166 p120167 p120168 p120169 p120179 p120180 p120181 p120182 p120183 p120207 p120208 p120209 p120210 p120211 p30214 p30215 p30216 p30217 p30218 p30219 p30220 p30221 p30222 p30223 p30260 p30261 p30262 p30263 p30264 p50000 p50130 p50131 p50132 p50134 p50135 p50193 p50194 p50196 p50198 p50200 p50202 p50204 p50206 p50208 p50210 p50212 p50214 p50216 p50232 p50235 p50270 p50274 p50295 p50303 p50305 p50307 p50333 p50337 p50341 p50345 p50349 p50353 p50362 p50366 p51002 p51006 p51011 p51016 p52000 p52003 p52006 p52009 p52012 p52015 p52018 p52021 p52024 p52027 p52030 p52033 p52036 p52039 p52042 p52045 p52048 p52051 p52054 p52057 p52060 p52063 p52066 p52069 p52072 p52075 p52078 p56000 p56001 p56002 p56003 p56004 p56005 p56006 p56007 p56008 p56009 p56010 p56011 p56012 p56013 p56014 p56015 p56016 p56017 p56018 p56019 p56020 p56021 p56022 p56023 p56024 p56025 p56026 p56027 p56028 p56029 p56030 p56031 p56032 p56033 p56034 p56035 p56036 p56037 p56038 p56039 p56040 p56041 p56042 p56043 p56044 p56045 p56046 p56047 p56048 p56049 p56050'.split(' '),winterV2='b41104 b41105 b41106 b41107 b41098 b41099 b41100 b41101 b41102 b41103 b41082 b41097 b44163 b44164 b44124 b44134 b44159 b44160 b44161 b44162 b44155 b44156 b44157 b44158 b41326 b41327 b41328 b41329 b41320 b41321 b41322 b41323 b41324 b41325 b41318 b41319 b43120 b43121 b43069 b43072 b43115 b43116 b43117 b43118 b43119 b43112 b43113 b43114'.split(' ')
+function checksum(bytes){let v=7;for(const b of bytes)v=(Math.imul(v,31)+b)>>>0;return v}
+function encodeBytes(bytes){return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+function decodeBytes(s){
+ const b=Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ check(encodeBytes(b)===s)
+ return b
+}
+function makeCode(){
+ const ids=WX.ids(),mask=new Uint8Array(Math.ceil(catalogV2.length/8))
+ for(const id of ids){const i=catalogV2.indexOf(id);check(i>=0);mask[i>>3]|=1<<(i%8)}
+ const w=get(W)?.slots[WX.linked()],cook=get(K),q=get(inventory)||{},rule=get(policy)
+ const extras=(cook?.learned||[]).filter(n=>!ids.has(map.dish[n]))
+ const amounts=o=>Object.entries(o||{}).map(([id,n])=>[winterV2.indexOf(id),n])
+ const data=[+!!w?.open,w?.art||0,cook?.level||0,extras,amounts(q),rule?.keep??1,amounts(rule?.totals)]
+ const tail=new TextEncoder().encode(JSON.stringify(data))
+ const bytes=new Uint8Array(mask.length+tail.length)
+ bytes.set(mask);bytes.set(tail,mask.length)
+ const code='WX2-'+encodeBytes(bytes)+'-'+checksum(bytes).toString(16).padStart(8,'0')
+ readCode(code)
+ return code
+}
+function readCode(code){
+ check(code.length<=30000)
+ const old=/^H84-([01])-([0-9a-f]{12})(?:-([0-9a-f]{2}))?$/i.exec(code)
+ const slot=WX.linked(),db=get(W)||WX.empty(),current=db.slots[slot]
+ let ids,open,art,values={}
+ if(old){
+  ids=WX.ids();const bits=BigInt('0x'+old[2]).toString(2).padStart(48,'0')
+  winterV2.forEach((id,i)=>bits[i]==='1'?ids.add(id):ids.delete(id))
+  open=+old[1];art=old[3]?parseInt(old[3],16):current.art||0
+ }else{
+  const m=/^WX2-([A-Za-z0-9_-]+)-([a-f0-9]{8})$/.exec(code);check(m)
+  const bytes=decodeBytes(m[1]);check(checksum(bytes)===parseInt(m[2],16))
+  ids=new Set(catalogV2.filter((id,i)=>bytes[i>>3]&(1<<(i%8))))
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.slice(Math.ceil(catalogV2.length/8))),parse)
+  check(Array.isArray(data)&&data.length===7)
+  const [o,a,level,extra,q,keep,totals]=data
+  check(int(o,1)&&int(a,255)&&int(level,9)&&int(keep,1)&&Array.isArray(extra)&&extra.every(n=>map.recipes.includes(n)))
+  open=o;art=a
+  function stock(entries){
+   check(Array.isArray(entries)&&entries.length<=48)
+   const result={}
+   for(const pair of entries){
+    check(Array.isArray(pair)&&pair.length===2)
+    const [i,n]=pair,id=winterV2[i]
+    check(int(i,47)&&[0,2].includes(byId.get(id)?.q)&&!result[id]&&int(n,999)&&n>0)
+    result[id]=n
+   }
+   return result
+  }
+  values[inventory]=stock(q)
+  values[policy]={keep,totals:stock(totals)}
+  values[K]={learned:[...new Set([...Object.keys(map.dish).filter(n=>ids.has(map.dish[n])),...extra])],level}
+ }
+ db.slot=slot;db.artFixed=2
+ const winter=winterV2.filter(id=>ids.has(id))
+ db.slots[slot]={...current,open:!!open,art,ids:winter.map(id=>'item-'+id.slice(1))}
+ const safe=WX.withDishes({...values,[A]:[...ids],[W]:db,[L]:slot})
+ const preview=old?'旧 H84 码只替换沐雪季生物和挂画。':'将替换图鉴 '+safe[A].length+' 项、已学菜谱 '+safe[K].learned.length+' 道、互助库存 '+Object.keys(values[inventory]).length+' 种及预留设置、沐雪季记录。'
+ return {safe,preview:preview+'沐雪季 '+winter.length+'/48。花田不变。先保存当前快照，再导入吗？'}
+}
+
+const entries=[
+ [scope,'scope'],[manual,'counts'],[manual+'.stock','policy'],[manual+'.draft','draft'],
+ [inventory+'.draft','draft'],[manual+'.group','flag'],[inventory+'.group','flag'],[filters,'filters']
+]
+const trade=id=>map.winter.includes(id)&&[0,2].includes(byId.get(id)?.q)
+const dict=v=>v&&typeof v==='object'&&!Array.isArray(v)
+function valid(k,v){
+ if(v===null)return true
+ switch(k){
+ case 'scope':return ['winter','full'].includes(v)
+ case 'flag':return ['on','off'].includes(v)
+ case 'counts':return dict(v)&&Object.entries(v).every(([id,n])=>trade(id)&&int(n,999)&&n>0)
+ case 'policy':return dict(v)&&int(v.keep,1)&&dict(v.totals)&&valid('counts',v.totals)
+ case 'draft':return dict(v)&&Array.isArray(v.omit)&&v.omit.every(trade)&&v.omit.length<=48&&typeof v.message==='string'&&v.message.length<=60
+ case 'filters':return dict(v)&&Object.entries(v).every(([a,b])=>['area','sky'].includes(a)?Array.isArray(b)&&b.every(x=>typeof x==='string'&&x.length<64):a==='ending'?typeof b==='boolean':['type','time','season','color','next'].includes(a)&&int(b,99))
+ }
+ return false
+}
+function extras(){
+ return entries.map(([key,type])=>{
+  const text=localStorage.getItem(key)??(key===inventory+'.draft'?sessionStorage.getItem(key):null)
+  const value=['scope','flag'].includes(type)?text:JSON.parse(text,parse)
+  check(valid(type,value));return value
+ })
+}
+function encode(){
+ const db=get(W),skip=db?.slots?.[WX.linked()]?.skipped||[]
+ const bytes=new TextEncoder().encode(JSON.stringify([makeCode(),extras(),skip,get(K)?.tracking??true]))
+ check(bytes.length<44000)
+ const code='WX3-'+encodeBytes(bytes)+'-'+checksum(bytes).toString(16).padStart(8,'0')
+ decode(code)
+ return code
+}
+function decode(text){
+ const code=text.trim().replace(/\s/g,'')
+ if(!code.startsWith('WX3-'))return readCode(code)
+ const m=/^WX3-([A-Za-z0-9_-]+)-([0-9a-f]{8})$/.exec(code)
+ check(m&&code.length<60000)
+ const bytes=decodeBytes(m[1]);check(checksum(bytes)===parseInt(m[2],16))
+ const [base,ext,skip,tracking=true]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes),parse)
+ check(typeof base==='string'&&base.startsWith('WX2-')&&Array.isArray(ext)&&ext.length===entries.length)
+ check(Array.isArray(skip)&&skip.every(x=>typeof x==='string'&&x.length<=160&&!/[<>]/.test(x)))
+ for(let i=0;i<entries.length;i++)check(valid(entries[i][1],ext[i]))
+ const {safe}=readCode(base)
+ check(typeof tracking==='boolean');safe[K].tracking=tracking;safe[W].slots[safe[L]].skipped=skip
+ return {safe,ext,preview:'将替换图鉴 '+safe[A].length+' 项、沐雪季记录、已学菜谱、背包 '+Object.keys(safe[inventory]).length+' 种及预留设置、互助草稿与偏好。花田保持不变。'}
+}
+function rawKeys(){
+ return [A,W,K,L,inventory,policy,...entries.map(e=>e[0])]
+}
+function apply(title,values,ext){
+ const before=new Map([...rawKeys(),H].map(k=>[k,localStorage.getItem(k)]))
+ const hist=WX.history(title)
+ const snap=hist[H][0]
+ snap.data=Object.fromEntries([A,W,K,L,inventory,policy].map(k=>[k,get(k)]))
+ snap.extra=extras()
+ try{
+  WX.change({...values,...hist})
+  if(ext)entries.forEach(([key,type],i)=>{
+   const val=ext[i]
+   if(val===null)localStorage.removeItem(key)
+   else localStorage.setItem(key,['flag','scope'].includes(type)?val:JSON.stringify(val))
+  })
+  if(ext)sessionStorage.removeItem(inventory+'.draft')
+ }catch(e){
+  for(const [k,v] of before)if(localStorage.getItem(k)!==v)v===null?localStorage.removeItem(k):localStorage.setItem(k,v)
+  throw e
+ }
+}
+window.mxApply=apply;
+function legacy(data){
+ check(dict(data)&&[A,W,L,K].every(k=>Object.hasOwn(data,k)))
+ const safe=Object.fromEntries([A,W,L,K].map(k=>[k,data[k]]))
+ check(!safe[A]||Array.isArray(safe[A])&&safe[A].every(id=>catalogV2.includes(id)))
+ check(safe[L]===null||int(safe[L],2))
+ if(safe[W]){
+  const db=safe[W]
+  check(int(db.slot,2)&&db.slots?.length===3)
+  for(const slot of db.slots)check(Array.isArray(slot.ids)&&slot.ids.every(id=>map.winter.some(i=>'item-'+i.slice(1)===id))&&typeof slot.open==='boolean'&&(slot.art===undefined||int(slot.art,255))&&(!slot.skipped||slot.skipped.every(x=>typeof x==='string'&&!/[<>]/.test(x))))
+ }
+ if(safe[K])check(int(safe[K].level,9)&&safe[K].learned.every(n=>map.recipes.includes(n)))
+ if(inventory in data){
+  check(valid('counts',data[inventory])&&valid('policy',data[policy]))
+  safe[inventory]=data[inventory];safe[policy]=data[policy]
+ }
+ return safe
+}
+const dialog=document.createElement('dialog')
+dialog.id='mxVault'
+dialog.setAttribute('aria-label','我的存档')
+dialog.innerHTML=`<div class="mxHead"><strong>我的存档</strong><button data-close aria-label="关闭">×</button></div>
+<section><div class="mxStats"></div><p>自动保存在当前浏览器。换设备前复制存档码或下载文件，存档可能包含互助留言，请勿公开。</p>
+<div class="mxBtns"><button id="mxCopy" class="major">复制存档码</button><button id="mxFile">下载存档</button></div>
+<textarea id="saveCode" aria-label="存档码" rows="3" placeholder="粘贴 WX3、WX2 或旧 H84 存档码"></textarea>
+<div class="mxBtns"><button id="mxLoad" class="major">导入存档码</button><button id="mxRead">选择存档文件</button><input id="mxPick" hidden type="file" accept=".txt,.json,image/png"></div>
+<div role="status" id="mxMsg"></div>
+<details><summary>哪些内容会跟着存档走？</summary><p>图鉴和已学菜谱、当前沐雪季进度与排除星屿、背包数量与预留、互助求助和直接选择草稿、留言、群号开关、速查筛选。</p><p>花田仅在本机缓存。友邻星标、其他旧槽、历史快照和动效设置留在本机。旧码只更新其支持的内容。</p></details>
+<details id="mxHistory"><summary>历史记录与撤销</summary><button id="mxSnapshot">保存当前快照</button><div id="mxRecords"></div></details>
+</section>`
+document.body.append(dialog)
+const msg=$('mxMsg'),field=$('saveCode')
+let changed=false
+function notify(text){msg.textContent=text}
+function action(fn,text,reload=true){
+ try{fn();changed=changed||reload;paint();field.value='';notify(text)}
+ catch{notify('操作未完成，请检查存档内容和浏览器存储空间。')}
+}
+function propose(data){
+ if(!confirm(data.preview+'\n操作前会保存快照。确认继续？'))return
+ action(()=>apply('导入前',data.safe,data.ext),'导入成功。关闭窗口后刷新进度，历史记录可撤销。')
+}
+function paint(){
+ const ids=WX.ids()
+ const stats=dialog.querySelector('.mxStats')
+ stats.replaceChildren()
+ for(const [label,value] of [['图鉴',ids.size+' / 676'],['背包可给',Object.keys(get(inventory,{})).length+' 种'],['沐雪季',map.winter.filter(id=>ids.has(id)).length+' / 48']]){
+  const item=document.createElement('div'),b=document.createElement('b');b.textContent=value;item.append(label,b);stats.append(item)
+ }
+ const list=$('mxRecords');list.replaceChildren()
+ function row(text,btn,fn){
+  const line=document.createElement('div'),button=document.createElement('button')
+  button.textContent=btn;button.onclick=()=>{try{fn()}catch{notify('无法读取此记录，未改动原存档。')}}
+  line.append(text,button);list.append(line)
+ }
+ const records=get(H,[])
+ const last=records.find(r=>r.added?.length&&!r.undone&&r.added.some(id=>ids.has(id)))
+ if(last)row('仅移除上次导入新增的 '+last.added.filter(id=>ids.has(id)).length+' 项','撤销导入',()=>{
+  if(!confirm('只撤销本次新增，保留背包数量和其他记录？'))return
+  action(()=>{const next=WX.ids();last.added.forEach(id=>next.delete(id))
+   const hist=WX.history('撤销前');hist[H].filter(r=>r.time===last.time).forEach(r=>r.undone=true);WX.album(next,hist)
+  },'已撤销此次图鉴导入。')
+ })
+ for(const r of records)row(r.title+' · '+new Date(r.time).toLocaleString('zh-CN'), '恢复',()=>{
+  if(r.extra)check(r.extra.length===entries.length&&entries.every(([,t],i)=>valid(t,r.extra[i])))
+  propose({safe:legacy(r.data),ext:r.extra,preview:'恢复此时的图鉴、菜谱和沐雪季。'+(inventory in r.data?'同时恢复背包。':'保留当前背包。')+(r.extra?'同时恢复互助草稿与设置。':'')+'花田保持不变。'})
+ })
+ for(const slot of WX.legacySlots())row('旧沐雪季记录 '+(slot.i+1)+' · '+slot.ids.length+'/48','载入',()=>{
+  if(confirm('替换当前沐雪季进度？'))action(()=>WX.useSlot(slot.i,WX.history('载入前')),'已载入旧记录。')
+ })
+}
+$('mxSnapshot').onclick=()=>action(()=>apply('手动保存',{}),'已保存，保留最近五份快照。',false)
+$('mxCopy').onclick=async()=>{
+ try{field.value=encode();field.focus();field.select()}catch{return notify('未能生成存档码，请检查本机数据。')}
+ try{await navigator.clipboard.writeText(field.value);notify('存档码已复制，请妥善保管。')}catch{notify('已选中存档码，请长按或按 Ctrl+C 复制。')}
+}
+$('mxFile').onclick=()=>{
+ try{const link=document.createElement('a');link.download='万象星簿-'+new Date().toISOString().slice(0,10)+'.txt';link.href='data:text/plain;charset=utf-8,'+encodeURIComponent(encode());link.click();notify('已请求下载，请检查下载记录。')}catch{notify('无法生成存档文件。')}
+}
+$('mxLoad').onclick=()=>{try{propose(decode(field.value))}catch{notify('存档码不完整或格式不对，未改动原记录。')}}
+$('mxRead').onclick=()=>$('mxPick').click()
+$('mxPick').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return
+ try{
+  check(file.size<6000000)
+  if(/\.png$/i.test(file.name)){
+   const im=await createImageBitmap(file);check(im.width===900&&im.height===396)
+   const cv=document.createElement('canvas');cv.width=900;cv.height=24;const ctx=cv.getContext('2d');ctx.drawImage(im,0,-372);im.close()
+   const buf=new Uint8Array(ctx.getImageData(0,0,900,24).data.filter((_,i)=>i%4===0)),v=new DataView(buf.buffer),bytes=buf.slice(12,12+v.getUint32(4))
+   check(v.getUint32(0)===0x4d583031&&checksum(bytes)===v.getUint32(8))
+   const [ids,q]=JSON.parse(new TextDecoder().decode(bytes),parse)
+   check(Array.isArray(ids)&&ids.every(x=>catalogV2.includes(x))&&dict(q)&&valid('counts',q))
+   const next={...get(inventory,{})};for(const [k,n] of Object.entries(q))next[k]=Math.max(n,next[k]||0)
+   if(confirm('合并旧私人卡的图鉴和库存，同种数量取较大值？'))action(()=>WX.album(new Set([...WX.ids(),...ids]),{...WX.history('旧卡导入前'),[inventory]:next}),'已合并旧卡。')
+   return
+  }
+  const text=await file.text()
+  if(text.trimStart().startsWith('{')){
+   const obj=JSON.parse(text,parse);check(obj.format==='wanxiang-1')
+   propose({safe:legacy(obj.data),preview:'恢复旧版图鉴、菜谱、沐雪季及文件内的背包数据，花田不变。'})
+  }else propose(decode(text))
+ }catch{notify('未能读取文件。支持 WX 存档文本、旧全站 JSON 或私人备份 PNG。')}
+}
+dialog.querySelector('[data-close]').onclick=()=>dialog.close()
+dialog.onclose=()=>{field.value='';if(changed){const u=new URL(location.href);u.searchParams.delete('backup');history.replaceState(history.state,'',u);location.reload()}}
+window.openMxVault=()=>{if(dialog.open)return;notify('');dialog.showModal();try{paint()}catch{notify('无法读取当前记录，请检查存储权限。')}}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('#storage,#total,[data-vault],a[href="album.html?backup=1"]')
+ if(!hit||hit.closest('#mxVault'))return
+ e.preventDefault();e.stopImmediatePropagation();openMxVault()
+},true)
+if(new URLSearchParams(location.search).get('backup')==='1')openMxVault()
+})()
+
+
+</script>
