@@ -126,7 +126,7 @@ canvas#face{width:100%;border-radius:16px;margin:12px 0}
 #profile p{font-size:14px}
 @media(max-width:620px){main{padding-top:24px}h1{margin-top:10svh}main p{font-size:15px}.actions{gap:13px}.actions button{padding:12px 0;font-size:21px}body{background-size:auto 100svh}}
 #setup .actions button{width:295px;line-height:1.65}#setup small:last-child{font-weight:bold;margin-top:9px;border-top:1px solid #47341526;padding-top:8px}
-#readyArea>p{background:#082851cf;width:fit-content;max-width:95%;padding:5px 12px;border-radius:18px;text-wrap:balance}#readyArea>button{padding:9px 12px;margin:2px}#quickPick,#editRange,#editData{background:#143966bf;color:#fff;font-size:14px}
+#readyArea>p{background:#082851cf;width:fit-content;max-width:95%;padding:5px 12px;border-radius:18px;text-wrap:balance}#readyArea>button{padding:9px 12px;margin:2px}#editRange{background:#143966bf;color:#fff;font-size:14px}
 @media(max-width:620px){h1{margin-top:6svh}main p{margin-bottom:18px}#setup .actions button{font-size:20px;line-height:1.45}}
 @media(max-height:700px){h1{margin-top:3vh;font-size:34px}}
 #setup .actions{align-items:stretch;gap:16px}
@@ -152,7 +152,7 @@ main{padding-top:0}#hint{text-shadow:0 1px 4px #052641,0 1px 2px #052641}
 <main><nav id="mxNav" aria-label="网站功能"><a href="album.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff0be" stroke="#90582c" stroke-width="2" stroke-linejoin="round" d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3Z"/><path fill="none" stroke="#b27e41" stroke-width="1.6" d="M16 9v17M6 12l7 1m-7 3 7 1m-7 3 7 1"/><path fill="#d38938" d="m23 10 1.5 4 3 1-3 1.5-1.5 4-1.5-4-3-1.5 3-1Z"/></svg>万象收藏</a><a href="gifts.html"><img src="gifts/1-0.webp" alt="">友邻赠礼</a><span aria-current="page"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffda78" d="M4 6h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 5v-5a4 4 0 0 1-4-4v-9a4 4 0 0 1 3-4Z"/><path fill="#285e85" d="m13 8 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/><circle cx="25" cy="8" r="6" fill="#fff"/></svg>万象互助</span><a href="index.html"><img src="1.webp" alt="" width="256" height="256" decoding="async">沐雪季图鉴</a><a href="flowers.html"><img src="flower.png" alt="" width="256" height="256" decoding="async">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></nav><nav id="identity" aria-label="个人入口"><a href="album.html">✦ 万象星簿</a><button id="mine">我的万象　›</button></nav>
 
 <style>
-#importNow{align-self:center;margin-bottom:8px}
+[hidden]{display:none!important}#entryDesk button:disabled{opacity:.55;cursor:wait}#importNow{align-self:center;margin-bottom:8px}
 #hint{background:#092948dd;border-radius:14px;width:fit-content;padding:5px 12px;text-wrap:balance}
 #exchange.manual .xgrid label:has(:checked){box-shadow:inset 0 0 0 2px #238474;background:#d6f4eb}
 @media(max-width:600px){
@@ -190,13 +190,13 @@ main h1{margin-top:clamp(12px,5vh,60px);font-size:clamp(36px,5vw,58px)}
 </style>
 <h1>万象互助</h1>
 <a class="pair" href="https://xbgd.sanha2333.cn/community/wanxiang" target="_blank" rel="noopener noreferrer">万象星簿<b>×</b>星光小站　互助大厅 ↗</a>
-<div id="setup"><button id="backMx" hidden style="margin-bottom:16px" onclick="renderHome()">‹ 返回制卡和识图匹配</button>
+<div id="setup">
 <div class="actions">
 <button id="direct"><strong>直接选择</strong><small>我知道自己缺什么、能送什么</small><span>勾选供需即可制卡 · 不改图鉴</span></button>
 <button id="short"><strong>轻量录入</strong><small>我想对照游戏，看看沐雪季还缺什么</small><span>勾选 48 种生物 · 自动整理缺项</span></button>
 <button id="full"><strong>完整录入</strong><small>我想整理万象收藏，长期更新进度</small><span>截图、录屏或手动录入 · 可上岛抓金</span></button>
 </div>
-<p id="hint"></p></div>
+<button id="backMx" hidden style="margin-top:18px" onclick="renderHome()">‹ 返回制卡和识图匹配</button><p id="hint"></p></div>
 <dialog id="entryDesk">
 <header><strong id="entryTitle"></strong><button onclick="entryDesk.close()">关闭</button></header>
 <div id="guideText"></div>
@@ -205,7 +205,7 @@ main h1{margin-top:clamp(12px,5vh,60px);font-size:clamp(36px,5vw,58px)}
 </dialog>
 <div id="readyArea" hidden><p>已读取本机记录</p>
 <div class="actions"><button id="make">制作互助卡<small>勾选需求 · 填写多余数量</small></button><button id="match">识图匹配<small>收到别人的卡？看看能换什么</small></button></div>
-<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="quickPick" onclick="direct.click()">直接选择</button> <button id="editRange">其他录入方式</button> <button id="editData">更新记录</button></div><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
+<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更新收藏记录　›</button><small style="display:block;margin:6px auto;text-shadow:0 1px 4px #082851">沐雪季勾选 · 万象收藏截图或录屏导入</small></div><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
 
 
 <dialog id="profile"><div class="hubBar"><b>我的万象</b><button onclick="this.closest('dialog').close()">关闭</button></div>
@@ -817,7 +817,7 @@ function exchange(direct=false){
  const key=direct?'mx.manual.v1':'wanxiang.exchange.muxue.1', qty={}, omit=new Set()
  try{const old=JSON.parse(localStorage.getItem(key)||'{}');for(const r of all)if(Number.isSafeInteger(old[r.id])&&old[r.id]>0&&old[r.id]<=999)qty[r.id]=old[r.id]}catch{}
  const top=el('div'),bottom=el('div'),summary=el('strong'),preview=el('img'),warning=el('small')
- const download=button('保存图片',()=>{const a=el('a');a.download=preview.alt+'.png';a.href=preview.src;a.click()},'primary')
+ const download=button('保存图片',()=>{const a=el('a');a.download=preview.alt+'.png';a.href=preview.src;a.click();caption.textContent='已请求下载 PNG，请在浏览器下载记录中查看。'},'primary')
  const modal=el('dialog'),actions=el('div')
  modal.id='xpreview'
  modal.setAttribute('aria-label','互助卡预览')
@@ -831,7 +831,10 @@ function exchange(direct=false){
    caption.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'图片已复制，长按聊天输入框粘贴。':'图片已复制，到聊天框按 Ctrl+V 粘贴。'
   }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后通过相册分享。'}
  })
- actions.append(back,copyImage,download)
+ const done=button('完成退出',()=>{modal.close();box.close()})
+ actions.append(back,copyImage,download,done)
+ actions.style.gap='4px'
+ for(const item of actions.children)item.style.padding='8px 9px'
  caption.setAttribute('role','status')
  const partner=el('section')
  partner.style.cssText='background:#d4edf7;border-radius:14px;padding:10px;margin:4px 0 10px'
@@ -1176,14 +1179,18 @@ function refreshCount(){
  const ids=WX.ids()
  entryCount.textContent='已点亮 '+(entryMode==='full'?ids.size+' / 676':WX.map.winter.filter(id=>ids.has(id)).length+' / 48')
 }
-function go(mode){
+function go(mode,autoImport=false){
  entryMode=mode
  const fullMode=mode==='full'
- importNow.hidden=!fullMode
+ importNow.textContent=fullMode?'截图 / 录屏导入':'用万象收藏截图或录屏导入'
+ importNow.title='使用游戏内万象收藏的 16:9 横屏画面'
  importNow.disabled=true
  importNow.onclick=()=>{
+  if(!fullMode){go('full',true);return}
   const doc=entryFrame.contentDocument
-  doc.querySelector('#importAlbum').click()
+  const trigger=doc?.querySelector('#importAlbum')
+  if(!trigger){guideText.textContent='图鉴加载失败，请重新加载。';return}
+  trigger.click()
   const reader=doc.querySelector('#reader')
   if(reader?.open){
    finishMx.disabled=importNow.disabled=true
@@ -1191,12 +1198,17 @@ function go(mode){
   }
  }
  entryTitle.textContent=fullMode?'完整录入 · 万象收藏':'轻量录入 · 沐雪季'
- guideText.textContent=fullMode?'导入后核对结果，点「点亮所选」。手动录入可进「生物」选「快速点亮」。':'对照游戏里的沐雪季图鉴，点亮已收集的剪影，点彩色图标可取消。请核对四页，未点亮的紫白生物会列为求助。'
+ guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'对照游戏里的沐雪季图鉴，点亮已收集的剪影，点彩色图标可取消。请核对四页，未点亮的紫白生物会列为求助。'
  refreshCount()
  finishMx.disabled=true
  entryFrame.onload=()=>{
   const doc=entryFrame.contentDocument
-  if(!doc?.querySelector(fullMode?'#desk':'#quick'))return
+  if(!doc?.querySelector(fullMode?'#desk':'#quick')||(fullMode&&!doc.querySelector('#importAlbum'))){
+   guideText.textContent='图鉴未能加载，请检查网络后重试。'
+   importNow.textContent='重新加载图鉴';importNow.disabled=false
+   importNow.onclick=()=>go(mode,autoImport)
+   return
+  }
   const style=doc.createElement('style')
   style.textContent='.toolrail,#fanCredit,#wgPanel,#wgLaunch,.top,#communityLinks,#goto,#xentry{display:none!important}'+(fullMode?'.scene .deskTools,.scene #importAlbum,#qqDrawer{display:none!important}':'main>:not(#quick){display:none!important}main{padding-top:6px!important}')
   doc.head.append(style)
@@ -1204,14 +1216,16 @@ function go(mode){
   const dismiss=()=>{if(guide?.open)guide.close()}
   if(guide)new MutationObserver(dismiss).observe(guide,{attributes:true,attributeFilter:['open']})
   dismiss()
-  importNow.disabled=!doc.querySelector('#importAlbum')
+  importNow.disabled=false
   finishMx.disabled=false
+  if(autoImport)importNow.click()
  }
  entryFrame.src=(fullMode?'album':'index')+'.html?embedded=mx'
- entryDesk.showModal()
+ if(!entryDesk.open)entryDesk.showModal()
 }
 entryDesk.onclose=()=>{entryFrame.onload=null;entryFrame.src='about:blank';renderHome()}
 finishMx.onclick=()=>{
+ if(finishMx.disabled)return
  localStorage.setItem(scopeKey,entryMode)
  entryDesk.close()
  renderHome()
@@ -1227,8 +1241,8 @@ function renderHome(){
  if(entryDesk.open)return
  backMx.hidden=!ready;setup.hidden=ready;readyArea.hidden=!ready
  readyArea.querySelector('p').textContent='沐雪季已收集 '+winter+' / 48　·　多余 '+extras+' 种'
- statusLine.textContent=mode==='full'?'万象收藏已点亮 '+ids.size+' 种 · 可上岛抓金':winter?'已沿用本机记录，未点亮的紫白生物会列为求助。':'尚未点亮沐雪季生物，制卡前请核对求助清单。'
- editData.onclick=()=>go(mode==='full'?'full':'winter')
+ statusLine.textContent=mode==='full'?'万象收藏已点亮 '+ids.size+' 种 · 可上岛抓金':winter?'未点亮的紫白生物会列为求助，请核对。':'尚未点亮沐雪季生物，制卡前请核对求助清单。'
+
  hint.textContent='可交换沐雪季 36 种紫白生物'
 }
 window.addEventListener('pageshow',renderHome)
@@ -1236,7 +1250,7 @@ window.addEventListener('storage',renderHome)
 document.addEventListener('close',e=>{if(e.target.id==='exchange'&&!readyArea.hidden)renderHome()},true)
 document.getElementById('short').onclick=()=>go('winter')
 full.onclick=()=>go('full')
-editRange.onclick=()=>{setup.hidden=false;readyArea.hidden=true}
+editRange.onclick=()=>{setup.hidden=false;readyArea.hidden=true;backMx.hidden=false}
 renderHome()
 function openMaker(scan){
  xentry.click()
