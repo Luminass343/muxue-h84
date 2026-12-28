@@ -41,6 +41,38 @@ window.addEventListener('error', function (event) {
  },1800)
 })()
 </script>
+<style>
+.mxUpload{padding:14px 10px!important;text-align:center!important;background:#edf8ff!important;border:2px dashed #7bbce5!important;border-radius:16px!important;margin:10px 0!important;color:#214b65!important;line-height:1.6!important}
+.mxUpload>strong{display:block!important;margin:0 0 8px!important;font-size:15px!important;color:#165e84!important}
+.mxUpload button:not([hidden]){display:inline-block!important;border:0!important;border-radius:24px!important;margin:3px!important;padding:9px 14px!important;font:bold 15px/1.45 "Microsoft YaHei",sans-serif!important;background:#d8ebf6!important;color:#214b65!important;cursor:pointer}
+.mxUpload button.primary,.mxUpload button.action{background:#22638b!important;color:white!important}
+.mxUpload button:disabled{opacity:.55}
+.mxUpload [hidden],.mxGuide[hidden]{display:none!important}
+.mxGuide{line-height:1.6!important;text-align:left!important;font-size:15px!important}
+.mxGuide>strong{display:block!important;color:#17638c!important;margin:12px 0 3px!important}
+.mxGuide>p{font-size:15px!important;margin:0 0 8px!important}
+.mxGuide>small{font-size:13px!important}
+#reader .mxUpload{display:block!important}
+#reader #quitReader{flex-shrink:0}
+@media(max-width:520px){.mxUpload button:not([hidden]){font-size:13px!important;padding:8px 10px!important}.mxUpload{padding:10px 4px!important}}
+</style>
+<script>
+window.mxImportPanel=function({zone,hint,pick,video,note,steps}){
+ zone.classList.add('mxUpload')
+ hint.textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'可多次选择截图，也可导入录屏':'Ctrl + V 粘贴截图，或拖入文件'
+ pick.textContent='选择截图（可多选）'
+ video.textContent='导入录屏'
+ note.classList.add('mxGuide')
+ note.replaceChildren()
+ steps.forEach(([name,tip],i)=>{
+  const h=document.createElement('strong'),p=document.createElement('p')
+  h.textContent=(i+1)+'　'+name;p.textContent=tip;note.append(h,p)
+ })
+ const safe=document.createElement('small')
+ safe.textContent='截图和录屏仅在本机识别，不会上传。'
+ note.append(safe)
+}
+</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:565px){
  html body .toolrail{padding:0 64px 0 36px;gap:0;justify-content:space-evenly}
@@ -299,7 +331,7 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 @media(max-width:550px){.toolrail{gap:2px;font-size:14px}.toolrail a,.toolrail span{padding:0 8px;gap:3px}.toolrail img,.toolrail svg{width:20px;height:20px}}
 @media(max-width:460px){.toolrail a,.toolrail span{padding:0 4px}.toolrail img,.toolrail svg{display:none}}
 @media(max-width:365px){.toolrail{font-size:13px}.toolrail a,.toolrail span{padding:0 5px}.toolrail img,.toolrail svg{width:17px;height:17px}}
-</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#ecf8ff;--ink-tool:#285e85"><a href="album.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff0be" stroke="#90582c" stroke-width="2" stroke-linejoin="round" d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3Z"/><path fill="none" stroke="#b27e41" stroke-width="1.6" d="M16 9v17M6 12l7 1m-7 3 7 1m-7 3 7 1"/><path fill="#d38938" d="m23 10 1.5 4 3 1-3 1.5-1.5 4-1.5-4-3-1.5 3-1Z"/></svg>万象收藏</a><a href="gifts.html"><img src="gifts/1-0.webp" alt="">友邻赠礼</a><a href="exchange.html" aria-label="万象互助">万象互助</a><span aria-current="page"><img src="1.webp" alt="" width="256" height="256" decoding="async">沐雪季图鉴</span><a href="flowers.html"><img src="flower.png" alt="" width="256" height="256" decoding="async">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><main>
+</style><div class="toolrail" role="navigation" aria-label="星布谷地工具" style="--paper:#ecf8ff;--ink-tool:#285e85"><a href="album.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff0be" stroke="#90582c" stroke-width="2" stroke-linejoin="round" d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3Z"/><path fill="none" stroke="#b27e41" stroke-width="1.6" d="M16 9v17M6 12l7 1m-7 3 7 1m-7 3 7 1"/><path fill="#d38938" d="m23 10 1.5 4 3 1-3 1.5-1.5 4-1.5-4-3-1.5 3-1Z"/></svg>万象收藏</a><a href="gifts.html"><img src="gifts/1-0.webp" alt="">友邻赠礼</a><a href="exchange.html" aria-label="万象互助"><svg class="mxBubble" style="width:22px;height:22px;vertical-align:middle;flex:none;margin-right:3px" aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffda78" d="M4 6h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 5v-5a4 4 0 0 1-4-4v-9a4 4 0 0 1 3-4Z"/><path fill="#285e85" d="m13 8 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/><circle cx="25" cy="8" r="6" fill="#fff"/></svg>万象互助</a><span aria-current="page"><img src="1.webp" alt="" width="256" height="256" decoding="async">沐雪季图鉴</span><a href="flowers.html"><img src="flower.png" alt="" width="256" height="256" decoding="async">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></div><main>
 <header><img src="1.webp" alt="" width="256" height="256" decoding="async"><b>星布谷地　·　禾夏 H84</b><button id="motion">暂停飘雪</button><button id="storage">我的存档</button></header>
 <section id="quick">
 <div class="line"><h1>沐雪季万象</h1><b id="quickcount">0 / 48</b><button id="goto">查看补图路线</button></div>
@@ -629,8 +661,12 @@ const digitMasks=["0000000000000000000011111100000000111111110000001111001111000
    ['查看双方能互补什么','「我能提供」是对方求助、你有多余的生物。「我还需要」是你勾选求助、对方有多余的生物。'],
    ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后发给对方。匹配不会自动发消息、扣库存或点亮图鉴。']
   ]
+  if(b)window.mxImportPanel({zone,hint,pick,video:videoPick,note,steps})
+  else {
+   zone.classList.remove('mxUpload');note.classList.remove('mxGuide')
   steps.forEach(([h,d],i)=>note.append(el('strong',(i+1)+'  '+h),el('p',d)))
   note.append(el('small','图片仅在本机识别，不会上传。'))
+  }
   box.scrollTop=0
  }
  const canvas=(w,h)=>{const c=el('canvas');c.width=w;c.height=h;return c}
@@ -1171,7 +1207,10 @@ function exchange(){
    caption.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'图片已复制，长按聊天输入框粘贴。':'图片已复制，到聊天框按 Ctrl+V 粘贴。'
   }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请右键复制图像，或保存后通过相册分享。'}
  })
- actions.append(back,copyImage,download)
+ const done=button('完成退出',()=>{modal.close();box.close()})
+ actions.append(back,copyImage,download,done)
+ actions.style.gap='4px'
+ for(const item of actions.children)item.style.padding='8px 9px'
  caption.setAttribute('role','status')
  modal.append(actions,caption,preview)
  box.append(modal)

@@ -1,4 +1,36 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'self'; img-src 'self' data: blob:; media-src blob: data:; worker-src 'self' blob:; script-src 'unsafe-inline'"><style>#exchange{width:min(1100px,96vw);max-width:96vw;background:#eff7fb;color:#23465b;padding:12px;box-sizing:border-box}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'self'; img-src 'self' data: blob:; media-src blob: data:; worker-src 'self' blob:; script-src 'unsafe-inline'"><style>
+.mxUpload{padding:14px 10px!important;text-align:center!important;background:#edf8ff!important;border:2px dashed #7bbce5!important;border-radius:16px!important;margin:10px 0!important;color:#214b65!important;line-height:1.6!important}
+.mxUpload>strong{display:block!important;margin:0 0 8px!important;font-size:15px!important;color:#165e84!important}
+.mxUpload button:not([hidden]){display:inline-block!important;border:0!important;border-radius:24px!important;margin:3px!important;padding:9px 14px!important;font:bold 15px/1.45 "Microsoft YaHei",sans-serif!important;background:#d8ebf6!important;color:#214b65!important;cursor:pointer}
+.mxUpload button.primary,.mxUpload button.action{background:#22638b!important;color:white!important}
+.mxUpload button:disabled{opacity:.55}
+.mxUpload [hidden],.mxGuide[hidden]{display:none!important}
+.mxGuide{line-height:1.6!important;text-align:left!important;font-size:15px!important}
+.mxGuide>strong{display:block!important;color:#17638c!important;margin:12px 0 3px!important}
+.mxGuide>p{font-size:15px!important;margin:0 0 8px!important}
+.mxGuide>small{font-size:13px!important}
+#reader .mxUpload{display:block!important}
+#reader #quitReader{flex-shrink:0}
+@media(max-width:520px){.mxUpload button:not([hidden]){font-size:13px!important;padding:8px 10px!important}.mxUpload{padding:10px 4px!important}}
+</style>
+<script>
+window.mxImportPanel=function({zone,hint,pick,video,note,steps}){
+ zone.classList.add('mxUpload')
+ hint.textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'可多次选择截图，也可导入录屏':'Ctrl + V 粘贴截图，或拖入文件'
+ pick.textContent='选择截图（可多选）'
+ video.textContent='导入录屏'
+ note.classList.add('mxGuide')
+ note.replaceChildren()
+ steps.forEach(([name,tip],i)=>{
+  const h=document.createElement('strong'),p=document.createElement('p')
+  h.textContent=(i+1)+'　'+name;p.textContent=tip;note.append(h,p)
+ })
+ const safe=document.createElement('small')
+ safe.textContent='截图和录屏仅在本机识别，不会上传。'
+ note.append(safe)
+}
+</script>
+<style>#exchange{width:min(1100px,96vw);max-width:96vw;background:#eff7fb;color:#23465b;padding:12px;box-sizing:border-box}
 #exchange [hidden]{display:none!important}
 .xbar,.xgrid label{display:flex;align-items:center;gap:5px;justify-content:space-between}
 .xbar{position:sticky;top:0;background:#eff7fb;padding:9px 0;font-size:14px;z-index:2}
@@ -152,7 +184,7 @@ main{padding-top:0}#hint{text-shadow:0 1px 4px #052641,0 1px 2px #052641}
 <main><nav id="mxNav" aria-label="网站功能"><a href="album.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff0be" stroke="#90582c" stroke-width="2" stroke-linejoin="round" d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3Z"/><path fill="none" stroke="#b27e41" stroke-width="1.6" d="M16 9v17M6 12l7 1m-7 3 7 1m-7 3 7 1"/><path fill="#d38938" d="m23 10 1.5 4 3 1-3 1.5-1.5 4-1.5-4-3-1.5 3-1Z"/></svg>万象收藏</a><a href="gifts.html"><img src="gifts/1-0.webp" alt="">友邻赠礼</a><span aria-current="page"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffda78" d="M4 6h17a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 5v-5a4 4 0 0 1-4-4v-9a4 4 0 0 1 3-4Z"/><path fill="#285e85" d="m13 8 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/><circle cx="25" cy="8" r="6" fill="#fff"/></svg>万象互助</span><a href="index.html"><img src="1.webp" alt="" width="256" height="256" decoding="async">沐雪季图鉴</a><a href="flowers.html"><img src="flower.png" alt="" width="256" height="256" decoding="async">花朵杂交</a><a href="cooking.html"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefbc" stroke="#9d5625" stroke-width="2" d="M7 20C-2 17 1 7 8 8Q15 -2 23 8C32 7 33 18 25 20V27H7Z"/><path fill="none" stroke="#9d5625" stroke-width="2" d="M7 22H25M12 13L13 18M20 13L19 18"/></svg>烹饪手册</a></nav><nav id="identity" aria-label="个人入口"><a href="album.html">✦ 万象星簿</a><button id="mine">我的万象　›</button></nav>
 
 <style>
-[hidden]{display:none!important}#entryDesk button:disabled{opacity:.55;cursor:wait}#importNow{align-self:center;margin-bottom:8px}
+[hidden]{display:none!important}#entryDesk button:disabled{opacity:.55;cursor:wait}.mxChoices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#exchange .mxChoices button{font-size:14px;padding:8px 12px}#entryDesk footer button{flex-shrink:0}#importNow{align-self:center;margin:6px auto;flex-shrink:0}
 #hint{background:#092948dd;border-radius:14px;width:fit-content;padding:5px 12px;text-wrap:balance}
 #exchange.manual .xgrid label:has(:checked){box-shadow:inset 0 0 0 2px #238474;background:#d6f4eb}
 @media(max-width:600px){
@@ -201,7 +233,7 @@ main h1{margin-top:clamp(12px,5vh,60px);font-size:clamp(36px,5vw,58px)}
 <header><strong id="entryTitle"></strong><button onclick="entryDesk.close()">关闭</button></header>
 <div id="guideText"></div>
 <button id="importNow" class="primary">截图 / 录屏导入</button><iframe id="entryFrame" title="图鉴录入"></iframe>
-<footer><span id="entryCount"></span><button class="primary" id="finishMx">核对完毕，去制卡</button></footer>
+<footer><span id="entryCount"></span><button class="primary" id="finishMx">下一步 · 整理背包</button></footer>
 </dialog>
 <div id="readyArea" hidden><p>已读取本机记录</p>
 <div class="actions"><button id="make">制作互助卡<small>勾选需求 · 填写多余数量</small></button><button id="match">识图匹配<small>收到别人的卡？看看能换什么</small></button></div>
@@ -260,6 +292,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   chips.replaceChildren();status.textContent='';file.value=''
  }
  function closeScan(){
+  if(box.dataset.fromBag){box.close();return}
   resetBatch();out.replaceChildren()
 
   ++run;pane.hidden=true;maker.hidden=false;nav.hidden=false
@@ -268,6 +301,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   box.scrollTop=0
  }
  function show(b){
+  if(box.dataset.fromBag)back.textContent='‹ 上一步 · 核对图鉴'
   pane.classList.remove("matched");resetBatch();file.multiple=b;videoPick.hidden=!b;stop.hidden=true
   const touch=matchMedia('(pointer:coarse), (max-width: 760px)').matches
   hint.textContent=touch?(b?'可多次添加背包截图，也可导入录屏':'从相册选择一张完整互助卡，原图更准'):b?'Ctrl + V 连续粘贴，或拖入多张截图':'Ctrl + V 粘贴，或拖入一张互助卡'
@@ -287,8 +321,12 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
    ['查看双方能互补什么','「我能提供」是对方求助、你有多余的生物。「我还需要」是你勾选求助、对方有多余的生物。'],
    ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后发给对方。匹配不会自动发消息、扣库存或点亮图鉴。']
   ]
+  if(b)window.mxImportPanel({zone,hint,pick,video:videoPick,note,steps})
+  else {
+   zone.classList.remove('mxUpload');note.classList.remove('mxGuide')
   steps.forEach(([h,d],i)=>note.append(el('strong',(i+1)+'  '+h),el('p',d)))
   note.append(el('small','图片仅在本机识别，不会上传。'))
+  }
   box.scrollTop=0
  }
  const canvas=(w,h)=>{const c=el('canvas');c.width=w;c.height=h;return c}
@@ -641,11 +679,12 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
    },batch.keep===count?'primary':'')
    modes.push(btn);out.append(btn)
   }
-  out.append(el('p','只合计未排除的格子。整种排除后，确认时也会清掉该物种原有的分享数量。'),button('确认填入互助卡',()=>{
+  out.append(el('p','只合计未排除的格子。整种排除后，确认时也会清掉该物种原有的分享数量。'),button(box.dataset.fromBag?'确认数量，去制卡':'确认填入互助卡',()=>{
    if(batch.pending)return
    if(fields.some(f=>!f.input.value||!f.input.reportValidity()))return
    if(fields.some(f=>+f.input.value>+f.input.dataset.total)&&!confirm('填写的数量超过识别总数，确认已核对并继续吗？'))return
    stock.apply(batch.keep,fields)
+   if(box.dataset.fromBag){box.close('stored');return}
    closeScan()
   },'primary'))
  }
@@ -811,7 +850,9 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
 
 function exchange(direct=false){
  direct=direct===true
- const box=panel('exchange',direct?'直接选择 · 沐雪季紫白生物':'沐雪季 · 星屿互助')
+ const flow=document.querySelector('#xentry')?.dataset.mode,fromBag=flow==='bag'
+ let askOnly=flow==='askOnly'
+ const box=panel('exchange',fromBag?'2 / 2　整理背包 · 我多的':direct?'直接选择 · 沐雪季紫白生物':'沐雪季 · 星屿互助')
  const all=rows.filter(r=>map.winter.includes(r.id)&&[0,2].includes(r.q)).sort((a,b)=>b.q-a.q)
  const missing=direct?all:all.filter(r=>[2,0].includes(r.q)&&!saved.has(r.id))
  const key=direct?'mx.manual.v1':'wanxiang.exchange.muxue.1', qty={}, omit=new Set()
@@ -926,7 +967,7 @@ function exchange(direct=false){
   let visible=0,fixed=0
   all.forEach(({id,name},i)=>{
    const row=bottom.children[i]
-   row.hidden=direct?!name.includes(term)||(selected.checked&&!qty[id]):term?!name.includes(term):!qty[id]
+   row.hidden=direct?!name.includes(term)||(selected.checked&&!qty[id]):term?!name.includes(term):flow!=='manual'&&!qty[id]
    if(!row.hidden)visible++
    if(qty[id]&&!totals[id])fixed++
   })
@@ -1019,6 +1060,20 @@ function exchange(direct=false){
  bar.append(share);maker.append(bar,warning,memo,layout);box.append(nav,maker)
  const scan=installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,button,el,omit,stock})
  if(direct){box.classList.add("manual");nav.hidden=true;memo.hidden=true;const more=button('添加留言',()=>{memo.hidden=!memo.hidden;more.textContent=memo.hidden?'添加留言':'收起留言'});if(message.value)more.click();bar.append(more)}
+ if(fromBag){
+  box.dataset.fromBag='1'
+  scan.show(true)
+  const choices=el('div')
+  choices.className='mxChoices'
+  const prior=Object.keys(qty).length
+  const manual=button('手动填写数量',()=>box.close('manual'))
+  const use=button('沿用已有数量（'+prior+' 种）',()=>box.close('stored'))
+  use.hidden=!prior
+  const skip=button('跳过，只发求助',()=>box.close('askOnly'))
+  choices.append(manual,use,skip)
+  box.querySelector('.xscan h3').before(choices)
+  box.querySelector('.hubBar button').setAttribute('aria-label','关闭背包识图')
+ }
  box.showModal()
  const icons=new Map(),checks=new Map()
  function item(r){
@@ -1078,7 +1133,7 @@ function exchange(direct=false){
  }
  function draw(generate=false){
   try{draftStore.setItem(draftKey,JSON.stringify({omit:[...omit],message:message.value}))}catch{}
-  const need=missing.filter(r=>checks.get(r.id).checked),have=all.filter(r=>qty[r.id])
+  const need=missing.filter(r=>checks.get(r.id).checked),have=askOnly?[]:all.filter(r=>qty[r.id])
   const gold=include.checked?goldList.filter(r=>goldChecks.get(r.id).checked):[]
   toggle.textContent=need.length?'清空求助':'全选求助'
   summary.textContent='求助 '+need.length+' 种 · 多余 '+have.length+' 种'+(gold.length?' · 上岛 '+gold.length+' 种':'')
@@ -1165,7 +1220,14 @@ function exchange(direct=false){
   write(group.checked?'星布谷地小乐园   ·   QQ 群 745822909':'万象星簿   ·   沐雪季图鉴',480,yFooter+34,25,'#fff6dc')
   preview.src=sheet.toDataURL()
  }
- sync();switchTo(false);draw()
+ if(askOnly){
+  const notice=el('div','本次只发求助，原库存保留。')
+  const restore=button('加入多余物品',()=>{askOnly=false;notice.remove();give.hidden=false;nav.hidden=false;switchTo(true);draw()})
+  notice.append(restore);maker.prepend(notice)
+  give.hidden=true;nav.hidden=true
+ }
+ sync();switchTo(flow==='manual');draw()
+
  save.textContent='正在加载图标…'
  artwork.then(()=>Promise.all(all.map(r=>icons.get(r.id).decode()))).then(()=>{ready=true;save.textContent='生成互助卡';draw()}).catch(()=>{save.textContent='图标加载失败';warning.textContent='请检查网络后重新打开互助卡。'})
 }
@@ -1177,16 +1239,15 @@ const scopeKey='mx.scope.v1'
 let entryMode
 function refreshCount(){
  const ids=WX.ids()
- entryCount.textContent='已点亮 '+(entryMode==='full'?ids.size+' / 676':WX.map.winter.filter(id=>ids.has(id)).length+' / 48')
+ entryCount.textContent='已点亮 '+(entryMode==='full'?ids.size+' / 676':WX.map.winter.filter(id=>ids.has(id)).length+' / 48　·　多余 '+Object.keys(stock()).length+' 种')
 }
-function go(mode,autoImport=false){
+function go(mode){
  entryMode=mode
  const fullMode=mode==='full'
- importNow.textContent=fullMode?'截图 / 录屏导入':'用万象收藏截图或录屏导入'
- importNow.title='使用游戏内万象收藏的 16:9 横屏画面'
+ importNow.hidden=!fullMode
+ importNow.textContent='图鉴截图 / 录屏导入'
  importNow.disabled=true
  importNow.onclick=()=>{
-  if(!fullMode){go('full',true);return}
   const doc=entryFrame.contentDocument
   const trigger=doc?.querySelector('#importAlbum')
   if(!trigger){guideText.textContent='图鉴加载失败，请重新加载。';return}
@@ -1197,16 +1258,16 @@ function go(mode,autoImport=false){
    reader.addEventListener('close',()=>{finishMx.disabled=importNow.disabled=false;refreshCount()},{once:true})
   }
  }
- entryTitle.textContent=fullMode?'完整录入 · 万象收藏':'轻量录入 · 沐雪季'
- guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'对照游戏里的沐雪季图鉴，点亮已收集的剪影，点彩色图标可取消。请核对四页，未点亮的紫白生物会列为求助。'
+ entryTitle.textContent=fullMode?'1 / 2　万象收藏 · 我缺的':'1 / 2　沐雪季 · 我缺的'
+ guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'对照游戏里的沐雪季图鉴，点亮已收集的生物。核对四页后，下一步可整理背包或只发求助。'
  refreshCount()
  finishMx.disabled=true
  entryFrame.onload=()=>{
   const doc=entryFrame.contentDocument
   if(!doc?.querySelector(fullMode?'#desk':'#quick')||(fullMode&&!doc.querySelector('#importAlbum'))){
    guideText.textContent='图鉴未能加载，请检查网络后重试。'
-   importNow.textContent='重新加载图鉴';importNow.disabled=false
-   importNow.onclick=()=>go(mode,autoImport)
+   importNow.hidden=false;importNow.textContent='重新加载图鉴';importNow.disabled=false
+   importNow.onclick=()=>go(mode)
    return
   }
   const style=doc.createElement('style')
@@ -1218,18 +1279,25 @@ function go(mode,autoImport=false){
   dismiss()
   importNow.disabled=false
   finishMx.disabled=false
-  if(autoImport)importNow.click()
+
  }
- entryFrame.src=(fullMode?'album':'index')+'.html?embedded=mx'
+ entryFrame.src=(fullMode?'album':'index')+'.html?embedded=mx2'
  if(!entryDesk.open)entryDesk.showModal()
 }
-entryDesk.onclose=()=>{entryFrame.onload=null;entryFrame.src='about:blank';renderHome()}
+entryDesk.onclose=()=>{entryFrame.onload=null;entryFrame.removeAttribute('src');renderHome()}
 finishMx.onclick=()=>{
  if(finishMx.disabled)return
- localStorage.setItem(scopeKey,entryMode)
- entryDesk.close()
- renderHome()
- openMaker(false)
+ xentry.dataset.mode='bag'
+ try{xentry.click()}finally{delete xentry.dataset.mode}
+ const panel=document.querySelector('#exchange[open]')
+ panel.addEventListener('close',()=>{
+  if(!panel.returnValue){refreshCount();finishMx.focus();return}
+  localStorage.setItem(scopeKey,entryMode)
+  entryDesk.close()
+  renderHome()
+  xentry.dataset.mode=panel.returnValue
+  try{openMaker(false)}finally{delete xentry.dataset.mode}
+ },{once:true})
 }
 direct.onclick=()=>{xentry.dataset.mode='direct';try{xentry.click()}finally{delete xentry.dataset.mode}}
 window.addEventListener('storage',refreshCount)
