@@ -532,11 +532,93 @@ body .toolrail{padding-inline:110px}
  #wgPanel #wgDone{position:sticky;bottom:6px;z-index:2;box-shadow:0 -10px 12px 10px #fffaf0,0 10px 12px 10px #fffaf0}
 }
 </style>
+<style>
+#wgPanel[data-view=album]{width:min(520px,95vw);overflow:hidden;max-height:94dvh;line-height:1.45}
+#wgPanel[open]{display:flex;flex-direction:column}
+#wgPanel .wgHead{padding:7px 12px 7px 20px;flex-shrink:0}
+#wgPanel .wgMain{overflow:auto;padding:14px 20px 8px;overscroll-behavior:contain}
+#wgHeading{font-size:clamp(18px,4vw,22px);margin-bottom:3px}
+#wgPanel .gHelp{font-size:14px;color:#785d40}
+#wgPanel .gTable{margin:12px 0 8px;padding:0;background:#f6edd8;border-radius:16px;overflow:hidden}
+#wgPanel .gTable>*{box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr 19px 1.22fr;align-items:center;gap:3px;padding:8px 12px;text-align:left}
+#wgPanel .gTable>div{color:#796143;font-size:13px;padding-block:6px}
+#wgPanel .gTable>button{border:0;border-radius:0;border-top:1px solid #e9ddc6;background:#fffcf4;color:#635238;font-size:14px;line-height:1.32;font-weight:500;min-height:44px}
+#wgPanel .gTable b{color:#176953;font-size:15px}
+#wgPanel .gTable i{color:#a17032;font-style:normal}
+#wgPanel .gTable button[aria-pressed=true]{background:#e0efe3;box-shadow:inset 4px 0 #267862}
+#wgPanel .gTable button:hover{background:#ecf5e8}
+#wgPanel .gTable button:focus-visible{outline-offset:-3px}
+#wgPanel #gPic{display:block;width:100%;padding:0;border:1px solid #e9d9b4;border-radius:14px;overflow:hidden;background:#f6f0e1;cursor:zoom-in}
+#gPic img{display:block;width:100%;height:clamp(125px,24dvh,210px);object-fit:contain}
+#gCaption{display:flex;align-items:center;justify-content:space-between;margin:7px 0;font-size:13px;color:#786345;gap:8px}
+#wgPanel #gGo{font-weight:bold;color:#16694e;white-space:nowrap;padding:6px 0;background:none;font-size:14px}
+#wgPanel .gExtra{font-size:14px;color:#795d37;padding:5px 0}
+#wgPanel .gExtra summary{cursor:pointer;font-weight:bold;font-size:14px;border:0;margin:0;padding:5px 0}
+#wgPanel .gExtra p{margin:7px 0;text-align:left}
+#wgPanel .gExtra a{color:#16694e;font-weight:bold}
+#wgPanel .gBar{display:flex;flex-shrink:0;gap:8px;align-items:center;background:#fffaf0;border-top:1px solid #eadcc1;padding:12px 18px}
+#wgPanel .gBar button{height:44px;font-weight:bold;font-size:15px;padding:0 10px;border-radius:28px}
+#wgPanel #gStart{background:#206d5c;color:#fffbe6;flex:1}
+#wgPanel #wgDone{background:#f2e8d6;color:#675239;width:auto;box-shadow:none;position:static}
+#gZoom{box-sizing:border-box;margin:auto;width:fit-content;max-width:96vw;max-height:95dvh;padding:7px;background:#fffaf0;border-radius:17px;border:0;text-align:center}
+#gZoom::backdrop{background:#241c14ad}
+#gZoom img{display:block;max-width:90vw;max-height:77dvh;object-fit:contain}
+#gZoom button{background:#206d5c;color:white;border-radius:25px;padding:10px 25px;margin-top:6px;font-size:15px}
+@media(max-width:480px){
+ #wgPanel .wgMain{padding:12px 12px 7px}
+ #wgPanel .gTable>*{padding:7px 8px;grid-template-columns:1fr 16px 1.16fr}
+ #wgPanel .gTable>button{font-size:13px}
+ #wgPanel .gTable b{font-size:14px}
+ #wgPanel .gBar{padding:9px 11px}
+ #wgPanel .gBar button{font-size:14px}
+ #gPic img{height:clamp(120px,39vw,185px)}
+}
+</style>
 <dialog id="wgPanel" data-view="album" aria-labelledby="wgHeading">
 <div class="wgHead">✦　万象收藏 · 新手指引<button id="wgClose" type="button" aria-label="关闭新手指引">×</button></div>
-<div class="wgMain"><div id="wgHeading">点亮图鉴，其他页面怎么用？</div>点灰色图标就能查资料。想记录进度，可以逐个点亮，或导入截图、录屏，核对后保存。<a class="wgRow" href="gifts.html"><img src="gifts/1-0.webp" loading="lazy" alt=""><div><strong>友邻赠礼</strong>查喜爱礼物、好感与反感，也能按物品反查友邻。</div></a><a class="wgRow" href="index.html"><img alt="" src="art/2b1e99670506c1b2.webp" width="128" height="128" loading="lazy" decoding="async"><div><strong>沐雪季图鉴</strong>48 种限定生物与万象图鉴共用一份存档，两边双向同步。点亮后，星锚路线会按还缺的生物重新规划。</div></a><a class="wgRow" href="flowers.html"><img alt="" src="art/960a6544bf1caca7.webp" width="128" height="128" loading="lazy" decoding="async"><div><strong>花朵杂交</strong>点开花卉的培育路线，能看到哪些亲本收集过。手里还剩几株，要在花园另填。</div></a><a class="wgRow" href="cooking.html"><img alt="" src="art/e78ec10bf3a6b851.webp" width="128" height="128" loading="lazy" decoding="async"><div><strong>烹饪手册</strong>从食材查能做的菜，从菜肴查配方。点亮的菜肴会自动计入已学菜谱，手册原有记录会保留。</div></a><div class="wgRow"><img alt="" src="art/82a4d59f4fc48aa3.webp" width="128" height="128" loading="lazy" decoding="async"><div><strong>缺失生物速查</strong>在书桌或生物页底部点「缺失生物速查」，按地区、时段、天气、季节筛出还没点亮的生物；「重置」在弹窗顶部，连点两次才生效。</div></div><div class="wgNote">进度保存在当前浏览器。换设备前，点书桌左下角的收藏数，复制全站存档码。</div><button type="button" id="wgDone">回到书桌</button></div>
+<div class="wgMain">
+<div id="wgHeading">缺什么、去哪抓，一张图看清</div>
+<div class="gHelp">先录一页就能用，核对后再点亮。</div>
+<div class="gTable" role="group" aria-label="点一行切换示例">
+<div><span>在游戏里</span><span></span><strong>用万象星簿 <small>· 点击查看</small></strong></div>
+<button type="button" aria-pressed="true"><span>逐个翻找缺项</span><i>→</i><b>筛出缺项，一键出图</b></button>
+<button type="button" aria-pressed="false"><span>换东西要手打清单</span><i>→</i><b>制卡、识图匹配</b></button>
+<button type="button" aria-pressed="false"><span>没拿到只见剪影</span><i>→</i><b>点灰色图标查详情</b></button>
+</div>
+<button id="gPic" type="button" aria-label="放大示例"><img alt="缺失生物速查图示例"></button>
+<div id="gCaption"><span aria-live="polite"></span><button type="button" id="gGo"></button></div>
+<details class="gExtra"><summary>一次录入，还能用在哪？</summary>
+<p><b>缺失生物速查</b>　选地区、时段、天气和季节，生成清单发给朋友，请大家帮忙找。</p>
+<p><a href="index.html">沐雪季</a>　48 种生物双向同步，星锚路线跟着缺项调整。</p>
+<p><a href="cooking.html">烹饪手册</a>　点亮菜肴同步已学记录，点食材还能反查菜谱。</p>
+<p><a href="flowers.html">花朵杂交</a>　查看花卉亲本和培育路线。<a href="gifts.html">友邻赠礼</a> 可按物品反查友邻。</p>
+<p>没录过的也会显示为未点亮，发图前请核对。进度只存在当前浏览器，换设备前从「我的存档」复制存档码。</p>
+</details>
+</div>
+<div class="gBar"><button id="gStart" type="button">截图 / 录屏录入</button><button id="wgDone" type="button">先逛逛</button></div>
 </dialog>
-<script>;(()=>{const panel=document.getElementById("wgPanel"),page=panel.dataset.view,key="wanxiang.guide."+page+".v1";const trigger=document.createElement("button");trigger.id="wgLaunch";trigger.type="button";trigger.title="新手指引";trigger.textContent=page==="album"?"新手指引":"?";trigger.setAttribute("aria-label","新手指引");trigger.setAttribute("aria-haspopup","dialog");document.querySelector(page==="album"?".scene h1":".toolrail").append(trigger);function dismiss(){if(panel.close)panel.close();else panel.removeAttribute("open")}function show(){if(panel.hasAttribute("open"))return;if(panel.showModal)panel.showModal();else panel.setAttribute("open","");panel.scrollTop=0;try{localStorage.setItem(key,"1")}catch{}}trigger.onclick=show;for(const id of["wgDone","wgClose"])document.getElementById(id).onclick=dismiss;panel.addEventListener("click",e=>{if(e.target.closest("a"))return dismiss();if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()});window.addEventListener("hashchange",()=>{if(panel.hasAttribute("open"))dismiss()});let seen=false;try{seen=localStorage.getItem(key)==="1"}catch{seen=true}if(!seen&&!location.hash&&!/[?&](item|flower|food|dish)=/.test(location.search)&&!document.querySelector("dialog[open]"))show()})();
+<dialog id="gZoom" aria-label="示例大图"><img alt=""><button type="button">返回指引</button></dialog>
+
+<script>;(()=>{const panel=document.getElementById("wgPanel"),page=panel.dataset.view,key="wanxiang.guide."+page+".v1";const trigger=document.createElement("button");trigger.id="wgLaunch";trigger.type="button";trigger.title="新手指引";trigger.textContent=page==="album"?"新手指引":"?";trigger.setAttribute("aria-label","新手指引");trigger.setAttribute("aria-haspopup","dialog");document.querySelector(page==="album"?".scene h1":".toolrail").append(trigger);function dismiss(){if(panel.close)panel.close();else panel.removeAttribute("open")}const table=panel.querySelectorAll('.gTable button'),large=document.querySelector('#gZoom'),pic=panel.querySelector('#gPic img'),action=panel.querySelector('#gGo')
+const samples=[
+ ['list','待捕清单示例 · 点图放大','缺失生物速查 ›',()=>document.getElementById('huntNow').click()],
+ ['card','互助卡示例 · 点图放大','去万象互助 ›',()=>location.href='exchange.html'],
+ ['info','未收集的银鱼 · 点图放大','查看银鱼 ›',()=>location.href='album.html?item=b41082']
+]
+function example(i){
+ const [src,text,label,go]=samples[i]
+ table.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ pic.alt=text.split(' · ')[0]
+ pic.src='guide-'+src+'.webp'
+ panel.querySelector('#gCaption span').textContent=text
+ action.textContent=label;action.onclick=()=>{dismiss();go()}
+}
+table.forEach((b,j)=>b.onclick=()=>example(j))
+pic.parentElement.onclick=()=>{large.firstElementChild.src=pic.src;large.firstElementChild.alt=pic.alt;large.showModal()}
+large.onclick=()=>large.close()
+panel.querySelector('#gStart').onclick=()=>{dismiss();document.getElementById('importAlbum').click()}
+
+function show(){if(panel.hasAttribute("open"))return;example(0);panel.querySelector('.wgMain').scrollTop=0;if(panel.showModal)panel.showModal();else panel.setAttribute("open","");panel.scrollTop=0;try{localStorage.setItem(key,"1")}catch{}}trigger.onclick=show;for(const id of["wgDone","wgClose"])document.getElementById(id).onclick=dismiss;panel.addEventListener("click",e=>{if(e.target.closest("a"))return dismiss();if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()});window.addEventListener("hashchange",()=>{if(panel.hasAttribute("open"))dismiss()});let seen=false;try{seen=localStorage.getItem(key)==="1"}catch{seen=true}if(self===top&&!seen&&!location.hash&&!/[?&](item|flower|food|dish)=/.test(location.search)&&!document.querySelector("dialog[open]"))show()})();
 </script>
 <style>#total{text-align:left;z-index:2;font-size:clamp(15px,1.35vw,24px);font-size:clamp(15px,1.35cqw,24px);color:#fff5bf}
 #total b{color:#ffdf77;font-size:clamp(20px,2.4vw,44px);font-size:clamp(20px,2.4cqw,44px)}

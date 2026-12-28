@@ -1,5 +1,5 @@
 // stable/build.py derives this version from the pages, worker and static files.
-const VERSION = "muxue-h84-5f476a4c51fa1510";
+const VERSION = "muxue-h84-5f847ea548a7ff71";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html", "gifts.html",
   "1.webp", "flower.png", "exchange.html", "exchange-sky.webp","exchange-icons-57ef6ebbde1ac980.js","exchange-icons-c6b14c788f8b3705.js"
