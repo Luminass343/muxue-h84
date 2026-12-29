@@ -452,14 +452,26 @@ function details(){var _a,_b,_c,_d;$("dialog").scrollTop=0;const r=selected;$("d
 const fields=fish?[...r.info,["鱼影",fish[0]==="小"?"小型（鱼群）":fish[0]+"型"],["体长",fish[1]]]:r.info;
 for(const[title,value]of fields){if(!value)continue;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=title;dd.textContent=value;
 if(title==="鱼影"&&fish){
- const shape='<path d="M0 0Q8 -6 19 -1L24 -4L23 0L24 4L19 1Q8 6 0 0Z"/>';
  const mark=document.createElement("span");
- mark.innerHTML='<svg aria-hidden="true" width="46" height="22" viewBox="0 0 46 22" fill="#276c69" style="vertical-align:middle;margin-right:5px">'+(fish[0]==="小"?["3 11","17 5","22 16"].map(x=>'<g transform="translate('+x+') scale(.72)">'+shape+'</g>').join(""):'<g transform="translate(1 11) scale('+(fish[0]==="中"?"1.18":"1.8")+')">'+shape+'</g>')+'</svg>';
- dd.prepend(mark);
- const note=document.createElement("small");
- note.style.cssText="display:block;color:"+(fish[2]?"#98481e":"#756449")+";font-size:12px;line-height:1.6";
- note.textContent=fish[2]?"社区示意 · 鱼影待核实":"社区资料 · 鱼影示意";
- dd.append(note)
+ const forms={
+ "中":"M211 183Q209 173 241 161C253 145 273 145 272 161Q304 168 312 168C318 168 325 150 332 155Q337 162 331 168Q340 174 330 179C322 181 318 168 293 181Q303 191 280 188L259 193C271 205 240 216 241 193Q211 194 211 183Z",
+ "大":"M270 195C271 183 293 161 326 161C355 134 391 132 376 164Q416 182 428 181C438 178 455 150 468 162Q478 174 450 186C472 194 451 212 438 203Q428 189 420 195L395 204Q416 202 403 216Q399 220 388 212L351 223C385 253 318 264 318 219Q275 213 270 195Z",
+ "群":"M0 0Q-3-8 17-12Q18-21 26-21Q30-21 25-12L40-9Q47-12 52-10L50-7Q64-5 73-13Q79-17 82-12L76-7Q92-11 98-25Q106-33 110-24Q106-11 90-5Q72 6 46 8L37 10C53 24 26 30 22 11Q1 9 0 0Z",
+ "弯":"M0 0Q0-9 20-11Q24-20 30-19L27-10L48-8Q64-19 58-6C82-2 84 19 96 12Q108 5 110 17Q102 30 90 22Q74 8 57 9L36 12Q45 28 32 26Q23 25 21 10Q0 8 0 0Z"
+ };
+ const poses=fish[0]==="小"?[["群",93,51,-29,.47],["弯",43,92,-53,.48],["弯",159,83,-54,.47],["群",79,127,-45,.46],["群",126,126,-32,.44]]:fish[0]==="中"?[["中",-152,-103,0,1]]:[["大",-250,-121,0,1]];
+ const silhouettes=poses.map(([key,x,y,angle,k])=>`<path transform="translate(${x} ${y}) rotate(${angle}) scale(${k} ${k<1?k*1.4:k})" d="${forms[key]}"/>`).join("");
+ mark.className="fishScene";
+
+ mark.style.cssText="display:inline-flex;width:61px;flex:0 1 61px;min-width:32px;height:32px;align-items:center;margin:-6px 0 -6px 5px;vertical-align:middle";
+ mark.innerHTML='<svg aria-hidden="true" viewBox="0 0 240 144" style="width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #30485626)"><g fill="#486576" opacity=".92">'+silhouettes+'</g></svg>';
+ if(fish[0]==="小")mark.querySelector("g").setAttribute("transform","translate(-18 -11) scale(1.15)");
+ const line=document.createElement("span");
+ line.style.cssText="display:flex;align-items:center;white-space:nowrap";
+ dd.style.minWidth="0";if(innerWidth<360)line.style.fontSize="13px"; line.append(dd.textContent,mark);
+ dd.replaceChildren(line);
+ if(fish[2]){const note=document.createElement("small");note.style.cssText="display:block;color:#98481e;font-size:12px";note.textContent="鱼影待核实";dd.append(note)}
+
 }
 $("dl").append(dt,dd)}const v=$("#visual");v.replaceChildren();if(r.parents){for(const[i,id]of[...r.parents,r.id].entries()){if(i)v.append(i===1?"＋":"→");const f=byId.get(id),a=document.createElement(i===2?"span":"button");a.className="flower";a.innerHTML='<img alt="">';a.firstChild.src=f.src;a.append(f.name);if(i<2)a.append(Object.assign(document.createElement("small"),{textContent:(saved.has(id)?"✓ 已收集":"✗ 未收集")+" · 库存 "+(((_c=(_b=(_a=WX.view(WX.F,null))==null?void 0:_a.s)==null?void 0:_b.stock)==null?void 0:_c[f.name])||0)}));if(i<2)a.onclick=()=>{trail.push(selected);selected=f;details()};v.append(a)}}if(r.slots)for(const[label,q,category,img,num]of r.slots){const box=document.createElement("a");box.href="cooking.html#food="+encodeURIComponent(label)+"&grade="+q;box.className="slot "+q;box.innerHTML='<img alt=""><b></b><small></small>';box.firstChild.src=icons[img];box.querySelector("b").textContent={normal:"",purple:"紫色",gold:"金色"}[q]+label+" ×"+num;box.lastChild.textContent=category?"同类可替换 · 图为示例":"指定食材";v.append(box)}(_d=window.extraInfo)==null?void 0:_d.call(window,r);$("#prev").hidden=!trail.length;$("#mark").textContent=saved.has(r.id)?"取消收集标记":"标记已收集"}$("#mark").onclick=()=>toggle(selected);function toggle(r){var _a;read();const id=r.id;if(saved.has(id))saved.delete(id);else saved.add(id);try{WX.album(saved)}catch{read();$("#state").textContent="保存失败，请允许浏览器本地存储";return}$("dialog").close();render();(_a=$('.item[data-id="'+id+'"]'))==null?void 0:_a.focus({preventScroll:true})}$("#close").onclick=()=>$("dialog").close();function route(){$("dialog").close();kind=location.hash.slice(1);if(!["all","b","p","c"].includes(kind))kind="";$("#huntOpen").hidden=kind!=="b";$("#book").hidden=!kind;$("#desk").hidden=!!kind;$("#book").dataset.k=kind;page=0;quick=false;only=false;$("#menu").hidden=$("#finder").hidden=true;$("#book").classList.remove("editing");$("#quick").textContent="快速点亮";$("#tabs").replaceChildren();for(const[i,n]of(pages[kind]||[]).entries()){const btn=document.createElement("button");btn.title=n;btn.setAttribute("aria-label",n);btn.innerHTML='<svg viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="'+paths[kind][i]+'"/></svg>';btn.onclick=()=>{page=i;resetPage()};$("#tabs").append(btn)}resetPage()}function resetPage(){$("#tabs").childNodes.forEach((b,i)=>b.setAttribute("aria-pressed",String(page===i)));$("#book").append($("footer"));$("#list").replaceChildren();$("header input").value="";$("select").replaceChildren(new Option("全部分类",""),...[...new Set(active().map(group))].map(n=>new Option(n,n)));$("#tool").hidden=!kinds[kind];if(kinds[kind]){$("#tool").href=kinds[kind][3];$("#tool").textContent=kinds[kind][4]}render();$("#list").scrollTop=0;window.scrollTo(0,0);if(kind==="all")$("header input").focus()}$("header input").oninput=$("select").onchange=()=>{render();$("#list").scrollTop=0};$("#missing").onclick=()=>{only=!only;render()};const term=$("#term");$(".lens").append($(".searchBtn svg").cloneNode(true));function suggest(){const q=term.value.trim(),box=$("#results");box.replaceChildren();if(!q)return;const hits=rows.filter(r=>(r.name+r.group).includes(q)).sort((a,b)=>Number(b.name===q)-Number(a.name===q));if(!hits.length)box.textContent="没找到，试试更短的名称";for(const r of hits){const btn=document.createElement("button");btn.innerHTML='<img alt="" loading="lazy"><b></b><small></small>';btn.firstChild.src=r.src;btn.children[1].textContent=r.name;btn.lastChild.textContent=kinds[r.kind][0]+" · "+(saved.has(r.id)?"已收集":"未收集");btn.onclick=()=>{trail.length=0;selected=r;details();$("dialog").showModal()};box.append(btn)}}term.oninput=suggest;$("#lookup form").onsubmit=e=>{var _a;e.preventDefault();suggest();(_a=$("#results button"))==null?void 0:_a.click()};$(".searchBtn").onclick=()=>{$(".top").hidden=true;$("#lookup").hidden=false;term.focus()};$("#exit").onclick=()=>{$(".top").hidden=false;$("#lookup").hidden=true;term.value="";suggest();$(".searchBtn").focus()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dialog").open&&!$("#lookup").hidden)$("#exit").click()});$(".scene").addEventListener("click",e=>{if(!$("#lookup").hidden&&e.target.closest(".spot"))$("#exit").click()});$("#back").onclick=()=>location.hash="";document.addEventListener("click",e=>{if(!e.target.closest("#rights"))$("#rights").open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#rights").open=false});window.onhashchange=route;window.onstorage=e=>{if(e.key===key||!e.key){read();render();if($("dialog").open)details()}};window.onpageshow=()=>{read();render()};read();route();
 </script><style>*{caret-color:transparent!important}
@@ -684,6 +696,7 @@ body .toolrail{padding-inline:110px}
 <p><a href="index.html">沐雪季</a>　48 种生物双向同步，星锚路线跟着缺项调整。</p>
 <p><a href="cooking.html">烹饪手册</a>　点亮菜肴同步已学记录，点食材还能反查菜谱。</p>
 <p><a href="flowers.html">花朵杂交</a>　查看花卉亲本和培育路线。<a href="gifts.html">友邻赠礼</a> 可按物品反查友邻。</p>
+<p><b>鱼影与体长</b>　数据参考 Ask Petit Planet 社区图鉴，手绘鱼影仅供对照，标有“待核实”的鱼影仍需实测。</p>
 <p>没录过的也会显示为未点亮，发图前请核对。进度只存在当前浏览器，换设备前从「我的存档」复制存档码。</p>
 </details>
 </div>
