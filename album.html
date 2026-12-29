@@ -828,6 +828,24 @@ function show(){if(panel.hasAttribute("open"))return;example(0);panel.querySelec
 #exchange .xbar .xshare{flex-basis:100%;margin:0;font-size:13px}
 #exchange .xshare label{cursor:pointer;font-weight:700}
 #exchange .xshare input[type=checkbox]{width:18px;height:18px}
+
+#exchange .xcount{background:#daf1f6;border-radius:14px;padding:10px;text-align:center}
+#exchange .xgroup{background:#fff;border:1px solid #dcebf0;padding:10px}
+#exchange .xgroup>label{width:100%;justify-content:space-between;font-weight:bold}
+#exchange .xgroup>details,#exchange .xstale{width:100%}
+#exchange .xstale{padding:7px;border-radius:10px;color:#8b471d;background:#fff1d9}
+#exchange .xscan summary{padding:10px 4px;cursor:pointer;color:#175271;font-weight:bold}
+#exchange .xslot{padding:14px 8px 0 0;max-width:100%;box-sizing:border-box}
+#exchange .xslot small{max-width:125px;font-size:12px;line-height:1.4}
+#exchange .xslot.skipped canvas{opacity:.85;filter:none}
+#exchange .xslot canvas{cursor:zoom-in}
+#exchange .xslot canvas.zoom{width:min(195px,55vw);cursor:zoom-out;opacity:1}
+#exchange .xslot button{min-height:36px;min-width:36px;border-radius:20px;font-size:14px}
+#exchange .xslot input[type=number]{display:block;width:82px;margin-top:4px}
+#exchange .xscan input[type=number]{min-height:39px;font-size:16px}
+#exchange .xcommit{position:sticky;bottom:0;background:#eff7fb;padding:8px 0;z-index:3}
+#exchange .xcommit button{width:100%;min-height:44px}
+@media(max-width:420px){#exchange .xscan{padding:6px}#exchange .xgroup{padding:6px}}
 </style><script>
 ;(()=>{
 const mode=new URLSearchParams(location.search).get('setup')

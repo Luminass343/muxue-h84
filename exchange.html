@@ -166,6 +166,24 @@ window.mxInputFiles=function({dialog,parent,open,receive,status,busy,imagesOnly=
 #exchange .xbar .xshare{flex-basis:100%;margin:0;font-size:13px}
 #exchange .xshare label{cursor:pointer;font-weight:700}
 #exchange .xshare input[type=checkbox]{width:18px;height:18px}
+
+#exchange .xcount{background:#daf1f6;border-radius:14px;padding:10px;text-align:center}
+#exchange .xgroup{background:#fff;border:1px solid #dcebf0;padding:10px}
+#exchange .xgroup>label{width:100%;justify-content:space-between;font-weight:bold}
+#exchange .xgroup>details,#exchange .xstale{width:100%}
+#exchange .xstale{padding:7px;border-radius:10px;color:#8b471d;background:#fff1d9}
+#exchange .xscan summary{padding:10px 4px;cursor:pointer;color:#175271;font-weight:bold}
+#exchange .xslot{padding:14px 8px 0 0;max-width:100%;box-sizing:border-box}
+#exchange .xslot small{max-width:125px;font-size:12px;line-height:1.4}
+#exchange .xslot.skipped canvas{opacity:.85;filter:none}
+#exchange .xslot canvas{cursor:zoom-in}
+#exchange .xslot canvas.zoom{width:min(195px,55vw);cursor:zoom-out;opacity:1}
+#exchange .xslot button{min-height:36px;min-width:36px;border-radius:20px;font-size:14px}
+#exchange .xslot input[type=number]{display:block;width:82px;margin-top:4px}
+#exchange .xscan input[type=number]{min-height:39px;font-size:16px}
+#exchange .xcommit{position:sticky;bottom:0;background:#eff7fb;padding:8px 0;z-index:3}
+#exchange .xcommit button{width:100%;min-height:44px}
+@media(max-width:420px){#exchange .xscan{padding:6px}#exchange .xgroup{padding:6px}}
 </style><meta name="viewport" content="width=device-width,initial-scale=1"><title>万象互助 · 万象星簿</title>
 <style>
 @media(max-width:365px){
@@ -222,7 +240,7 @@ main{padding-top:0}#hint{text-shadow:0 1px 4px #052641,0 1px 2px #052641}
 main #identity>button:is(#mine,[data-vault]){appearance:none;background:#d9edf8;color:#194965;border:0;box-shadow:none;font:700 clamp(13px,2vw,15px)/1.3 sans-serif;padding:7px clamp(7px,2vw,14px);border-radius:22px;margin:0;white-space:nowrap;min-height:38px}
 @media(max-width:400px){main #identity>a{font-size:15px;letter-spacing:0}main #identity>button{padding:7px;font-size:13px}}
 #islandTrip{display:flex;align-items:center;text-align:left;gap:10px;box-sizing:border-box;width:min(100%,480px);margin:18px auto 0;padding:11px 15px;border-radius:18px;background:linear-gradient(110deg,#fff9da,#daf4ff 42%,#c9e9ff);color:#184565;text-decoration:none;text-shadow:none;border:1px solid #fff9;box-shadow:0 3px 0 #18395e55;font:bold 17px/1.4 sans-serif}
-#islandTrip img{width:40px;height:40px}#islandTrip small{display:block;font:normal 13px/1.5 sans-serif;color:#31546c}#islandTrip:after{content:'›';margin-left:auto;font-size:25px}
+#islandTrip img{width:40px;height:40px;border-radius:50%}#islandTrip b{font-size:clamp(15px,4.3vw,17px)}#islandTrip small{display:block;font:normal 13px/1.5 sans-serif;color:#31546c}#islandTrip:after{content:'›';margin-left:auto;font-size:25px}
 #identity a{background:none;color:#ffe69d;padding:4px;font-size:20px;letter-spacing:1px;text-shadow:0 2px 2px #643b1f}
 @media(max-width:780px){#mxNav{grid-template-columns:repeat(3,1fr);padding:4px;gap:2px}#mxNav>*{height:39px;font-size:clamp(12px,3.6vw,16px);gap:3px}#mxNav img,#mxNav svg{width:20px;height:20px}#identity{margin-top:10px}#identity button{font-size:14px;padding:8px 13px}main h1{margin-top:2svh}}
 @media(max-height:740px){main h1{margin-top:8px}}
@@ -466,7 +484,7 @@ window.openWinterReader=()=>{reset();dialog.showModal();dialog.scrollTop=0}
 </dialog>
 <div id="readyArea" hidden><p>已读取本机记录</p>
 <div class="actions"><button id="make">制作互助卡<small>勾选需求 · 填写多余数量</small></button><button id="match">识图匹配<small>收到别人的卡？看看能换什么</small></button></div>
-<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更新收藏记录　›</button><small style="display:block;margin:6px auto;text-shadow:0 1px 4px #082851">沐雪季勾选 · 万象收藏截图或录屏导入</small></div><a id="islandTrip" href="index.html"><img src="1.webp" alt=""><span>星锚去哪用？<small id="tripNote">对照沐雪季图鉴，看看下一站去哪</small></span></a><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
+<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更新收藏记录　›</button><small style="display:block;margin:6px auto;text-shadow:0 1px 4px #082851">沐雪季勾选 · 万象收藏截图或录屏导入</small></div><a id="islandTrip" href="index.html"><img src="1.webp" alt=""><span><b id="tripTitle">一枚星锚，去哪补得多？</b><small id="tripNote">点亮沐雪季图鉴，帮你挑出顺路能补的生物</small></span></a><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
 
 
 <dialog id="profile"><div class="hubBar"><b>我的万象</b><button onclick="this.closest('dialog').close()">关闭</button></div>
@@ -591,6 +609,7 @@ entry.onclick=()=>{update();exchange(entry.dataset.mode==='direct')}
 new MutationObserver(update).observe(document.querySelector('#quickcount'),{childList:true,subtree:true,characterData:true})
 window.addEventListener('storage',update);window.addEventListener('pageshow',update);update()
 
+document.getElementById('islandTrip').onlyGold=ids=>rows.filter(r=>WX.map.winter.includes(r.id)&&!ids.has(r.id)).every(r=>r.q===3)
 const bagRefs={"\u94f6\u9c7c": "art/2b1e99670506c1b2.webp", "\u6de1\u7ea2\u58a8\u5934\u9c7c": "art/60eddead43bde40e.webp", "\u8584\u8377\u70ab\u5f69\u706f\u9c7c": "art/a3e97ba7a6035cfb.webp", "\u4f2f\u6c0f\u598a\u4e3d\u9c7c": "art/37928a4599c82917.webp", "\u96ea\u4e3d\u65d7\u9cc9": "art/e67ca0ee777f752a.webp", "\u5e26\u7eb9\u72d7\u9c7c": "art/0da11e4c141510e3.webp", "\u5199\u9ca4": "art/99dc31c4ac3ce76e.webp", "\u9ed1\u9c7c": "art/38751934b7a6e471.webp", "\u94f6\u9f99\u9c7c": "art/d54e89ebfd9c8e0e.webp", "\u591a\u9cde\u6c99\u7c92\u9b5f": "art/7870b96cf84c1224.webp", "\u767d\u6591\u72d7\u9c7c": "art/54d3c4ccf5aae2cb.webp", "\u9ed1\u6591\u72d7\u9c7c": "art/55fe823bfe2b0d82.webp", "\u89d2\u6273\u673a\u9c80": "art/e97df152ff2652f0.webp", "\u8001\u864e\u6591": "art/b76150098fec3442.webp", "\u5e1d\u738b\u9c91": "art/02a3b1c928d89b13.webp", "\u771f\u591a\u68d8\u9cde\u9c80": "art/548f573532ddbc76.webp", "\u534a\u5149\u5bc6\u5149\u9cc3\u9c7c": "art/7bc358c72d800329.webp", "\u72ee\u9c86": "art/263e04992d0187f1.webp", "\u8c79\u9cce": "art/6cb9b2c40ae9b031.webp", "\u84dd\u6591\u6761\u5c3e\u9b5f": "art/d02dd406d9757759.webp", "\u9ed1\u6591\u6761\u5c3e\u9b5f": "art/82a4d59f4fc48aa3.webp", "\u5b54\u96c0\u9c86": "art/c0ab404880e60707.webp", "\u9ed1\u9c94": "art/4a86d9ee7ac3423e.webp", "\u91d1\u9ec4\u7a81\u989d\u9686\u5934\u9c7c": "art/ebfc35bdc2ada0eb.webp", "\u8349\u9c7c": "art/eceafe170ce26f86.webp", "\u8679\u9cdf": "art/a8c9579713c3c86e.webp", "\u98df\u868a\u9c7c": "art/cefe18e434fac350.webp", "\u4e00\u7709\u9053\u4eba\u9c7c": "art/c4f0a88e0bad8304.webp", "\u7ea2\u6708\u96f7\u9f99": "art/df27d43e83015f13.webp", "\u592a\u9633\u9c7c": "art/45e1c821779fe540.webp", "\u9752\u9cc9": "art/4157a2869415eaad.webp", "\u9634\u5f71\u949d\u9c88": "art/f8fb29e6b9ee43ea.webp", "\u91d1\u9cdf": "art/6175fb63b2d8bba3.webp", "\u7ea2\u9c91": "art/d3d15cddceca28fa.webp", "\u7f57\u975e\u9c7c": "art/8e30654fd739fff6.webp", "\u7ea2\u94bb\u5438\u9cc5": "art/8865629b744cc046.webp", "\u86c7\u4ed4\u9c7c": "art/356fa6ab0e8715b8.webp", "\u9e7f\u6591\u6d45\u9ec4\u9526\u9ca4": "art/c976bf0c2b57b25d.webp", "\u9a6c\u53e3\u9c7c": "art/de4240e026c40c18.webp", "\u5f69\u77f3\u9cd1\u9c8f": "art/b594422d882924a0.webp", "\u7ea2\u7eb9\u9cdc": "art/6341996f44782c4e.webp", "\u82b1\u9cc5": "art/27a19042649546b4.webp", "\u5927\u9a6c\u54c8\u9c7c": "art/8be95ce53d0c3297.webp", "\u6c60\u6cbc\u516c\u9c7c": "art/3851bfdf8742130e.webp", "\u9752\u9c7c": "art/4588770203b0e614.webp", "\u767d\u4e91\u91d1\u4e1d\u9c7c": "art/6451b2d3783feab3.webp", "\u6c34\u864e\u9c7c": "art/472a0b237a44bdf9.webp", "\u5730\u56fe\u9c7c": "art/8cc322e7b3ad34b9.webp", "\u82b1\u9ba8": "art/37a6d12de4968497.webp", "\u84dd\u5e26\u8377\u5305\u9c7c": "art/89f2db8343062d60.webp", "\u9cc0\u9c7c": "art/cfd2443be4ed65fb.webp", "\u7ea2\u70b9\u77f3\u6591\u9c7c": "art/637a6465ce69be46.webp", "\u7ea2\u886b\u9c7c": "art/1327edf8669eaea3.webp", "\u9752\u8863\u9c7c": "art/67ccf9b1e3d4fa08.webp", "\u94f6\u9cb3": "art/f60c40346ca9b255.webp", "\u82b1\u5c3e\u71d5\u9b5f": "art/5e249bded033f330.webp", "\u84dd\u5510\u738b\u9c7c": "art/03a6c0e7a38b3b9a.webp", "\u9ed1\u5e26\u8f6f\u68d8\u9c7c": "art/6fe1d99e2bdc2209.webp", "\u6708\u4eae\u9c7c": "art/8c5bdbb2d9fb262d.webp", "\u4e3b\u523a\u76d6\u9c7c": "art/f40769676250b8c1.webp", "\u5927\u9ec4\u9c7c": "art/89ef5790624f59c0.webp", "\u6c99\u4e01\u9c7c": "art/051e382a21aa8373.webp", "\u7f8e\u4e3d\u6708\u8776\u9c7c": "art/d22db9969a15145c.webp", "\u9c91\u9c7c": "art/2ab8158049e16b15.webp", "\u7bb1\u9c80": "art/b39e6e7bcb616861.webp", "\u906e\u76ee\u9c7c": "art/15127966b6f9a744.webp", "\u5c0f\u4e11\u9c7c": "art/e19c48f5c38e6e7a.webp", "\u53cc\u5e26\u72d0\u72f8\u9c7c": "art/f5822ab515a8979c.webp", "\u9cc7\u9c7c": "art/52a480588eb1e2fa.webp", "\u5de8\u9aa8\u820c\u9c7c": "art/7de8d4eb6d43a703.webp", "\u6a31\u9cdf": "art/1fdea606f0f0b6bd.webp", "\u7fe1\u7fe0\u6591\u9a6c\u9c7c": "art/c790bd2672d5d9fe.webp", "\u6697\u7eb9\u4e1c\u65b9\u9c80": "art/9f81b79d4e3616db.webp", "\u9cab\u9c7c": "art/cd95259bb3223a80.webp", "\u9cc4\u96c0\u9cdd": "art/8cde1928e785b94d.webp", "\u5f69\u8679\u9c65": "art/d93a146e01f61f2a.webp", "\u95ea\u5149\u94f6\u677f": "art/8c700ec5c6b32d3b.webp", "\u7cd6\u679c\u6591\u70b9\u9cc5": "art/e84797ac8a5471f5.webp", "\u9cd5\u9c7c": "art/deda59d89cf4840f.webp", "\u864e\u6cb3\u9c80": "art/28b1df6b77533025.webp", "\u5f69\u8679\u4ed9\u5973\u9f99\u9c7c": "art/f8944ffb32ad0462.webp", "\u5c0f\u9cde\u72ac\u7259\u9c7c": "art/26dc2f81218acaac.webp", "\u6d77\u8349\u9f99\u9c7c": "art/09d1a46df3fa29c0.webp", "\u9ec4\u811a\u7acb": "art/bce8d69e4a7b6b52.webp", "\u8d64\u9b5f": "art/689e4f8a8c1cf777.webp", "\u4e91\u7eb9\u86c7\u9cdd": "art/ac4a4a94b893bdd1.webp", "\u7ffb\u8f66\u9c80": "art/497b211b0b513f02.webp", "\u4e1c\u661f\u6591": "art/bc45739dfc70dcb3.webp", "\u6591\u8170\u5355\u5b54\u9c80": "art/307aeea60fc522eb.webp", "\u91d1\u7403\u9c80": "art/69cddf450062debb.webp", "\u7ea2\u7eb9\u523a\u9cc5": "art/5f97dc9d45310821.webp", "\u73ab\u7470\u9fd5": "art/513e3fc03edcfd5f.webp", "\u54f2\u7f57\u9c91": "art/655e8ceaa99aae59.webp", "\u9999\u9c7c": "art/5b29de8d576dcde0.webp", "\u7ea2\u7eff\u706f\u9c7c": "art/5edb0860d96d7afc.webp", "\u6697\u96f7\u9f99": "art/2b17d7a4c43ba84a.webp", "\u84dd\u5200\u9c7c": "art/e9a190f701d851b4.webp", "\u4e9a\u4e1c\u9c91": "art/294fcb9d3947d35a.webp", "\u91d1\u7fc5\u96c0\u9cb7": "art/fc13c79d4ca1f3c3.webp", "\u5b85\u6ce5\u9c7c": "art/7621ea07a389b838.webp", "\u677e\u6bec\u9c7c": "art/91bc664ccf8251dc.webp", "\u70db\u5149\u9c7c": "art/b80ecaf952e70f87.webp", "\u9ec4\u8eab\u6d77\u732a\u9c7c": "art/51b985be4e1ebcc3.webp", "\u7ea2\u8584\u8377\u795e\u4ed9\u9c7c": "art/b6bff34babf2120d.webp", "\u9769\u9cb9": "art/8b400d9ba77484b0.webp", "\u9ec4\u91d1\u8776\u9c7c": "art/f698c143a1a2d63e.webp", "\u7687\u5e1d\u661f\u6591": "art/63e260dc6a944bdd.webp", "\u4e09\u8272\u9526\u9ca4": "art/c24203e856d0d1e5.webp", "\u5f69\u8679\u9cb7": "art/341b82e100e9b21e.webp", "\u9ec4\u91d1\u9cc9": "art/24086de81c4bda75.webp", "\u9752\u7af9\u9c7c": "art/bdddcef46579c066.webp", "\u5c0f\u76fe\u9ce2": "art/79eabad590d6cd47.webp", "\u8d39\u6c0f\u820c\u9cce": "art/867b9c97f05e8cba.webp", "\u5f69\u8679\u96f7\u9f99": "art/cedd491d46fc1d51.webp", "\u5927\u5934\u8693\u9cd7": "art/4bbe0402715ba95e.webp", "\u5c0f\u9ec4\u9c7c": "art/1980e309d80a35d0.webp", "\u9752\u70b9\u9e66\u5634\u9c7c": "art/a0eb140777d1e33c.webp", "\u6a2a\u5e26\u5507\u9c7c": "art/9fa1c45814621e6c.webp", "\u7532\u5c3b\u9c7c": "art/8b9ae1b036e710be.webp", "\u8c79\u7eb9\u9b5f": "art/a1a46853936266c2.webp", "\u84dd\u9ccd\u91d1\u67aa\u9c7c": "art/4fbbf9589b3cbf1c.webp", "\u9999\u62df\u82b1\u9ba8": "art/cd3ffb78dccd3ccc.webp", "\u591a\u5b9d\u9c7c": "art/2620c6488e2e7d64.webp", "\u9ed1\u73cd\u73e0\u9c42": "art/98c213cdb3ca7a90.webp", "\u5e1d\u738b\u4e09\u95f4\u9c7c": "art/87c063dff8f4f80b.webp", "\u8349\u7ef3\u6050\u9f99\u9c7c": "art/cc4b3dc7bbf02bea.webp", "\u84dd\u7ffc\u84dd\u73cd\u73e0": "art/7cf8ee5ce578d2fe.webp", "\u66b4\u541b\u94f6\u677f": "art/1d9f423ee8595eff.webp", "\u6de1\u9ed1\u954a\u4e3d\u9c7c": "art/7b5999ab73b881b5.webp", "\u4e03\u5f69\u6c34\u6676\u65d7": "art/b20f70092e583651.webp", "\u7535\u5149\u6bd2\u836f\u706f": "art/91ad63278b09b870.webp", "\u84dd\u523a\u5c3e\u9c7c": "art/fe7cfab454c9387f.webp", "\u56db\u7ebf\u62c9\u9686\u9c7c": "art/0bc62247111fdb08.webp", "\u9ec4\u9ccd\u91d1\u67aa\u9c7c": "art/faca587388ee4a28.webp", "\u8679\u5f69\u9e66\u5634\u9c7c": "art/310371165269a9b9.webp", "\u97ad\u5c3e\u9b5f": "art/2bc84f4b91a24456.webp", "\u5f13\u7eb9\u523a\u76d6\u9c7c": "art/419c07d29882ab59.webp", "\u5927\u7259\u6591\u9c86": "art/1868fce8ede0ea40.webp", "\u89d2\u9cce": "art/2128be434192fcbf.webp", "\u8840\u7ea2\u73af\u74e2\u866b": "art/25175276842f9752.webp", "\u9752\u5c71\u8717\u725b": "art/d72fac29b1041fd7.webp", "\u767d\u91d1\u9f9f": "art/8c65b7bb5562159e.webp", "\u864e\u5934\u8702": "art/92ade3379c531b68.webp", "\u9162\u6d46\u7070\u8776": "art/830c48237478a6cc.webp", "\u767d\u7389\u8717\u725b": "art/dfb0db3e31fa9b2c.webp", "\u84dd\u989d\u758f\u8109\u873b": "art/cd2765e43d857b43.webp", "\u91d1\u6591\u9ed1\u82b1\u91d1\u9f9f": "art/2c7792df0676a565.webp", "\u884c\u519b\u8681": "art/6b5aaca0beb28851.webp", "\u85e4\u8c79\u5927\u8695\u86fe": "art/0126be5caa86921a.webp", "\u5b9d\u7eff\u7070\u8776": "art/3a3c9227e9cdfc65.webp", "\u66b4\u98ce\u96ea\u8c79\u7eb9\u5b88\u5bab": "art/ac8dc7d12bb001b1.webp", "\u6b65\u7532\u866b": "art/b380113862d3c7c3.webp", "\u7586\u661f\u6b65\u7532": "art/8eefd084028891c2.webp", "\u5927\u9ed1\u9cc3\u91d1\u9f9f": "art/f1215f29f34f04ad.webp", "\u718a\u8702": "art/c625958ec6bceff1.webp", "\u871c\u7f50\u8681": "art/fc3b1c4020c91002.webp", "\u6536\u83b7\u8681": "art/d55142aeef5dd28c.webp", "\u82b1\u56ed\u8471\u8717\u725b": "art/60cd9059e7c70152.webp", "\u6c14\u6b65\u7532": "art/feabee7e856eb58c.webp", "\u8334\u9999\u51e4\u8776": "art/dfb4c085c9b10b33.webp", "\u72ec\u89d2\u4ed9": "art/e99deddcaacddb39.webp", "\u8695\u86fe": "art/94fcaf2671afe380.webp", "\u5f27\u4e3d\u91d1\u9f9f": "art/ff86bf30909ca3f8.webp", "\u7ea2\u5929\u86fe": "art/8081383e49c309b5.webp", "\u7eb1\u94a9\u86fe": "art/947f2ec7b69eaeb7.webp", "\u7518\u85af\u9f9f\u82b1\u91d1\u866b": "art/bdb85a8ded3bab06.webp", "\u8c79\u7eb9\u5b88\u5bab": "art/600fd35be77e2d7f.webp", "\u59ec\u84dd\u661f\u5929\u725b": "art/8135e3f0b73535bf.webp", "\u864e\u6591\u8776": "art/2c425d0b4c6f5aef.webp", "\u8424\u706b\u866b": "art/d67fdd151e0656ee.webp", "\u7409\u7483\u5c0f\u7070\u8776": "art/e5120f52e0c4234b.webp", "\u9752\u5e26\u51e4\u8776": "art/64aa17894ae987bc.webp", "\u9ec4\u873b": "art/b6f8716800290b78.webp", "\u6843\u7ea2\u9888\u5929\u725b": "art/bc8b742c8ba9a9ac.webp", "\u5929\u84dd\u8c46\u5a18": "art/cd75e60ce12d3023.webp", "\u96ea\u866b": "art/9b973501bdda7a7f.webp", "\u952f\u89d2\u96ea\u8424": "art/7d38181f4526d18a.webp", "\u87b3\u8782": "art/0791b8e24ea3d460.webp", "\u66d9\u51e4\u8776": "art/51fe91bfa97451cc.webp", "\u516d\u661f\u6b65\u7532": "art/1e9e75071455c420.webp", "\u592a\u9633\u86fe": "art/775a734ef6947030.webp", "\u8702\u9e1f\u9e70\u86fe": "art/1ceb83a983ac9849.webp", "\u80a5\u89d2\u9539\u7532": "art/10639bdb60a266a5.webp", "\u8428\u7ef4\u5947\u952f\u9539": "art/5d807b3a662c927c.webp", "\u8723\u8782": "art/58a36cf114c43f22.webp", "\u9ed1\u4e3d\u7fc5\u873b": "art/1ed2854d154a0fd3.webp", "\u94f6\u76ee\u5929\u8695\u86fe": "art/b1a714bb30e195b2.webp", "\u7ea2\u661f\u84dd\u5f04\u8776": "art/e9e824ef26c73791.webp", "\u957f\u5599\u5929\u86fe": "art/71e80fcf1c13a71a.webp", "\u6728\u661f\u9f20\u5987": "art/420eae82552bc84c.webp", "\u5c0f\u4e11\u9f20\u5987": "art/a5d502ee6eac35de.webp", "\u7329\u7ea2\u873b\u8713": "art/313b51e053122fdf.webp", "\u9ed1\u8702": "art/a11b1d67316fda09.webp", "\u86db\u8702": "art/1fc372ee3dafa9da.webp", "\u96ea\u4eba\u9f20\u5987": "art/bc50276e3a6e8886.webp", "\u77ee\u9178\u81ed\u8681": "art/beb8e39b30f8cfb6.webp", "\u7ea2\u7fe1\u7fe0\u7403\u9a6c\u9646": "art/874d5fcb821f3077.webp", "\u4eae\u673d\u6728\u7532": "art/9860ed9af47c7bbf.webp", "\u67d3\u96ea\u6bd2\u86fe": "art/a9de94940abd9559.webp", "\u7ec6\u9ec4\u80e1\u8702": "art/8599cc9d3c868c9b.webp", "\u6ce2\u7eb9\u6241\u89d2\u53f6\u7532": "art/ebbeed8d99a04016.webp", "\u81ed\u5de8\u5c71\u8681": "art/60ae15a7b42da7f9.webp", "\u5170\u82b1\u87b3\u8782": "art/4b3b16674428a126.webp", "\u871c\u8702": "art/e61ff6ac53fdea97.webp", "\u864e\u7eb9\u5251\u5c3e\u51e4\u8776": "art/0cf884a7f13b3023.webp", "\u5939\u7af9\u6843\u5929\u86fe": "art/adbc725120c5e021.webp", "\u7eff\u7f57\u82b1\u91d1\u9f9f": "art/8072acd1b9eebd81.webp", "\u9e64\u9876\u7c89\u8776": "art/03183fa29425bd97.webp", "\u5496\u5561\u900f\u7fc5\u5929\u86fe": "art/f99cef52cce0e178.webp", "\u9e8b\u9e7f\u9b3c\u8273\u9539": "art/1fd64589eaed45e9.webp", "\u5f69\u8273\u5409\u4e01\u866b": "art/44971f8c3b6f288f.webp", "\u7535\u86f1\u8776": "art/e08d4d767e18965a.webp", "\u5609\u7fe0\u86f1\u8776": "art/86eee1e672f76bcc.webp", "\u957f\u5c3e\u5927\u8695\u86fe": "art/a3b437af4ac18624.webp", "\u5149\u660e\u5973\u795e\u95ea\u8776": "art/8d330022f19a9d04.webp", "\u6708\u4eae\u86fe": "art/b59f9283915ff784.webp", "\u7389\u5e26\u873b": "art/03f4a0ace7d20a29.webp", "\u5bbd\u7f18\u7a97\u8424": "art/2ad0dfa47524d46a.webp", "\u8368\u9ebb\u86f1\u8776": "art/1b54df52347bda9a.webp", "\u6653\u8910\u873b": "art/60b5dc8ad44e38b9.webp", "\u62a5\u559c\u6591\u7c89\u8776": "art/799e10eb710d0277.webp", "\u5347\u5929\u5251\u51e4\u8776": "art/ff932dbf724d259c.webp", "\u7eff\u7f18\u6241\u89d2\u53f6\u7532": "art/a59b571e5ddecb45.webp", "\u9ed1\u7d2b\u86f1\u8776": "art/f2898ea4fa6cdcd1.webp", "\u9738\u738b\u53f6\u6625\u8713": "art/13cdb50af3d95111.webp", "\u4e24\u70b9\u8d64\u952f\u9539": "art/21871ddea5a3b58b.webp", "\u7f51\u4e1d\u86f1\u8776": "art/d49bc17a1cd24c8f.webp", "\u5e1d\u738b\u5f69\u5409\u4e01": "art/b075897c841923eb.webp", "\u6d77\u89d2\u871c\u8702": "art/8bce87d619c30179.webp", "\u7ea2\u88d9\u4f2a\u73cd\u86f1\u8776": "art/e615e34b7cb8a373.webp", "\u5927\u738b\u82b1\u91d1\u9f9f": "art/5bbcd483978839ee.webp", "\u732b\u5934\u9e70\u73af\u8776": "art/a9e91af921bbaff2.webp", "\u76f4\u5347\u673a\u8c46\u5a18": "art/a03885554f6ca0c3.webp", "\u84dd\u5927\u89d2\u82b1\u91d1\u9f9f": "art/278e430b72041b5b.webp", "\u5e7d\u7075\u86fe": "art/1c01e65747e1fe8e.webp", "\u6c34\u6676\u87f9": "art/1127c4c7c65dfabb.webp", "\u79c0\u4e3d\u786c\u58f3\u5bc4\u5c45\u87f9": "art/612e53699b5a4bde.webp", "\u767d\u5bf9\u867e": "art/4c62ca3ecffb67eb.webp", "\u4e11\u62db\u6f6e\u87f9": "art/51e19d4342cf2c79.webp", "\u6591\u8611\u6d77\u80c6": "art/41434cc5f9210bff.webp", "\u7687\u91d1\u9c8d": "art/1746e8d9d4040713.webp", "\u62e5\u5251\u68ad\u5b50\u87f9": "art/a05be85deffc5545.webp", "\u82b1\u6591\u7bb1\u87f9": "art/b5711a458007a611.webp", "\u62df\u6d77\u87af\u867e": "art/d9950beaed08ac79.webp", "\u7329\u7329\u6d77\u83ca\u86e4": "art/1163cd0afb4e296f.webp", "\u5927\u738b\u5177\u8db3\u866b": "art/3f614ae26458c0d1.webp", "\u80a5\u80d6\u79c3\u5934\u87f9": "art/d68761d5ec0b6163.webp", "\u87af\u9f99\u867e": "art/af6e9af75a46ce02.webp", "\u5bc4\u5c45\u87f9": "art/785ac80e8e8fb6d7.webp", "\u864e\u7eb9\u5bf9\u867e": "art/03a7d6fcb8c8f242.webp", "\u6d77\u80c6": "art/a04294117a43a067.webp", "\u6b63\u76f4\u7231\u6d01\u87f9": "art/6f9d3c9d6a8611b2.webp", "\u5fc3\u9e1f\u86e4": "art/37832420d778caec.webp", "\u88f8\u638c\u76fe\u724c\u87f9": "art/2547d108c4b5a445.webp", "\u84dd\u793c\u670d\u6d77\u80c6": "art/283da422e67d80a3.webp", "\u73e0\u8d1d": "art/f9f24f8f7a6dd3d0.webp", "\u6d77\u795e\u540e\u6d77\u87af\u867e": "art/7dbf4ba4e370e222.webp", "\u706b\u7130\u6d77\u80c6": "art/8ea02862cafb17b2.webp", "\u5bc6\u523a\u76f2\u9f99\u867e": "art/f05069626ff3c42e.webp", "\u6df1\u6d77\u73ca\u745a\u87f9": "art/c680e61aa8953a42.webp", "\u80dc\u5229\u9ece\u660e\u87f9": "art/6380ab70dd46c20f.webp", "\u7f8e\u4eba\u867e": "art/88607cc203b498ba.webp", "\u6c49\u5821\u8d1d": "art/6b3e2e6d78d9b762.webp", "\u6ce2\u7eb9\u9f99\u867e": "art/1ee77c29ed64fb38.webp", "\u62db\u6f6e\u87f9": "art/135b2c628c54b2a1.webp", "\u6d77\u4ed9\u4eba\u638c": "art/38badeb4abde5ae5.webp", "\u638c\u5934\u6d77\u8475": "art/223bd89ee4cab8c0.webp", "\u810a\u5c3e\u9f7f\u6307\u867e\u86c4": "art/2be7d18fbf43abd7.webp", "\u7599\u7629\u62f3\u87f9": "art/98dfe87b1e28b190.webp", "\u9526\u7ee3\u9f99\u867e": "art/b3d8dd5a09e0bf68.webp", "\u7ea2\u6591\u65b0\u5ca9\u74f7\u87f9": "art/97519bbf2e037500.webp", "\u7ea2\u77f3\u87f9": "art/ee48b3d785107b19.webp", "\u73ab\u7470\u9f99\u867e": "art/ddd6335426026f9b.webp", "\u6cb9\u753b\u6d77\u6247\u86e4": "art/14a4d94997644a6f.webp", "\u6930\u5b50\u87ba": "art/eed6ff88dd7a5eba.webp", "\u7d2b\u7901\u87af\u867e": "art/3ad3e04adee5c4e0.webp", "\u8349\u8393\u87f9": "art/63df2c6724f84a19.webp", "\u7f8e\u5473\u4f18\u6e38\u87f9": "art/385c578d22bf0152.webp", "\u6d77\u87af\u867e": "art/447d37e7fd8582e4.webp", "\u6d77\u83e0\u841d": "art/747bad93ba49b37e.webp", "\u7ea2\u661f\u68ad\u5b50\u87f9": "art/ae8ad65d51b7b430.webp", "\u666e\u901a\u9ec4\u9053\u87f9": "art/b67374f39cccb918.webp", "\u65ad\u6c9f\u9f99\u867e": "art/f862aaf6d28f1ba6.webp", "\u7eff\u5ca9\u9f99\u867e": "art/6744b8f8751d163d.webp", "\u773c\u6591\u9f99\u867e": "art/1b2263865aeb9dca.webp", "\u6e05\u767d\u62db\u6f6e\u87f9": "art/8e003e786707b15a.webp", "\u957f\u77db\u9f99\u867e": "art/4b97911de9cfab9e.webp", "\u8c46\u5f62\u62f3\u87f9": "art/3caca6bf75d611e0.webp", "\u533b\u751f\u867e": "art/38ddcfa3d92d4860.webp", "\u76ae\u76ae\u867e": "art/d0d3eb2bc2695642.webp", "\u7eff\u6d77\u80c6": "art/04e044b3c25ea6a7.webp", "\u6742\u8272\u9f99\u867e": "art/c2fb3ff19ae66b5b.webp", "\u871c\u8702\u867e": "art/516b5a00d5d6972c.webp", "\u84dd\u5de8\u6d77\u83ca\u86e4": "art/dfca102c1b1b25a7.webp", "\u6d77\u8475\u5ca9\u867e": "art/a4fd3fc60655e91c.webp", "\u5973\u795e\u9e1f\u5c3e\u86e4": "art/612c5f3ddc3aae29.webp", "\u84dd\u9f99\u867e": "art/e249634894e548d9.webp", "\u7af9\u86cf": "art/cd7ee3a7ef34baae.webp", "\u535a\u6bd4\u7279\u866b": "art/5e90970272b2e8f7.webp", "\u5341\u4e09\u9f7f\u7434\u867e\u86c4": "art/c4e87e84899c5938.webp", "\u9ab7\u9ac5\u718a\u732b\u6d77\u9798": "art/8e36c420419bd417.webp", "\u7ea2\u7eb9\u5bc4\u5c45\u87f9": "art/f6546c9cea04691b.webp", "\u516d\u8155\u8f90\u5c04\u6d77\u661f": "art/2a75d3af5c128913.webp", "\u7cd6\u679c\u6761\u7eb9\u867e": "art/44fc8f4008e7d3b0.webp", "\u5f69\u8679\u87b3\u8782\u867e": "art/22c93bf009570f3d.webp", "\u9752\u87f9": "art/d426a75155175341.webp", "\u6d77\u71d5\u6d77\u661f": "art/ecffa110ccd9dd64.webp", "\u592a\u9633\u6d77\u661f": "art/9a6a88974353e574.webp", "\u5bc6\u6bdb\u9f99\u867e": "art/b22c74560bfbb81e.webp", "\u7d2b\u6d77\u6247\u86e4": "art/074f37b276a59c38.webp", "\u5929\u4f7f\u7ea2\u867e": "art/1ecedb1e24c2123c.webp", "\u673a\u68b0\u867e": "art/582a05856358aa2c.webp", "\u6591\u9a6c\u87b3\u8782\u867e": "art/3134df91b769c2a0.webp", "\u6241\u8dbe\u5bc4\u5c45\u87f9": "art/8375969249562ba7.webp", "\u68ad\u5b50\u87f9": "art/e53552f9df690751.webp", "\u96c0\u5c3e\u87b3\u8782\u867e": "art/8b8294ebbd0336f9.webp", "\u76d8\u9c8d": "art/4e36b42503ca578a.webp"};const homeGold=[{"kind": "b", "group": "昆虫", "id": "b44073", "name": "疆星步甲", "src": "art/8eefd084028891c2.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "草地"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·地面"}, {"kind": "b", "group": "昆虫", "id": "b44078", "name": "纱钩蛾", "src": "art/947f2ec7b69eaeb7.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "树木"], ["时段", "夜晚"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·视平"}, {"kind": "b", "group": "昆虫", "id": "b44107", "name": "豹纹守宫", "src": "art/600fd35be77e2d7f.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "草地"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·视平"}, {"kind": "b", "group": "昆虫", "id": "b44137", "name": "姬蓝星天牛", "src": "art/8135e3f0b73535bf.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "树木"], ["时段", "全天"], ["天气", "雪天"], ["季节", "冬季"]], "page": 1, "section": "四季虫歌·视平"}, {"kind": "b", "group": "昆虫", "id": "b44074", "name": "曙凤蝶", "src": "art/51fe91bfa97451cc.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "禾夏"], ["出没地点", "空中"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·特产"}, {"kind": "b", "group": "昆虫", "id": "b44099", "name": "蜂鸟鹰蛾", "src": "art/1ceb83a983ac9849.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "禾夏"], ["出没地点", "空中"], ["时段", "白天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·特产"}, {"kind": "b", "group": "昆虫", "id": "b44119", "name": "萨维奇锯锹", "src": "art/5d807b3a662c927c.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "塔法"], ["出没地点", "空中"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 1, "section": "四季虫歌·特产"}, {"kind": "b", "group": "昆虫", "id": "b44118", "name": "红星蓝弄蝶", "src": "art/e9e824ef26c73791.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "塔法"], ["出没地点", "草地"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季"]], "page": 1, "section": "冬沐虫歌"}, {"kind": "b", "group": "昆虫", "id": "b44130", "name": "红翡翠球马陆", "src": "art/874d5fcb821f3077.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "矿石附近"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季、春季"]], "page": 1, "section": "冬沐虫歌"}, {"kind": "b", "group": "昆虫", "id": "b44132", "name": "亮朽木甲", "src": "art/9860ed9af47c7bbf.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "草地"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季"]], "page": 1, "section": "冬沐虫歌"}, {"kind": "b", "group": "昆虫", "id": "b44140", "name": "臭巨山蚁", "src": "art/60ae15a7b42da7f9.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "空中"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季、春季"]], "page": 1, "section": "冬沐虫歌"}, {"kind": "b", "group": "昆虫", "id": "b44056", "name": "兰花螳螂", "src": "art/4b3b16674428a126.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "禾夏"], ["出没地点", "灌木丛"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "page": 1, "section": "虫鸣春晓"}, {"kind": "b", "group": "昆虫", "id": "b44075", "name": "电蛱蝶", "src": "art/e08d4d767e18965a.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "空中"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "page": 1, "section": "虫鸣春晓"}, {"kind": "b", "group": "昆虫", "id": "b44076", "name": "嘉翠蛱蝶", "src": "art/86eee1e672f76bcc.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "空中"], ["时段", "白天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "page": 1, "section": "虫鸣春晓"}, {"kind": "b", "group": "昆虫", "id": "b44077", "name": "长尾大蚕蛾", "src": "art/a3b437af4ac18624.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "全地区"], ["出没地点", "树木"], ["时段", "夜晚"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "page": 1, "section": "虫鸣春晓"}, {"kind": "b", "group": "昆虫", "id": "b44085", "name": "光明女神闪蝶", "src": "art/8d330022f19a9d04.webp", "q": 3, "info": [["获取方式", "捕虫"], ["地区", "塔法"], ["出没地点", "空中"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "page": 1, "section": "虫鸣春晓"}, {"kind": "b", "group": "赶海生物", "id": "b43030", "name": "海神后海螯虾", "src": "art/7dbf4ba4e370e222.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["海神后海螯虾", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43032", "name": "火焰海胆", "src": "art/8ea02862cafb17b2.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "白天"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["火焰海胆", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43034", "name": "密刺盲龙虾", "src": "art/f05069626ff3c42e.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["密刺盲龙虾", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43035", "name": "深海珊瑚蟹", "src": "art/c680e61aa8953a42.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "夜晚"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["深海珊瑚蟹", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43044", "name": "汉堡贝", "src": "art/6b3e2e6d78d9b762.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["汉堡贝", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43064", "name": "招潮蟹", "src": "art/135b2c628c54b2a1.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "白天"], ["天气", "雨天"], ["季节", "全年"]], "food": ["招潮蟹", ""], "page": 2, "section": "潮涌四季"}, {"kind": "b", "group": "赶海生物", "id": "b43005", "name": "锦绣龙虾", "src": "art/b3d8dd5a09e0bf68.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "禾夏"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "page": 2, "section": "潮涌四季·特产"}, {"kind": "b", "group": "赶海生物", "id": "b43026", "name": "红斑新岩瓷蟹", "src": "art/97519bbf2e037500.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "禾夏"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "全年"]], "food": ["红斑新岩瓷蟹", ""], "page": 2, "section": "潮涌四季·特产"}, {"kind": "b", "group": "赶海生物", "id": "b43075", "name": "椰子螺", "src": "art/eed6ff88dd7a5eba.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季"]], "food": ["椰子螺", ""], "page": 2, "section": "冬涌潮起"}, {"kind": "b", "group": "赶海生物", "id": "b43076", "name": "紫礁螯虾", "src": "art/3ad3e04adee5c4e0.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季"]], "food": ["紫礁螯虾", ""], "page": 2, "section": "冬涌潮起"}, {"kind": "b", "group": "赶海生物", "id": "b43092", "name": "断沟龙虾", "src": "art/f862aaf6d28f1ba6.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "禾夏"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季、春季"]], "food": ["断沟龙虾", ""], "page": 2, "section": "冬涌潮起"}, {"kind": "b", "group": "赶海生物", "id": "b43093", "name": "绿岩龙虾", "src": "art/6744b8f8751d163d.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季"]], "food": ["绿岩龙虾", ""], "page": 2, "section": "冬涌潮起"}, {"kind": "b", "group": "赶海生物", "id": "b43094", "name": "眼斑龙虾", "src": "art/1b2263865aeb9dca.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "塔法"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "冬季、春季"]], "food": ["眼斑龙虾", ""], "page": 2, "section": "冬涌潮起"}, {"kind": "b", "group": "赶海生物", "id": "b43027", "name": "杂色龙虾", "src": "art/c2fb3ff19ae66b5b.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季"]], "food": ["杂色龙虾", ""], "page": 2, "section": "滩岸铺春"}, {"kind": "b", "group": "赶海生物", "id": "b43033", "name": "蓝巨海菊蛤", "src": "art/dfca102c1b1b25a7.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "禾夏"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "food": ["蓝巨海菊蛤", ""], "page": 2, "section": "滩岸铺春"}, {"kind": "b", "group": "赶海生物", "id": "b43058", "name": "女神鸟尾蛤", "src": "art/612c5f3ddc3aae29.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "塔法"], ["出没地点", "潮间带"], ["时段", "夜晚"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "food": ["女神鸟尾蛤", ""], "page": 2, "section": "滩岸铺春"}, {"kind": "b", "group": "赶海生物", "id": "b43087", "name": "博比特虫", "src": "art/5e90970272b2e8f7.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "夜晚"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "food": ["博比特虫", ""], "page": 2, "section": "滩岸铺春"}, {"kind": "b", "group": "赶海生物", "id": "b43089", "name": "骷髅熊猫海鞘", "src": "art/8e36c420419bd417.webp", "q": 3, "info": [["获取方式", "赶海；海岸区域捕获"], ["地区", "全地区"], ["出没地点", "潮间带"], ["时段", "全天"], ["天气", "任意天气"], ["季节", "春季、夏季"]], "food": ["骷髅熊猫海鞘", ""], "page": 2, "section": "滩岸铺春"}];const exchangeIcons={"b41104":"art/d54e89ebfd9c8e0e.webp","b41105":"art/7870b96cf84c1224.webp","b41106":"art/54d3c4ccf5aae2cb.webp","b41107":"art/55fe823bfe2b0d82.webp","b41326":"art/82a4d59f4fc48aa3.webp","b41327":"art/c0ab404880e60707.webp","b41328":"art/4a86d9ee7ac3423e.webp","b41329":"art/ebfc35bdc2ada0eb.webp","b44163":"art/3a3c9227e9cdfc65.webp","b44164":"art/ac8dc7d12bb001b1.webp","b43120":"art/3f614ae26458c0d1.webp","b43121":"art/d68761d5ec0b6163.webp","b44073":"art/8eefd084028891c2.webp","b44078":"art/947f2ec7b69eaeb7.webp","b44107":"art/600fd35be77e2d7f.webp","b44137":"art/8135e3f0b73535bf.webp","b44074":"art/51fe91bfa97451cc.webp","b44099":"art/1ceb83a983ac9849.webp","b44119":"art/5d807b3a662c927c.webp","b44118":"art/e9e824ef26c73791.webp","b44130":"art/874d5fcb821f3077.webp","b44132":"art/9860ed9af47c7bbf.webp","b44140":"art/60ae15a7b42da7f9.webp","b44056":"art/4b3b16674428a126.webp","b44075":"art/e08d4d767e18965a.webp","b44076":"art/86eee1e672f76bcc.webp","b44077":"art/a3b437af4ac18624.webp","b44085":"art/8d330022f19a9d04.webp","b43030":"art/7dbf4ba4e370e222.webp","b43032":"art/8ea02862cafb17b2.webp","b43034":"art/f05069626ff3c42e.webp","b43035":"art/c680e61aa8953a42.webp","b43044":"art/6b3e2e6d78d9b762.webp","b43064":"art/135b2c628c54b2a1.webp","b43005":"art/b3d8dd5a09e0bf68.webp","b43026":"art/97519bbf2e037500.webp","b43075":"art/eed6ff88dd7a5eba.webp","b43076":"art/3ad3e04adee5c4e0.webp","b43092":"art/f862aaf6d28f1ba6.webp","b43093":"art/6744b8f8751d163d.webp","b43094":"art/1b2263865aeb9dca.webp","b43027":"art/c2fb3ff19ae66b5b.webp","b43033":"art/dfca102c1b1b25a7.webp","b43058":"art/612c5f3ddc3aae29.webp","b43087":"art/5e90970272b2e8f7.webp","b43089":"art/8e36c420419bd417.webp","b41082":"art/2b1e99670506c1b2.webp","b41097":"art/60eddead43bde40e.webp","b41098":"art/a3e97ba7a6035cfb.webp","b41099":"art/37928a4599c82917.webp","b41100":"art/e67ca0ee777f752a.webp","b41101":"art/0da11e4c141510e3.webp","b41102":"art/99dc31c4ac3ce76e.webp","b41103":"art/38751934b7a6e471.webp","b41318":"art/e97df152ff2652f0.webp","b41319":"art/b76150098fec3442.webp","b41320":"art/02a3b1c928d89b13.webp","b41321":"art/548f573532ddbc76.webp","b41322":"art/7bc358c72d800329.webp","b41323":"art/263e04992d0187f1.webp","b41324":"art/6cb9b2c40ae9b031.webp","b41325":"art/d02dd406d9757759.webp","b44124":"art/25175276842f9752.webp","b44134":"art/d72fac29b1041fd7.webp","b44155":"art/8c65b7bb5562159e.webp","b44156":"art/92ade3379c531b68.webp","b44157":"art/830c48237478a6cc.webp","b44158":"art/dfb0db3e31fa9b2c.webp","b44159":"art/cd2765e43d857b43.webp","b44160":"art/2c7792df0676a565.webp","b44161":"art/6b5aaca0beb28851.webp","b44162":"art/0126be5caa86921a.webp","b43069":"art/1127c4c7c65dfabb.webp","b43072":"art/612e53699b5a4bde.webp","b43112":"art/4c62ca3ecffb67eb.webp","b43113":"art/51e19d4342cf2c79.webp","b43114":"art/41434cc5f9210bff.webp","b43115":"art/1746e8d9d4040713.webp","b43116":"art/a05be85deffc5545.webp","b43117":"art/b5711a458007a611.webp","b43118":"art/d9950beaed08ac79.webp","b43119":"art/1163cd0afb4e296f.webp"};const exchangePending={}
 function loadExchangeIcons(extra=false){
  if(location.protocol==="file:")return Promise.resolve()
@@ -621,7 +640,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
  status.setAttribute('role','status');zone.append(hint,pick,file,status,chips)
  const movie=el('input'),videoPick=button('导入录屏',()=>movie.click()),stop=button('停止识别',()=>{
    batch.cancel=true;run++;batch.pending=0;batch.tail=Promise.resolve()
-   batch.errors=['已停止，未完成的文件未加入。请核对已识别的部分。'];report()
+   batch.errors=['已停止，已识别的部分可继续核对。'];batch.partial?.();batch.partial=null;report()
   })
  movie.type='file';movie.accept='video/*';movie.hidden=stop.hidden=true
  movie.onchange=()=>{add(movie.files);movie.value=''}
@@ -655,8 +674,8 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   pick.textContent=b?'选择截图（可多选）':'选择对方的互助卡'
   note.replaceChildren()
   const steps=b?[
-   ['打开游戏背包','只统计沐雪季紫色和白色生物。切到「生物」分类，保留背包完整高度。多张截图尽量不要重叠。保留格子右下角的数量，没露全的格子会跳过。'],
-   ['录屏怎么拍','从顶部往下翻，每屏停留约 1 秒，前后留一行重叠。保持背包完整入镜，识别后请检查重复格和漏项。'],
+   ['打开游戏背包','只统计沐雪季紫色和白色生物。切到「生物」分类，保留背包完整高度。多张截图可以重叠。保留格子右下角的数量，没露全的格子会跳过。'],
+   ['录屏怎么拍','从其他分类开始也可以。慢慢往下翻，最好每屏停约 1 秒，前后留一行重叠。保持背包完整入镜，识别后请检查重复格和漏项。'],
    ['核对后再填入','三星和疑似焕彩先留在背包里。核对原图后，点「恢复」可把普通三星加入分享。']
   ]:[
    ['准备自己的记录','在「制作互助卡」里勾选想求助的生物，再到「我多的」填写多余数量。没填库存时，仍能看对方有哪些是你缺的。'],
@@ -672,29 +691,43 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   }
   box.scrollTop=0
  }
+ function createBagCore(all){
  const digitMasks=["000000000000000000001111110000000011111111000000111100111100000111000011100001110000001110001110000001110001110000001110001110000001110001110000001110001110000001110001110000001110001110000001110000110000011100000111000011100000111111111000000011111110000000000111100000000000000000000", "000000000000000000000111110000000111111110000000111111110000000011001110000100000001110000100000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000001110000000000000000000000000000000000", "000000111110000000011111111000000111111111100000000000011100000000000001100000000000001100000000000001100000000000011100000000000011000000000000111000000000001110000000000111100000000001110000000000011100000000000111111100000001111111111110000111111111110000000000000000000000000000000", "001111111100000001111111110000001000001111000000000000111000000000000111000000000000110000000000001100000000001111000000000001111100000000000001111000000000000111000000000000011000000000000111000011000001111000011111111111000001111111100000000000000000000000000000000000000000000000000", "000000000000000000000000111000000000001111000000000011111000000000111111000000000110111000000001100111000000011100111000000011000111000000110000111000001110000111000011110000111000011111111111110011111111111110000000000111000000000000111000000000000111000000000000000000000000000000000", "000000000000000000000000000000001111111111000001111111111000001110000000000001110000000000001110000000000001110000000000001111111100000001111111111000000100000111000000000000011100000000000011100000000000011100000000000011100001000000111000001111111111000001111111110000000000110000000", "000000000000000000000011111000000001111111000000011110000000000011000000000000111000000000000110000000000001110011110000001110111111000001111100111100001110000011100001110000011100001110000001100001110000011100000111000111100000111111111000000001111110000000000000000000000000000000000", "000000000000000001111111111100001111111111100000000000111100000000000111000000000000111000000000001111000000000001110000000000001110000000000011100000000000011100000000000111000000000000111000000000001111000000000001110000000000001110000000000011100000000000000000000000000000000000000", "000000000000000000000111000000000011111111000000111111111100000111000011100000111000011100000111000011100000111000011100000011111111000000001111110000000011111111000000111000011100001110000001110001110000001110001110000001110001111000011110000111111111100000011111111000000000011000000", "000000000000000000011111000000000111111110000001111001111000001110000111000011100000011000011100000011100011100000011100001110000111100001111111111100000111110011000000000000011000000000000111000000000000110000000000011110000000001111100000001111111000000000111000000000000000000000000"];
  const bitCount=new Uint8Array(32768)
  for(let i=1;i<bitCount.length;i++)bitCount[i]=bitCount[i>>1]+(i&1)
  const digitRows=digitMasks.map(mask=>Array.from({length:19},(_,v)=>parseInt(mask.slice(15*v,15*v+15).split('').reverse().join(''),2)))
- const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+ const canvas=(w,h)=>{if(typeof document==='undefined')return new OffscreenCanvas(w,h);const c=document.createElement('canvas');c.width=w;c.height=h;return c}
  const pixels=c=>c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data
  const tile=canvas(20,20),t=tile.getContext('2d',{willReadFrequently:true})
  function sample(src,x,y,w){
   t.clearRect(0,0,20,20);t.drawImage(src,x-w/2,y-w/2,w,w,0,0,20,20);return pixels(tile)
  }
+ const templateCache=new WeakMap()
  function rank(refs,src,x,y,widths){
-  const best=new Map()
+  let list=templateCache.get(refs)
+  if(!list){
+   list=refs.map(([name,a])=>{
+    const offsets=[]
+    for(let i=0;i<a.length;i+=4)if(a[i+3]>210)offsets.push(i)
+    return {name,a,offsets:Uint16Array.from(offsets)}
+   })
+   templateCache.set(refs,list)
+  }
+  const best=new Float64Array(list.length).fill(Infinity)
   for(const w of widths){
    const data=sample(src,x,y,w)
-   for(const [name,a] of refs){
-    let score=0,n=0
-    for(let i=0;i<a.length;i+=4)if(a[i+3]>210){
-     score+=Math.abs(data[i]-a[i])+Math.abs(data[i+1]-a[i+1])+Math.abs(data[i+2]-a[i+2]);n++
+   for(let n=0;n<list.length;n++){
+    const {offsets,a}=list[n]
+    let score=0
+    const limit=best[n]
+    for(let k=0;k<offsets.length&&score<limit;k++){
+     const i=offsets[k]
+     score+=Math.abs(data[i]-a[i])+Math.abs(data[i+1]-a[i+1])+Math.abs(data[i+2]-a[i+2])
     }
-    best.set(name,Math.min(best.get(name)??Infinity,score/(3*n)))
+    if(score<limit)best[n]=score
    }
   }
-  return [...best].sort((a,b)=>a[1]-b[1])
+  return list.map(({name,offsets},i)=>[name,best[i]/(3*offsets.length)]).sort((a,b)=>a[1]-b[1])
  }
  // At 1080p, the selected category has a dark circular rim centred 87 px from the right.
  function bagCategory(source){
@@ -715,12 +748,15 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   }
   return index
  }
- function findBag(im,refs,full=null){
-  const category=full?-1:bagCategory(im)
+ function findBag(im,refs,full=null,categoryChecked=false){
+  const category=full||categoryChecked?-1:bagCategory(im)
   if(!full&&category>=0&&category!==2)throw Error('请切到右侧【生物】分类后截图。')
-  const w=Math.round(1440*im.width/im.height)
+  let w=Math.round(1440*im.width/im.height)
   if(w<600||w>4000)throw Error('请导入未裁切的横屏背包截图。')
-  const c=canvas(w,1440);c.getContext('2d').drawImage(im,0,0,w,1440)
+  // 只读右侧背包，保留原有采样网格的相位。
+  const left=Math.max(0,w-882)
+  const c=canvas(w-left,1440);c.getContext('2d',{willReadFrequently:true}).drawImage(im,-left,0,w,1440)
+  w-=left
   const a=pixels(c),index=(x,y)=>4*(Math.round(y)*w+Math.round(x))
   const ring=Array.from({length:32},(_,i)=>[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)])
   const candidates=[]
@@ -806,7 +842,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   }
   return result
  }
-  function stars(pic){
+  function stars(pic,cell){
    const data=pixels(pic)
    // 星标沿左上圆弧排列，以亮色区域定位，避免把同种不同星级合并。
    let n=0
@@ -817,6 +853,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
      if(data[i]>237&&data[i+1]>229&&data[i+2]>162)light++
     }
     if(light>45)n++
+    if(cell&&x===47&&light>24)cell.thirdStar=true
    }
    return n
   }
@@ -833,9 +870,103 @@ function bagDigits(a,index,x,y,digit){
  const single=g<42&&g+12<e&&unit?unit:e<55&&one?one:0
  const amount=pair?10*ten+unit:single||1
  const digitErr=pair?Math.max(f,g):g<42&&g+12<e&&unit?g:e
- return {amount,digitErr,digitCount:pair?2:single?1:0}
+ // 单只的数量区域应为空白，单纯未匹配模板不算空白。
+ let blank=!pair&&!single
+ for(let v=28;blank&&v<=41;v++)for(let u=39;u<=49;u++){
+  const i=index(x+u,y+v)
+  if(a[i]<155||a[i+1]<145){blank=false;break}
+ }
+ return {amount,digitErr,digitCount:pair?2:single?1:0,blank}
 }
 
+// 每组代表一个物理格。先用同列、相邻格的滚动位移追踪，再处理回滚和重叠截图。
+// 一帧中的不同格永不合并。相同的满堆只按位置关联。
+function bagTracks(frames){
+ const tracks=[],byKey=new Map()
+ let previous=[]
+ for(const frame of frames){
+  const pairs=[],used=new Set()
+  for(const cell of frame)for(const old of previous){
+   if(old.cell.name===cell.name&&Math.abs(old.cell.x-cell.x)<48)
+    pairs.push({cell,old,dy:old.cell.y-cell.y})
+  }
+  const support=d=>new Set(pairs.filter(p=>Math.abs(p.dy-d)<20).map(p=>p.cell)).size
+  const shift=pairs.sort((a,b)=>support(b.dy)-support(a.dy)||Math.abs(a.dy)-Math.abs(b.dy))[0]?.dy
+  const moved=shift!=null&&support(shift)>=2
+  const current=[]
+  for(const cell of frame){
+   const key=cell.name+'/'+cell.star
+   const options=byKey.get(key)||[]
+   let track=moved&&pairs.find(p=>p.cell===cell&&Math.abs(p.dy-shift)<20&&!used.has(p.old.track))?.old.track
+   if(!track&&options.length===1&&cell.amount!==99&&!options[0].some(r=>r.amount===99)&&!used.has(options[0]))track=options[0]
+   if(!track){
+    track=[];tracks.push(track);options.push(track);byKey.set(key,options)
+   }
+   track.push(cell);used.add(track);current.push({cell,track})
+  }
+  previous=current
+ }
+ return tracks
+}
+function bagVote(track){
+ const votes=new Map()
+ for(const r of track)if(r.digitCount&&r.digitErr<=40){
+  const list=votes.get(r.amount)||[];list.push(r);votes.set(r.amount,list)
+ }
+ const [wins=[],second=[]]=[...votes.values()].sort((a,b)=>b.length-a.length)
+ const best=(wins.length?wins:track).slice().sort((a,b)=>Number(a.low)-Number(b.low)||Number(!a.star)-Number(!b.star)||a.digitErr-b.digitErr)[0]
+ const known=track.filter(r=>r.star)
+ const conflict=new Set(known.map(r=>r.star)).size>1||known.length<track.length&&known.length<3
+ const single=track.length>=3&&track.every(r=>!r.low&&r.blank&&r.star&&r.star<3&&!r.thirdStar)&&new Set(track.map(r=>Math.round(r.y/50))).size>=2
+ const unsure=second.length>0&&wins.length<3*second.length||track.some(r=>r.digitCount&&r.amount!==best.amount)&&wins.length<2
+ return {best,conflict,unsure,single,count:wins.length}
+}
+
+ return {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote}
+ }
+ const {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote}=createBagCore(all)
+ // 只在录屏时启动，浏览器不支持离屏画布时沿用同步路径。
+ function backgroundScan(refs){
+  let worker,link
+  function receive(){
+   let core,refs
+   self.onmessage=({data})=>{
+    if(data.refs){core=createBagCore(data.all);refs=data.refs;return}
+    try{
+     const rows=core.findBag(data,refs,null,true)
+     const copy=({pic,...rest})=>({...rest,rgba:core.pixels(pic)})
+     postMessage({rows:rows.map(copy),review:rows.review.map(copy),other:rows.other})
+    }catch(e){postMessage({error:e.message})}finally{data.close()}
+   }
+  }
+  function close(){worker?.terminate();worker=null;if(link)URL.revokeObjectURL(link);link=null}
+  if(window.OffscreenCanvas&&window.createImageBitmap&&window.Worker)try{
+   link=URL.createObjectURL(new Blob([createBagCore.toString(),'\n(',receive.toString(),')()'],{type:'text/javascript'}))
+   worker=new Worker(link)
+   worker.onerror=close
+   worker.postMessage({refs,all:all.map(({name})=>({name}))})
+  }catch{close()}
+  return {close,async read(frame){
+   if(worker)try{
+    const image=await createImageBitmap(frame)
+    const data=await new Promise((resolve,reject)=>{
+     const timeout=setTimeout(reject,8000)
+     worker.onmessage=e=>{clearTimeout(timeout);resolve(e.data)}
+     worker.onerror=()=>{clearTimeout(timeout);reject()}
+     worker.postMessage(image,[image])
+    })
+    if(data.error?.includes('未检测到背包格'))return null
+    if(data.error)throw Error(data.error)
+    const restore=({rgba,...r})=>{
+     r.pic=canvas(132,132);r.pic.getContext('2d').putImageData(new ImageData(rgba,132,132),0,0)
+     return r
+    }
+    const rows=data.rows.map(restore);rows.review=data.review.map(restore);rows.other=data.other
+    return rows
+   }catch{close()}
+   return findBag(frame,refs,null,true)
+  }}
+ }
  async function templates(b){
   if(!b)await Promise.all([loadExchangeIcons(),loadExchangeIcons(true)])
   return Promise.all(Object.entries(b?bagRefs:Object.fromEntries([...rows.filter(r=>map.winter.includes(r.id)),...homeGold].map(r=>[r.name,exchangeIcons[r.id]]))).map(async ([name,src])=>{
@@ -1063,17 +1194,31 @@ function bagDigits(a,index,x,y,digit){
   out.append(result);pane.classList.add('matched')
   box.scrollTop=0
  }
- function protectStack(r,low){
-  const reason=r.star===3?'三星待核对':!r.star?'星级不清':low?'低清待核对':(!r.digitCount||r.amount===1)?'数量待核对':r.amount===99?'满堆待核对':''
-  if(reason){r.skip=true;r.protected=true;r.time=(r.time?r.time+' · ':'')+reason}
+ function reconcile(images){
+  const frames=images.flatMap(item=>item.frames||[item.rows.filter(r=>!r.manual)])
+  for(const group of bagTracks(frames)){
+   const vote=bagVote(group),{conflict,unsure,count,single}=vote
+   const best=group.find(r=>r.touched&&!r.skip)||group.find(r=>r.touched&&!r.duplicate)||vote.best
+   const rare=group.some(r=>r.thirdStar||r.star===3)
+   for(const r of group){
+    if(r.touched)continue
+    const duplicate=r!==best
+    const reason=conflict?'星级冲突':rare?'疑似三星 · 核对焕彩':!r.star?'星级不清':r.low?'低清待核对':unsure?'读数冲突':single?'':!r.digitCount||r.amount===1||r.digitErr>40?'数量待核对':r.amount===99?'满堆待核对':''
+    r.needsNumber=r.low||unsure||!r.digitCount||r.amount===1||r.digitErr>40
+    r.rare=rare||conflict;r.single=single;r.duplicate=duplicate;r.protected=!!reason
+    r.skip=duplicate||!!reason
+    r.time=[r.source,duplicate?'疑似重复':'',reason||(!duplicate&&single?'多帧空白 · 1 只':!duplicate&&count>1?count+' 次一致':'')].filter(Boolean).join(' · ')
+   }
+  }
  }
  function renderBag(){
+  reconcile(batch.images)
   const result=batch.images.flatMap(item=>item.rows)
   out.replaceChildren();chips.replaceChildren()
   note.hidden=!!result.length
   title.textContent=result.length?'背包识图 · 2 / 2  核对分享数量':'背包识图 · 1 / 2  选择截图'
   pick.textContent=result.length?'继续添加截图':'选择截图（可多选）'
-  for(const item of batch.images)chips.append(button((item.video?'录屏 ':'图 ')+item.id+' · '+item.rows.filter(r=>!r.skip).length+' 格 ×',()=>{
+  for(const item of batch.images)chips.append(button((item.video?'录屏 ':'图 ')+item.id+' · '+item.rows.length+' 格 ×',()=>{
    batch.images=batch.images.filter(v=>v!==item)
    for(const r of item.rows)batch.custom.delete(r.name)
    renderBag();report()
@@ -1090,7 +1235,9 @@ function bagDigits(a,index,x,y,digit){
    const details=el('details'),grid=el('div')
    details.append(el('summary','查看未确认的格子，手动补录（'+review.length+'）'),grid)
    grid.style.cssText='display:flex;gap:8px;flex-wrap:wrap'
-   for(const {r,item} of review){
+   details.ontoggle=()=>{
+    if(!details.open||grid.childElementCount)return
+    for(const {r,item} of review){
     const wrap=el('div'),select=el('select')
     wrap.style.cssText='display:grid;width:135px;gap:3px'
     r.pic.style.width='78px'
@@ -1100,28 +1247,43 @@ function bagDigits(a,index,x,y,digit){
     const add=button('补入本次',()=>{
      if(!select.value){select.focus();return}n.required=true;if(!n.reportValidity())return
      item.rows.review=item.rows.review.filter(x=>x!==r)
-     item.rows.push({...r,id:item.id,name:select.value,amount:+n.value})
+     item.rows.push({...r,touched:true,manual:true,id:item.id,name:select.value,amount:+n.value})
      batch.custom.delete(select.value);renderBag();report()
     })
     wrap.append(r.pic,el('small',r.time||'图 '+item.id),select,n,add);grid.append(wrap)
+   }
    }
    out.append(details)
   }
   if(!result.length)return
   const grouped=new Map()
   for(const r of result){if(!grouped.has(r.name))grouped.set(r.name,[]);grouped.get(r.name).push(r)}
-  out.append(el('p','三星、满堆、低清和读不清的格子已暂留。核对后点恢复，未读到数字的格子请填写实际数量。'))
+  const previous=name=>qty[all.find(a=>a.name===name)?.id]||0
+  const priorOnly=(name,parts)=>previous(name)>0&&parts.every(r=>r.skip&&!r.touched)
+  const pending=([name,parts])=>priorOnly(name,parts)||parts.some(r=>r.skip&&!r.touched&&!r.duplicate&&!r.rare)
+  const ordered=[...grouped].sort((a,b)=>Number(pending(b))-Number(pending(a)))
+  const summary=el('strong',undefined,'xcount')
+  const refreshSummary=()=>summary.textContent='共 '+grouped.size+' 种 · 待核对 '+ordered.filter(pending).length+' 种 · 已折叠 '+result.filter(r=>r.duplicate&&r.skip).length+' 格'
+  refreshSummary()
+  out.append(summary,el('p','只合计已选格。三星、疑似焕彩和满堆先保留。点图放大，核对后可恢复。'))
+  const compact=el('details',undefined,'xknown')
+  compact.append(el('summary','查看其余生物与保护项'))
   const fields=[]
 
-  for(const [name,parts] of grouped){
+  for(const [name,parts] of ordered){
    const group=el('div',undefined,'xgroup'),strip=el('div'),label=el('label'),title=el('span'),input=el('input')
-   input.type='number';input.min=0;input.max=999
+   input.type='number';input.min=0;input.max=999;input.inputMode='numeric'
+   const old=el('label',undefined,'xprior'),keepOld=el('input')
+   keepOld.type='checkbox';old.append(keepOld,'沿用上次可给 '+previous(name)+' 只')
+   const stale=el('div',undefined,'xstale')
+   stale.append('本次全部暂留，确认后将清除旧可给量。',old)
    const over=el('small','超过识别总数，请确认实际数量。');over.className='xuncertain';over.hidden=true
-   const field={name,input,parts,refresh(){
+   const field={name,input,parts,keepOld,refresh(){
+    stale.hidden=!priorOnly(name,parts);refreshSummary()
     const active=parts.filter(p=>!p.skip)
     over.hidden=true
     const sum=active.reduce((n,p)=>n+p.amount,0)
-    title.textContent=name+' '+sum+' 只'+(sum?'，可给':'，已排除')
+    title.textContent=name+(sum?' '+sum+' 只，可给':parts.some(r=>r.protected&&!r.touched)?' · 已暂留':' · 已排除')
     input.dataset.total=sum;input.disabled=!sum;input.value=sum?(batch.custom.get(name)??Math.max(0,sum-batch.keep)):0
    }}
    input.oninput=()=>{batch.custom.set(name,input.value);over.hidden=+input.value<=+input.dataset.total}
@@ -1130,12 +1292,19 @@ function bagDigits(a,index,x,y,digit){
    for(const r of parts){
     const pic=r.pic,slot=el('div',undefined,'xslot')
     slot.classList.toggle('skipped',!!r.skip)
+    pic.tabIndex=0;pic.setAttribute('role','button');pic.setAttribute('aria-label','放大'+name+'原图')
+    pic.onclick=()=>pic.classList.toggle('zoom')
+    pic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic.click()}}
+    const value=el('input');value.type='number';value.inputMode='numeric';value.min=1;value.max=99;value.required=true
+    value.value=r.typed||'';value.oninput=()=>{r.typed=value.value}
+    value.placeholder='数量';value.setAttribute('aria-label',name+'这一格实际数量')
+    value.hidden=!(r.skip&&r.needsNumber&&!r.single)
     const toggle=button('×',()=>{
-     if(r.skip&&r.protected&&(!r.digitCount||r.amount===1||r.time.includes('低清'))){
-      const n=prompt('请对照原图填写'+name+'这一格的数量（1～99）','')
-      if(!n||!/^[1-9]\d?$/.test(n))return
-      r.amount=Number(n)
-     }
+     if(r.skip&&!value.hidden&&!value.reportValidity())return
+     if(r.skip&&r.rare&&!confirm('请核对'+name+'的星级和焕彩标记。确定愿意分享这一格吗？'))return
+     if(r.skip&&r.duplicate&&!confirm('这可能是重复拍到的同一格。确定要额外计入吗？'))return
+     if(r.skip&&!value.hidden){r.amount=Number(value.value);r.typed='';r.needsNumber=false;r.time=r.source+' · 手填 '+r.amount+' 只';slot.querySelector('small').textContent=r.time}
+     value.hidden=true
      r.touched=true
      r.skip=!r.skip;slot.classList.toggle('skipped',r.skip)
      toggle.textContent=r.skip?'恢复':'×'
@@ -1143,9 +1312,14 @@ function bagDigits(a,index,x,y,digit){
      batch.custom.delete(name);field.refresh()
     })
     toggle.textContent=r.skip?'恢复':'×';toggle.setAttribute('aria-label',(r.skip?'恢复':'排除')+name+'这格')
-    slot.append(pic,toggle,el("small",r.time||"图 "+r.id));(dup.includes(r)?folded:strip).append(slot)
+    slot.append(pic,toggle,el("small",r.time||"图 "+r.id),value);(dup.includes(r)?folded:strip).append(slot)
    }
-   label.append(title,input);group.append(strip,label,over);if(dup.length)group.append(folded);out.append(group);field.refresh();fields.push(field)
+   label.append(title,input);group.append(label,stale,strip,over);if(dup.length)group.append(folded)
+   ;(pending([name,parts])?out:compact).append(group);field.refresh();fields.push(field)
+  }
+  if(compact.childElementCount>1){
+   compact.open=ordered.every(entry=>!pending(entry))
+   compact.firstChild.textContent+='（'+(compact.childElementCount-1)+' 种）';out.append(compact)
   }
   const modes=[]
   for(const [title,count] of [['每种留一只',1],['全部可给',0]]){
@@ -1155,11 +1329,20 @@ function bagDigits(a,index,x,y,digit){
    },batch.keep===count?'primary':'')
    modes.push(btn);out.append(btn)
   }
-  out.append(el('p','只合计选中的格子。整种自动暂留会保留旧可给量，请在制卡前核对。手动全部排除会清除该种可给量。'),button(box.dataset.fromBag?'确认数量，去制卡':'确认填入互助卡',()=>{
+  const footer=el('div',undefined,'xcommit');out.append(footer)
+  footer.append(button(box.dataset.fromBag?'确认数量，去制卡':'确认填入互助卡',()=>{
    if(batch.pending)return
-   if(fields.some(f=>!f.input.value||!f.input.reportValidity()))return
+   const unconfirmed=result.find(r=>r.skip&&r.typed)
+   if(unconfirmed){alert('已填写'+unconfirmed.name+'的数量，请点该格的「恢复」加入合计，或清空填写的数量。');return}
+   for(const f of fields)if(!f.input.disabled&&(!f.input.value||!f.input.checkValidity())){
+    compact.open=true;f.input.required=true;f.input.focus();f.input.reportValidity();return
+   }
    if(fields.some(f=>+f.input.value>+f.input.dataset.total)&&!confirm('填写的数量超过识别总数，确认已核对并继续吗？'))return
-   stock.apply(batch.keep,fields.filter(f=>f.parts.some(r=>!r.skip||r.touched)))
+   const clear=fields.filter(f=>priorOnly(f.name,f.parts)&&!f.keepOld.checked)
+   if(clear.length&&!confirm('本次未确认以下生物，将清除上次可给量：'+clear.map(f=>f.name+' '+previous(f.name)+' 只').join('、')+'。可在「我的存档」恢复。继续吗？'))return
+   const updates=fields.filter(f=>clear.includes(f)||f.parts.some(r=>!r.skip||r.touched))
+   const unchanged=fields.filter(f=>priorOnly(f.name,f.parts)&&f.keepOld.checked).map(f=>f.name)
+   if(!stock.apply(batch.keep,updates,unchanged)){alert('未能保存，请检查浏览器空间后重试。');return}
    if(box.dataset.fromBag){box.close('stored');return}
    closeScan()
   },'primary'))
@@ -1167,7 +1350,7 @@ function bagDigits(a,index,x,y,digit){
  function report(){stop.hidden=!bag||!batch.pending;
   status.textContent=(batch.pending?'识别中，剩余 '+batch.pending+' 个文件':bag?'已添加 '+batch.images.length+' 张，点图号可移除。':'')+batch.errors.join(' ')
   if(!bag&&!batch.pending&&!batch.errors.length&&out.children.length)status.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'已识别，可重新选择另一张卡。':'已识别，继续粘贴或拖入可换一张。'
-  if(bag)for(const button of out.querySelectorAll('button.primary,details button'))button.disabled=!!batch.pending
+  if(bag){out.inert=!!batch.pending;for(const button of out.querySelectorAll('button.primary,details button'))button.disabled=!!batch.pending}
  }
  async function scanVideo(url,state,id,file){
   // Same size is only a prefilter. Compare in chunks before discarding a recording.
@@ -1203,70 +1386,59 @@ function bagDigits(a,index,x,y,digit){
    for(let i=0;i<a.length;i+=4)sum+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])
    return sum*4/(3*a.length)
   }
-  const counted=new Set(state.images.flatMap(item=>item.rows.filter(r=>!r.skip).map(r=>[r.name,r.star??stars(r.pic),r.amount].join("/")))),seen=[],rows=[];rows.review=[];rows.other=0;let previous=[]
-  let last=null,scanned=0,repeats=0
+  const seen=[],rows=[],frames=[];rows.review=[];rows.other=0
+  let last=null,scanned=0,quiet=0,reader
   try{
    await wait('loadeddata',()=>{v.src=url;v.load()})
    if(!isFinite(v.duration)||v.duration<=0)throw Error('无法读取视频长度，请换一段录屏。')
    const refs=await (state.refs??=templates(true))
    const h=Math.min(1440,v.videoHeight),w=Math.round(v.videoWidth*h/v.videoHeight)
-   if(w/h<.42||w/h>2.77)throw Error('请保留背包完整高度，使用原始比例的录屏。')
-   const frame=canvas(w,h),ctx=frame.getContext('2d')
+   if(w/h<1.1||w/h>2.77)throw Error('请保留背包完整高度，使用原始比例的录屏。')
+   reader=backgroundScan(refs)
+   const frame=canvas(882,1440),ctx=frame.getContext('2d',{willReadFrequently:true})
    const span=Math.min(w,h*.57)
-   for(let step=0;step<Math.ceil(v.duration*3)&&active();step++){
-    const time=step/3
-    if(step)await wait('seeked',()=>{v.currentTime=time})
+   const collect=partial=>{
+    if(!scanned)return
+    const number=++state.serial
+    for(const r of rows)r.id=number
+    state.images.push({id:number,video:true,file:partial?null:file,rows,frames,summary:(v.videoHeight<1080?'低清录屏，数量暂不计入，请对照原图。':'')+'录屏 '+number+(partial?'（已停止）':'')+' 识别了 '+scanned+' 个画面。快速滑过的地方可能漏格，可继续补图。'})
+    renderBag()
+   }
+   if(!active())return
+   state.partial=()=>collect(true)
+   let stride=.5
+   for(let time=0;time<v.duration&&active();time+=stride){
+    if(time)await wait('seeked',()=>{v.currentTime=time})
     if(!active())break
-    ctx.drawImage(v,0,0,w,h)
-    sc.drawImage(frame,w-span,h*.1,span,h*.78,0,0,96,128)
-    const sample=pixels(small),stable=diff(sample,last)<8
+    status.textContent='录屏识别中 '+Math.floor(100*time/v.duration)+'% · 已分析 '+scanned+' 个画面'
+    const cat=bagCategory(v)
+    if(cat>=0&&cat!==2){stride=.8;last=null;continue}
+    sc.drawImage(v,v.videoWidth-span*v.videoHeight/h,v.videoHeight*.1,span*v.videoHeight/h,v.videoHeight*.78,0,0,96,128)
+    const sample=pixels(small),change=diff(sample,last)
     last=sample
-    status.textContent='录屏识别中 '+Math.floor(100*time/v.duration)+'% · 已找到 '+rows.length+' 格'
-    if(!stable&&v.duration>.34)continue
-    const cat=bagCategory(frame);if(cat>=0&&cat!==2)continue
+    quiet=change<4?quiet+1:0
+    stride=quiet>=1?.9:.5
     if(seen.some(a=>diff(a,sample)<6))continue
     seen.push(sample);if(seen.length>48)seen.shift()
+    ctx.drawImage(v,882-Math.round(1440*w/h),0,Math.round(1440*w/h),1440)
     let found
-    try{found=findBag(frame,refs)}catch(e){if(e.message.includes('未检测到背包格'))continue;throw e}
+    try{found=await reader.read(frame);if(!found||!active())continue}catch(e){if(e.message.includes('未检测到背包格'))continue;throw e}
     scanned++
     rows.other+=found.other
     for(const cell of found.review){
      cell.time=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
      rows.review.push(cell)
     }
-    // 仅按相邻画面同列且滚动位移一致的物品格判重。保留原格供恢复。
-    const pairs=[]
     for(const r of found){
-     r.star=stars(r.pic)
-     r.time=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
-     for(const old of previous)if(r.name===old.name&&Math.abs(r.x-old.x)<50&&r.star===old.star&&r.amount===old.amount)
-      pairs.push({r,old,dy:old.y-r.y})
+     r.star=stars(r.pic,r);r.low=v.videoHeight<1080
+     r.source=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
     }
-    const offsets=pairs.map(p=>p.dy)
-    const support=d=>offsets.filter(v=>Math.abs(d-v)<22).length
-    const shift=offsets.sort((a,b)=>support(b)-support(a)||Math.abs(b)-Math.abs(a))[0]
-    const used=new Set()
-    for(const pair of pairs){
-     if(Math.abs(pair.dy-shift)>22||used.has(pair.old)||pair.r.skip)continue
-     if(support(shift)<2&&Math.abs(shift)<450)continue
-     pair.r.skip=true;pair.r.time+=' · 疑似重复';used.add(pair.old);repeats++
-    }
-    for(const r of found)protectStack(r,v.videoHeight<1080)
-    // A non-full same-star stack can reappear long after the last decoded frame.
-    for(const r of found){
-     const key=[r.name,r.star,r.amount].join('/')
-     if(!r.skip&&r.amount<99&&counted.has(key)){r.skip=true;r.time+=' · 疑似重复';repeats++}
-     if(!r.skip)counted.add(key)
-    }
-    rows.push(...found);previous=found
+    frames.push(found);rows.push(...found)
    }
    if(!active()){if(id===run)state.errors.push('已停止，本次录屏未加入。');return}
    if(!scanned)throw Error('没有找到停稳的背包画面，请每屏停留约 1 秒，或改用截图。')
-   const number=++state.serial
-   for(const r of rows)r.id=number
-   state.images.push({id:number,video:true,file,rows,summary:(v.videoHeight<1080?'录屏清晰度较低，数量可能误读成 1，请对照原图核对。':'')+'录屏 '+number+' 识别了 '+scanned+' 个画面，暂不计入 '+repeats+' 个疑似重复格，可逐格恢复。请按时间核对。'})
-   renderBag()
-  }finally{v.removeAttribute('src');v.load()}
+   collect(false)
+  }finally{if(id===run)state.partial=null;reader?.close();v.removeAttribute('src');v.load()}
  }
 
  function add(files){
@@ -1295,12 +1467,9 @@ function bagDigits(a,index,x,y,digit){
      const key=thumb.toDataURL()
      if(state.images.some(v=>v.key===key)){state.errors.push('已跳过重复截图。');return}
      const rows=findBag(im,refs),number=++state.serial
-     const prior=state.images.flatMap(item=>item.rows.filter(r=>!r.skip))
      for(const r of rows){
-      r.id=number;r.star=stars(r.pic)
-      if(r.amount<99&&prior.some(o=>o.name===r.name&&o.star===r.star&&o.amount===r.amount)){r.skip=true;r.time="疑似重复"}
+      r.id=number;r.star=stars(r.pic,r);r.low=im.height<1080;r.source='图 '+number
      }
-     for(const r of rows)protectStack(r,im.height<1080)
      state.images.push({id:number,rows,key});renderBag()
     }catch(e){state.errors.push(e.name==='EncodingError'?'无法解码图片，请保存为 PNG 或 JPG 后重试。':e.message)}
     finally{URL.revokeObjectURL(url);if(id===run){state.pending--;report()}}
@@ -1474,14 +1643,16 @@ function exchange(direct=false){
  search.oninput=direct?filterBoth:filterStock
  search.placeholder='搜索名称，手动添加'
  function persistStock(review=false){
+  let ok=true
   try{
    const patch={[key]:qty,[key+'.stock']:{keep:stock.keep,totals}}
    if(review){mxApply(direct?'直接选择识别前':'背包识别前',patch);warning.textContent='已保存，可在「我的存档」历史记录中恢复。'}
    else WX.change(patch)
-  }catch{warning.textContent='浏览器无法保存库存，本次仍可生成图片。'}
-  sync();draw();filterBoth()
+  }catch{ok=false;warning.textContent='浏览器无法保存库存，本次仍可生成图片。'}
+  sync();draw();filterBoth();return ok
  }
- function apply(keep,fields=[]){
+ function apply(keep,fields=[],unchanged=[]){
+  const before={keep:stock.keep,qty:{...qty},totals:{...totals}}
   stock.keep=keep
   search.value=''
   for(const f of fields){
@@ -1492,7 +1663,7 @@ function exchange(direct=false){
    else delete qty[id]
   }
   all.forEach(({id},i)=>{
-   if(totals[id]){
+   if(totals[id]&&!unchanged.includes(all[i].name)){
     const n=totals[id]-keep
     if(n)qty[id]=n
     else delete qty[id]
@@ -1501,7 +1672,16 @@ function exchange(direct=false){
    row.querySelector('input').value=qty[id]||''
    row.querySelector('.xclear').hidden=!qty[id]
   })
-  persistStock(fields.length>0)
+  if(persistStock(fields.length>0))return true
+  stock.keep=before.keep
+  for(const data of [qty,totals])for(const k of Object.keys(data))delete data[k]
+  Object.assign(qty,before.qty);Object.assign(totals,before.totals)
+  all.forEach(({id},i)=>{
+   const row=bottom.children[i]
+   row.querySelector('input').value=qty[id]||''
+   row.querySelector('.xclear').hidden=!qty[id]
+  })
+  sync();draw();filterBoth();return false
  }
  function switchTo(g){
   const gold=g==='gold'
@@ -1813,15 +1993,18 @@ finishMx.onclick=()=>{
  },{once:true})
 }
 direct.onclick=()=>{xentry.dataset.mode='direct';try{xentry.click()}finally{delete xentry.dataset.mode}}
-window.addEventListener('storage',refreshCount)
+window.addEventListener('storage',()=>{refreshCount();renderHome()})
+window.addEventListener('pageshow',e=>{if(e.persisted)renderHome()})
 function renderHome(){
  const mode=localStorage.getItem(scopeKey),ids=WX.ids(),inventory=stock()
  const winter=[...allowed].filter(id=>ids.has(id)).length
  const extras=[...allowed].filter(id=>inventory?.[id]>0).length
  const ready=ids.size>0||extras>0||mode==='winter'||mode==='full'
  if(entryDesk.open)return
- document.getElementById('tripNote').textContent=winter===48?'沐雪季 48 种已集齐，查看我的图鉴':winter?'还差 '+(48-winter)+' 种，查看补图路线':'对照沐雪季图鉴，看看下一站去哪'
- document.getElementById('islandTrip').href=winter&&winter<48?'index.html#islands':'index.html'
+ const trip=document.getElementById('islandTrip'),left=48-winter,gold=left>0&&trip.onlyGold(ids)
+ document.getElementById('tripTitle').textContent=!left?'沐雪季 48 种，集齐啦！':gold?'只差 '+left+' 种金色就集齐了！':winter?'还差 '+left+' 种就集齐了！':'一枚星锚，去哪补得多？'
+ document.getElementById('tripNote').textContent=!left?'回顾我的图鉴，看看还有哪些挂画没拿':gold?'下一枚星锚去哪追金？查看我的路线':left===1?'最后一种去哪找？查看我的星锚路线':winter?'下一枚星锚去哪用？看看哪些能顺路补齐':'点亮沐雪季图鉴，帮你挑出顺路能补的生物'
+ trip.href=winter&&left?'index.html#islands':'index.html'
  backMx.hidden=!ready;setup.hidden=ready;readyArea.hidden=!ready
  readyArea.querySelector('p').textContent='沐雪季已收集 '+winter+' / 48　·　多余 '+extras+' 种'
  statusLine.textContent=mode==='full'?'万象收藏已点亮 '+ids.size+' 种 · 可上岛抓金':winter?'未点亮的紫白生物会列为求助，请核对。':'尚未点亮沐雪季生物，制卡前请核对求助清单。'
