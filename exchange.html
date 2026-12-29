@@ -218,7 +218,12 @@ main{padding-top:0}#hint{text-shadow:0 1px 4px #052641,0 1px 2px #052641}
 #mxNav [aria-current],#mxNav a:hover{background:#285e85;color:white}
 #mxNav img,#mxNav svg{width:26px;height:26px;object-fit:contain}
 #mxNav a:focus-visible{outline:3px solid #ea9924}
-#identity{margin:20px auto 0}#identity a{background:none;color:#ffe69d;padding:4px;font-size:20px;letter-spacing:1px;text-shadow:0 2px 2px #643b1f}
+#identity{margin:20px auto 0;gap:6px}#identity>a{margin-right:auto;white-space:nowrap}
+main #identity>button:is(#mine,[data-vault]){appearance:none;background:#d9edf8;color:#194965;border:0;box-shadow:none;font:700 clamp(13px,2vw,15px)/1.3 sans-serif;padding:7px clamp(7px,2vw,14px);border-radius:22px;margin:0;white-space:nowrap;min-height:38px}
+@media(max-width:400px){main #identity>a{font-size:15px;letter-spacing:0}main #identity>button{padding:7px;font-size:13px}}
+#islandTrip{display:flex;align-items:center;text-align:left;gap:10px;box-sizing:border-box;width:min(100%,480px);margin:18px auto 0;padding:11px 15px;border-radius:18px;background:linear-gradient(110deg,#fff9da,#daf4ff 42%,#c9e9ff);color:#184565;text-decoration:none;text-shadow:none;border:1px solid #fff9;box-shadow:0 3px 0 #18395e55;font:bold 17px/1.4 sans-serif}
+#islandTrip img{width:40px;height:40px}#islandTrip small{display:block;font:normal 13px/1.5 sans-serif;color:#31546c}#islandTrip:after{content:'›';margin-left:auto;font-size:25px}
+#identity a{background:none;color:#ffe69d;padding:4px;font-size:20px;letter-spacing:1px;text-shadow:0 2px 2px #643b1f}
 @media(max-width:780px){#mxNav{grid-template-columns:repeat(3,1fr);padding:4px;gap:2px}#mxNav>*{height:39px;font-size:clamp(12px,3.6vw,16px);gap:3px}#mxNav img,#mxNav svg{width:20px;height:20px}#identity{margin-top:10px}#identity button{font-size:14px;padding:8px 13px}main h1{margin-top:2svh}}
 @media(max-height:740px){main h1{margin-top:8px}}
 </style>
@@ -461,7 +466,7 @@ window.openWinterReader=()=>{reset();dialog.showModal();dialog.scrollTop=0}
 </dialog>
 <div id="readyArea" hidden><p>已读取本机记录</p>
 <div class="actions"><button id="make">制作互助卡<small>勾选需求 · 填写多余数量</small></button><button id="match">识图匹配<small>收到别人的卡？看看能换什么</small></button></div>
-<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更新收藏记录　›</button><small style="display:block;margin:6px auto;text-shadow:0 1px 4px #082851">沐雪季勾选 · 万象收藏截图或录屏导入</small></div><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
+<p style="margin:20px auto 10px;font-size:15px" id="statusLine"></p><button id="editRange">更新收藏记录　›</button><small style="display:block;margin:6px auto;text-shadow:0 1px 4px #082851">沐雪季勾选 · 万象收藏截图或录屏导入</small></div><a id="islandTrip" href="index.html"><img src="1.webp" alt=""><span>星锚去哪用？<small id="tripNote">对照沐雪季图鉴，看看下一站去哪</small></span></a><p style="width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 12px;background:#052641cf;border-radius:16px;margin:9px auto 0;color:#ecfaff;font-size:clamp(13px,1.3vw,16px);text-shadow:0 1px 4px #002846;line-height:1.7"><strong style="color:#ffdf8c">我们的承诺</strong>　图鉴和库存只存于当前浏览器，<span style="display:inline-block">截图和录屏仅在本机识别，不上传。</span></p></main>
 
 
 <dialog id="profile"><div class="hubBar"><b>我的万象</b><button onclick="this.closest('dialog').close()">关闭</button></div>
@@ -1365,6 +1370,10 @@ function exchange(direct=false){
  qq.append(el('span','小乐园 · 745822909'))
  pair.append(link,qq)
  partner.append(pair,el('small','保存原图后去大厅上传，填星空码或游戏 UID。匹配后可在群里联系。只有你主动提交的图片和联系方式会在大厅公开，发布前请核对。'))
+ const trip=el('a','还有没换到的生物？看看星锚去哪用 ›')
+ trip.href=document.getElementById('islandTrip')?.getAttribute('href')||'index.html'
+ trip.target='_blank';trip.rel='noopener';trip.style.cssText='display:block;padding:10px 0 2px;color:#144872;font-weight:bold'
+ if(document.getElementById('islandTrip'))partner.append(trip)
  modal.append(actions,partner,caption,preview)
  box.append(modal)
  function showImage(reply){
@@ -1811,6 +1820,8 @@ function renderHome(){
  const extras=[...allowed].filter(id=>inventory?.[id]>0).length
  const ready=ids.size>0||extras>0||mode==='winter'||mode==='full'
  if(entryDesk.open)return
+ document.getElementById('tripNote').textContent=winter===48?'沐雪季 48 种已集齐，查看我的图鉴':winter?'还差 '+(48-winter)+' 种，查看补图路线':'对照沐雪季图鉴，看看下一站去哪'
+ document.getElementById('islandTrip').href=winter&&winter<48?'index.html#islands':'index.html'
  backMx.hidden=!ready;setup.hidden=ready;readyArea.hidden=!ready
  readyArea.querySelector('p').textContent='沐雪季已收集 '+winter+' / 48　·　多余 '+extras+' 种'
  statusLine.textContent=mode==='full'?'万象收藏已点亮 '+ids.size+' 种 · 可上岛抓金':winter?'未点亮的紫白生物会列为求助，请核对。':'尚未点亮沐雪季生物，制卡前请核对求助清单。'

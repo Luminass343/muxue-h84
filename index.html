@@ -371,7 +371,7 @@ input,textarea,[contenteditable=true]{caret-color:auto!important;user-select:tex
 <div class="binding"><div id="pan"><div id="book"><div id="fish"><button data-page="0">河鱼</button><button data-page="2">海鱼</button></div><div id="pieces"></div></div></div>
 </div></div><div class="line control"><span id="tip" role="status">点灰色剪影，标记为已收集。点彩色生物，改回待补。</span><button id="reveal">显示名称</button><button id="fill">本页全部标为已收集</button><button id="undo" disabled>撤销</button></div></section><button id="xentry"><b>✦ 万象互助</b><span></span><small>和其他玩家互补，省星锚，更快集齐图鉴</small><strong>制卡 ›</strong></button><section class="hero"><div class="intro"><h2>收集奖励</h2><div id="deadline">限定称号「风雪无阻的探索者」<br>国服截止 2027 年 2 月 22 日 05:59</div></div>
 <div class="track"><div><b id="count"></b> <span id="saved"></span></div><progress value="0" max="48"></progress><div id="reward"></div></div></section>
-<div class="layout"><div class="rail"><aside><div class="line"><h2>下一站去哪</h2><button id="map">看星图</button></div>
+<div class="layout"><div class="rail"><aside id="islands"><div class="line"><h2>下一站去哪</h2><button id="map">看星图</button></div>
 
 <div class="when">全天可补 · 不限白天或夜晚</div><details id="skipIslands">
 <summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/></g></svg>排除星屿<span id="skipCount"></span></summary>
@@ -1517,6 +1517,10 @@ function exchange(direct=false){
  qq.append(el('span','小乐园 · 745822909'))
  pair.append(link,qq)
  partner.append(pair,el('small','保存原图后去大厅上传，填星空码或游戏 UID。匹配后可在群里联系。只有你主动提交的图片和联系方式会在大厅公开，发布前请核对。'))
+ const trip=el('a','还有没换到的生物？看看星锚去哪用 ›')
+ trip.href=document.getElementById('islandTrip')?.getAttribute('href')||'index.html'
+ trip.target='_blank';trip.rel='noopener';trip.style.cssText='display:block;padding:10px 0 2px;color:#144872;font-weight:bold'
+ if(document.getElementById('islandTrip'))partner.append(trip)
  modal.append(actions,partner,caption,preview)
  box.append(modal)
  function showImage(reply){
