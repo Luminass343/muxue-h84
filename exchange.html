@@ -61,6 +61,71 @@ window.mxInputFiles=function({dialog,parent,open,receive,status,busy,imagesOnly=
  })
  return accept
 }
+
+// 浏览器直接播放优先。仅在读不到视频轨时加载本地 MP4 解析器。
+window.mxOpenVideo=async function(file,media,load,active,status){
+ const message='这段录屏暂时读不了。请从相册选游戏截图，或导出兼容格式（H.264）再试。'
+ try{
+  await load()
+  if(media.videoWidth&&media.videoHeight&&Number.isFinite(media.duration)&&media.duration>0)return media
+ }catch{}
+ media.removeAttribute('src');media.load()
+ if(!active())throw Error('已停止')
+ status.textContent='正在尝试兼容模式，录屏只在本机处理…'
+ let worker
+ try{worker=new Worker('video-v1/read.js')}catch{throw Error(message)}
+ let timer,watch,pending,closed=false
+ function dispose(){
+  if(closed)return
+  closed=true;clearTimeout(timer);clearInterval(watch);worker.terminate()
+  pending?.reject(Error('已停止'));pending=null
+ }
+ function request(data){
+  if(closed||!active())return Promise.reject(Error('已停止'))
+  return new Promise((resolve,reject)=>{
+   pending={resolve,reject}
+   timer=setTimeout(()=>reject(Error(message)),30000)
+   worker.postMessage(data)
+  }).finally(()=>{clearTimeout(timer);pending=null})
+ }
+ watch=setInterval(()=>{if(!active())dispose()},150)
+ worker.onerror=()=>pending?.reject(Error(message))
+ worker.onmessage=({data})=>{
+  if(!active()){data.frame?.close();dispose();return}
+  if(data.state==='software'||data.state==='webcodecs'){
+   status.textContent=data.state==='software'?'正在本机解码苹果录屏，首次使用需加载兼容组件…':'正在尝试设备的视频解码器…'
+  }else if(data.state==='error')pending?.reject(Error(message))
+  else pending?.resolve(data)
+ }
+ try{
+  const {width,height,rotation,duration}=await request({file})
+  const c=document.createElement('canvas'),swap=Math.abs(rotation)===1
+  c.videoWidth=c.width=swap?height:width;c.videoHeight=c.height=swap?width:height;c.duration=duration
+  const ctx=c.getContext('2d',{willReadFrequently:true})
+  const tmp=document.createElement('canvas')
+  c.dispose=dispose
+  let last=-1
+  c.seekFrame=async time=>{
+   if(time<=last)return
+   const {pixels,frame,w,h}=await request({time})
+   try{
+    if(!active())throw Error('已停止')
+    if(pixels&&!rotation&&w===width&&h===height)ctx.putImageData(new ImageData(pixels,w,h),0,0)
+    else{
+     if(pixels){
+      tmp.width=w;tmp.height=h
+      tmp.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0)
+     }
+     ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/2)
+     ctx.drawImage(frame||tmp,-width/2,-height/2,width,height);ctx.restore()
+    }
+    last=time
+   }finally{frame?.close()}
+  }
+  await c.seekFrame(0)
+  return c
+ }catch(e){dispose();throw e}
+}
 </script>
 <style>#exchange{width:min(1100px,96vw);max-width:96vw;background:#eff7fb;color:#23465b;padding:12px;box-sizing:border-box}
 #exchange [hidden]{display:none!important}
@@ -419,7 +484,7 @@ function save(r){
 }
 async function scan(file,token){
  const url=URL.createObjectURL(file),video=file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name)
- const media=video?document.createElement('video'):new Image()
+ let media=video?document.createElement('video'):new Image()
  function wait(event,start){return new Promise((ok,no)=>{
   let timer=setTimeout(()=>finish(false),12000)
   function finish(pass){clearTimeout(timer);stopMedia=null;media.onerror=media['on'+event]=null;pass?ok():no(Error())}
@@ -427,14 +492,15 @@ async function scan(file,token){
  })}
  try{
   media.muted=true;media.playsInline=true
-  await wait(video?'loadeddata':'load',()=>media.src=url)
+  if(video)media=await mxOpenVideo(file,media,()=>wait('loadeddata',()=>media.src=url),()=>token===run,wrState).catch(()=>{throw Error('noVideo')})
+  else await wait('load',()=>media.src=url)
   if(token!==run)return false
   if(!video){const r=inspect(media);if(r)save(r);return !!r}
   if(!media.videoWidth||!media.videoHeight)throw Error('noVideo')
   if(!Number.isFinite(media.duration)||media.duration>180)throw Error()
   let prev='',found=false
   for(let time=.05;time<media.duration;time+=.42){
-   await wait('seeked',()=>media.currentTime=time)
+   await (media.seekFrame?media.seekFrame(time):wait('seeked',()=>media.currentTime=time))
    if(token!==run)return false
    const r=inspect(media)
    if(r&&prev===r.key){save(r);found=true}
@@ -442,7 +508,7 @@ async function scan(file,token){
    wrState.textContent='正在识别录屏 '+Math.floor(time)+' / '+Math.ceil(media.duration)+' 秒 · 已找到 '+results.size+' 页'
   }
   return found
- }finally{URL.revokeObjectURL(url);media.removeAttribute('src');if(video)media.load()}
+ }finally{URL.revokeObjectURL(url);media.removeAttribute('src');if(video){media.dispose?.();media.load?.()}}
 }
 async function add(files){
  if(busy||!files.length)return
@@ -1441,7 +1507,7 @@ function phoneFrame(source,c){
    }
    if(same){state.errors.push('已跳过重复录屏。');return}
   }
-  const v=el('video')
+  let v=el('video')
   v.muted=true;v.playsInline=true;v.preload='auto'
   const active=()=>id===run&&!state.cancel&&box.open
   function wait(event,action){
@@ -1466,7 +1532,7 @@ function phoneFrame(source,c){
   const seen=[],rows=[],frames=[];rows.review=[];rows.other=0
   let last=null,scanned=0,quiet=0,reader
   try{
-   await wait('loadeddata',()=>{v.src=url;v.load()})
+   v=await mxOpenVideo(file,v,()=>wait('loadeddata',()=>{v.src=url;v.load()}),active,status)
    if(!v.videoWidth||!v.videoHeight)throw Error('浏览器读不到这段录屏的画面。请改用游戏截图，或把录屏导出为兼容格式（H.264）再试。')
    if(!isFinite(v.duration)||v.duration<=0)throw Error('无法读取视频长度，请换一段录屏。')
    const refs=await (state.refs??=templates(true))
@@ -1486,7 +1552,7 @@ function phoneFrame(source,c){
    state.partial=()=>collect(true)
    let stride=.5,albums=0
    for(let time=0;time<v.duration&&active();time+=stride){
-    if(time)await wait('seeked',()=>{v.currentTime=time})
+    if(time)await (v.seekFrame?v.seekFrame(time):wait('seeked',()=>{v.currentTime=time}))
     if(!active())break
     status.textContent='录屏识别中 '+Math.floor(100*time/v.duration)+'% · 已分析 '+scanned+' 个画面'
     if(albumScreen(v)){albums++;stride=.8;continue}
@@ -1519,7 +1585,7 @@ function phoneFrame(source,c){
    if(albums&&!scanned)throw Error('收藏画面')
    if(!scanned)throw Error('没认出录屏里的背包。请打开游戏背包，点右边的「生物」，直接截一张全屏原图试试。')
    collect(false)
-  }finally{if(id===run)state.partial=null;reader?.close();v.removeAttribute('src');v.load()}
+  }finally{if(id===run)state.partial=null;reader?.close();v.dispose?.();v.removeAttribute('src');v.load?.()}
  }
 
  function add(files){

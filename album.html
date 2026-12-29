@@ -61,6 +61,71 @@ window.mxInputFiles=function({dialog,parent,open,receive,status,busy,imagesOnly=
  })
  return accept
 }
+
+// 浏览器直接播放优先。仅在读不到视频轨时加载本地 MP4 解析器。
+window.mxOpenVideo=async function(file,media,load,active,status){
+ const message='这段录屏暂时读不了。请从相册选游戏截图，或导出兼容格式（H.264）再试。'
+ try{
+  await load()
+  if(media.videoWidth&&media.videoHeight&&Number.isFinite(media.duration)&&media.duration>0)return media
+ }catch{}
+ media.removeAttribute('src');media.load()
+ if(!active())throw Error('已停止')
+ status.textContent='正在尝试兼容模式，录屏只在本机处理…'
+ let worker
+ try{worker=new Worker('video-v1/read.js')}catch{throw Error(message)}
+ let timer,watch,pending,closed=false
+ function dispose(){
+  if(closed)return
+  closed=true;clearTimeout(timer);clearInterval(watch);worker.terminate()
+  pending?.reject(Error('已停止'));pending=null
+ }
+ function request(data){
+  if(closed||!active())return Promise.reject(Error('已停止'))
+  return new Promise((resolve,reject)=>{
+   pending={resolve,reject}
+   timer=setTimeout(()=>reject(Error(message)),30000)
+   worker.postMessage(data)
+  }).finally(()=>{clearTimeout(timer);pending=null})
+ }
+ watch=setInterval(()=>{if(!active())dispose()},150)
+ worker.onerror=()=>pending?.reject(Error(message))
+ worker.onmessage=({data})=>{
+  if(!active()){data.frame?.close();dispose();return}
+  if(data.state==='software'||data.state==='webcodecs'){
+   status.textContent=data.state==='software'?'正在本机解码苹果录屏，首次使用需加载兼容组件…':'正在尝试设备的视频解码器…'
+  }else if(data.state==='error')pending?.reject(Error(message))
+  else pending?.resolve(data)
+ }
+ try{
+  const {width,height,rotation,duration}=await request({file})
+  const c=document.createElement('canvas'),swap=Math.abs(rotation)===1
+  c.videoWidth=c.width=swap?height:width;c.videoHeight=c.height=swap?width:height;c.duration=duration
+  const ctx=c.getContext('2d',{willReadFrequently:true})
+  const tmp=document.createElement('canvas')
+  c.dispose=dispose
+  let last=-1
+  c.seekFrame=async time=>{
+   if(time<=last)return
+   const {pixels,frame,w,h}=await request({time})
+   try{
+    if(!active())throw Error('已停止')
+    if(pixels&&!rotation&&w===width&&h===height)ctx.putImageData(new ImageData(pixels,w,h),0,0)
+    else{
+     if(pixels){
+      tmp.width=w;tmp.height=h
+      tmp.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0)
+     }
+     ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/2)
+     ctx.drawImage(frame||tmp,-width/2,-height/2,width,height);ctx.restore()
+    }
+    last=time
+   }finally{frame?.close()}
+  }
+  await c.seekFrame(0)
+  return c
+ }catch(e){dispose();throw e}
+}
 </script>
 <style>@media(max-width:450px){body .top a img{width:1.5em!important;height:1.5em!important}body .top a{font-size:clamp(11px,3.1vw,14px)!important;padding-inline:2px!important}}</style><meta name="description" content="星布谷地万象收藏：导入游戏截图或录屏，在本机识别并核对图鉴与已学菜谱，支持多存档与进度备份。"><meta name="theme-color" content="#24486c"><meta property="og:type" content="website"><meta property="og:site_name" content="星布谷地"><meta property="og:title" content="万象收藏 · 星布谷地"><meta property="og:description" content="星布谷地万象收藏：导入游戏截图或录屏，在本机识别并核对图鉴与已学菜谱，支持多存档与进度备份。"><meta property="og:url" content="https://luminass343.github.io/muxue-h84/album.html"><meta property="og:image" content="https://luminass343.github.io/muxue-h84/og-cover.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="1.webp">
 <script>
@@ -447,13 +512,13 @@ function updateImportStep(){
 }
 new MutationObserver(updateImportStep).observe(pick,{attributes:true,attributeFilter:['disabled']})
 updateImportStep()
-;demo.addEventListener("toggle",()=>{if(!demo.open||get(".sample div").childElementCount)return;for(const r of rows.slice(0,24)){const img=new Image();img.src=r.src;img.alt="";get(".sample div").append(img)}});const thumb=document.createElement("canvas");thumb.width=244;thumb.height=272;function add(m,c){let prev=results.get(m.r.id);if(prev&&(Number(prev.sure)-Number(m.sure)||prev.best-m.best)>=0)return;const sx=(c.videoWidth||c.naturalWidth||c.width)/960,sy=(c.videoHeight||c.naturalHeight||c.height)/540;thumb.getContext("2d").drawImage(c,(m.x-61)*sx,(m.y-119)*sy,122*sx,136*sy,0,0,244,272);m.img=thumb.toDataURL("image/jpeg",.9);m.checked=(prev==null?void 0:prev.edited)?prev.checked:!m.wide&&m.sure;m.edited=prev==null?void 0:prev.edited;results.set(m.r.id,m)}function update(){let n=[...results.values()].filter(m=>m.checked&&!saved.has(m.r.id)).length;get("#scanCount").textContent=results.size?"识别 "+results.size+" 项 · 新增 "+n+" 项":"只合并所选，不取消已有记录";save.disabled=busy||!n;if(!busy)checks()}function compare(m){const view=document.createElement("dialog");view.id="albumCompare";view.setAttribute("aria-labelledby","compareName");view.innerHTML='<h2 id="compareName"></h2><div><figure><img alt="游戏截图"><figcaption>游戏截图</figcaption></figure><figure><img alt="图鉴参考"><figcaption>图鉴参考</figcaption></figure></div><button type="button">返回核对</button>';view.firstChild.textContent=m.r.name;const images=view.querySelectorAll("img");images[0].src=m.img;images[1].src=m.r.src;view.lastChild.onclick=()=>view.close();view.onclose=()=>view.remove();document.body.append(view);view.showModal()}function show(){updateImportStep();read();review.replaceChildren();for(let[k,name]of Object.entries({b0:"水生生物",b1:"陆地生物",b2:"海岸生物",p0:"作物",p1:"花卉",p2:"环境植物",p3:"采摘材料",c4:"菜肴"})){let items=rows.filter(r=>r.kind+r.page===k&&results.has(r.id)).map(r=>results.get(r.id)).sort((a,b)=>Number(a.sure)-Number(b.sure));if(!items.length)continue;let box=document.createElement("section");box.id="check-"+k;box.innerHTML='<div class="rh"><b></b><button>取消本组</button></div><div class="pairs"></div>';let refresh=()=>{let n=items.filter(m=>m.checked||saved.has(m.r.id)).length;box.querySelector("b").textContent=name+" · "+n+" / "+items.length;box.querySelector("button").textContent=items.some(m=>m.checked&&!saved.has(m.r.id))?"取消本组":"勾选可信项";update()};box.querySelector("button").onclick=()=>{let all=!items.some(m=>m.checked&&!saved.has(m.r.id));items.forEach(m=>{m.checked=all&&m.sure;m.edited=true;m.cb.checked=m.checked||saved.has(m.r.id)});refresh()};for(let m of items){let label=document.createElement("div"),old=saved.has(m.r.id);label.className="reviewItem";label.innerHTML='<input type="checkbox"><button type="button"><img alt="截图"><img alt="图鉴"></button><label></label>';let cb=m.cb=label.firstChild;cb.checked=m.checked||old;cb.disabled=old;cb.id="review-"+m.r.id;label.lastChild.htmlFor=cb.id;cb.onchange=()=>{m.edited=true;m.checked=cb.checked;refresh()};const zoom=label.children[1];zoom.setAttribute("aria-label","放大对照"+m.r.name);zoom.onclick=()=>compare(m);zoom.firstChild.src=m.img;zoom.lastChild.src=m.r.src;label.lastChild.textContent=m.r.name+(old?" · 已有":m.sure?"":" · 待核对");box.lastChild.append(label)}review.append(box);refresh()}update()}async function processFiles(files){if(busy||!files.length)return;let token=++run,fail=0,i=0,noVideo=0,wide=false;busy=true;get("#guide").open=false;get("#compareCounts").replaceChildren();pick.disabled=true;reset.textContent="停止识别";review.hidden=true;bar.hidden=false;bar.value=0;update();for(let f of files){let wait2=function(event,fn){return new Promise((ok,no)=>{let timer=setTimeout(()=>finish2(false),15e3);const finish2=pass=>{clearTimeout(timer);stop=null;el.onerror=el["on"+event]=null;pass?ok():no(Error())};stop=()=>finish2(false);el.onerror=stop;el["on"+event]=()=>finish2(true);fn()})};var wait=wait2;if(token!==run)return;let url=URL.createObjectURL(f),video=f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name),el=video?document.createElement("video"):new Image;try{status.textContent="正在读取第 "+ ++i+" / "+files.length+" 个文件";el.muted=true;el.playsInline=true;await wait2(video?"loadeddata":"load",()=>el.src=url);if(video&&(!el.videoWidth||!el.videoHeight)){noVideo++;continue}const aspect=video?el.videoWidth/el.videoHeight:el.width/el.height;if(Math.abs(aspect-16/9)>.04&&(aspect<1.95||aspect>2.4))throw Error();if(video&&(!Number.isFinite(el.duration)||!el.duration))throw Error();for(let t=0;token===run;t+=.5){if(t)await wait2("seeked",()=>el.currentTime=t);if(token!==run)return;if(aspect>=1.95){wide=true;
+;demo.addEventListener("toggle",()=>{if(!demo.open||get(".sample div").childElementCount)return;for(const r of rows.slice(0,24)){const img=new Image();img.src=r.src;img.alt="";get(".sample div").append(img)}});const thumb=document.createElement("canvas");thumb.width=244;thumb.height=272;function add(m,c){let prev=results.get(m.r.id);if(prev&&(Number(prev.sure)-Number(m.sure)||prev.best-m.best)>=0)return;const sx=(c.videoWidth||c.naturalWidth||c.width)/960,sy=(c.videoHeight||c.naturalHeight||c.height)/540;thumb.getContext("2d").drawImage(c,(m.x-61)*sx,(m.y-119)*sy,122*sx,136*sy,0,0,244,272);m.img=thumb.toDataURL("image/jpeg",.9);m.checked=(prev==null?void 0:prev.edited)?prev.checked:!m.wide&&m.sure;m.edited=prev==null?void 0:prev.edited;results.set(m.r.id,m)}function update(){let n=[...results.values()].filter(m=>m.checked&&!saved.has(m.r.id)).length;get("#scanCount").textContent=results.size?"识别 "+results.size+" 项 · 新增 "+n+" 项":"只合并所选，不取消已有记录";save.disabled=busy||!n;if(!busy)checks()}function compare(m){const view=document.createElement("dialog");view.id="albumCompare";view.setAttribute("aria-labelledby","compareName");view.innerHTML='<h2 id="compareName"></h2><div><figure><img alt="游戏截图"><figcaption>游戏截图</figcaption></figure><figure><img alt="图鉴参考"><figcaption>图鉴参考</figcaption></figure></div><button type="button">返回核对</button>';view.firstChild.textContent=m.r.name;const images=view.querySelectorAll("img");images[0].src=m.img;images[1].src=m.r.src;view.lastChild.onclick=()=>view.close();view.onclose=()=>view.remove();document.body.append(view);view.showModal()}function show(){updateImportStep();read();review.replaceChildren();for(let[k,name]of Object.entries({b0:"水生生物",b1:"陆地生物",b2:"海岸生物",p0:"作物",p1:"花卉",p2:"环境植物",p3:"采摘材料",c4:"菜肴"})){let items=rows.filter(r=>r.kind+r.page===k&&results.has(r.id)).map(r=>results.get(r.id)).sort((a,b)=>Number(a.sure)-Number(b.sure));if(!items.length)continue;let box=document.createElement("section");box.id="check-"+k;box.innerHTML='<div class="rh"><b></b><button>取消本组</button></div><div class="pairs"></div>';let refresh=()=>{let n=items.filter(m=>m.checked||saved.has(m.r.id)).length;box.querySelector("b").textContent=name+" · "+n+" / "+items.length;box.querySelector("button").textContent=items.some(m=>m.checked&&!saved.has(m.r.id))?"取消本组":"勾选可信项";update()};box.querySelector("button").onclick=()=>{let all=!items.some(m=>m.checked&&!saved.has(m.r.id));items.forEach(m=>{m.checked=all&&m.sure;m.edited=true;m.cb.checked=m.checked||saved.has(m.r.id)});refresh()};for(let m of items){let label=document.createElement("div"),old=saved.has(m.r.id);label.className="reviewItem";label.innerHTML='<input type="checkbox"><button type="button"><img alt="截图"><img alt="图鉴"></button><label></label>';let cb=m.cb=label.firstChild;cb.checked=m.checked||old;cb.disabled=old;cb.id="review-"+m.r.id;label.lastChild.htmlFor=cb.id;cb.onchange=()=>{m.edited=true;m.checked=cb.checked;refresh()};const zoom=label.children[1];zoom.setAttribute("aria-label","放大对照"+m.r.name);zoom.onclick=()=>compare(m);zoom.firstChild.src=m.img;zoom.lastChild.src=m.r.src;label.lastChild.textContent=m.r.name+(old?" · 已有":m.sure?"":" · 待核对");box.lastChild.append(label)}review.append(box);refresh()}update()}async function processFiles(files){if(busy||!files.length)return;let token=++run,fail=0,i=0,noVideo=0,wide=false;busy=true;get("#guide").open=false;get("#compareCounts").replaceChildren();pick.disabled=true;reset.textContent="停止识别";review.hidden=true;bar.hidden=false;bar.value=0;update();for(let f of files){let wait2=function(event,fn){return new Promise((ok,no)=>{let timer=setTimeout(()=>finish2(false),15e3);const finish2=pass=>{clearTimeout(timer);stop=null;el.onerror=el["on"+event]=null;pass?ok():no(Error())};stop=()=>finish2(false);el.onerror=stop;el["on"+event]=()=>finish2(true);fn()})};var wait=wait2;if(token!==run)return;let url=URL.createObjectURL(f),video=f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name),el=video?document.createElement("video"):new Image;try{status.textContent="正在读取第 "+ ++i+" / "+files.length+" 个文件";el.muted=true;el.playsInline=true;if(video)el=await mxOpenVideo(f,el,()=>wait2("loadeddata",()=>el.src=url),()=>token===run,status);else await wait2("load",()=>el.src=url);if(video&&(!el.videoWidth||!el.videoHeight)){noVideo++;continue}const aspect=video?el.videoWidth/el.videoHeight:el.width/el.height;if(Math.abs(aspect-16/9)>.04&&(aspect<1.95||aspect>2.4))throw Error();if(video&&(!Number.isFinite(el.duration)||!el.duration))throw Error();for(let t=0;token===run;t+=.5){if(t)await (el.seekFrame?el.seekFrame(t):wait2("seeked",()=>el.currentTime=t));if(token!==run)return;if(aspect>=1.95){wide=true;
  // 手机六列的列间距和左右安全区与 16:9 不同，按列距还原横向坐标。
  const w=el.videoWidth||el.width,h=el.videoHeight||el.height
  const scaled=document.createElement('canvas');scaled.width=960;scaled.height=540
  scaled.getContext('2d').drawImage(el,w*.042,0,w*.929,h,0,37,960,466)
  scan(scaled,(m,source)=>add({...m,wide:true,sure:m.sure&&m.peers>=2},source))
-}else{headerCount(el);scan(el,add)}bar.value=(i-1+(video?t/el.duration:1))/files.length;status.textContent="第 "+i+" / "+files.length+" 个文件 · "+(video?Math.floor(t)+" / "+Math.ceil(el.duration)+" 秒 · ":"")+"找到 "+results.size+" 项";if(!video||t+.5>=el.duration)break}}catch{if(video&&!el.videoWidth)noVideo++;else fail++}finally{if(video){el.removeAttribute("src");el.load()}el.removeAttribute("src");URL.revokeObjectURL(url)}}if(token===run)finish((wide&&results.size?"手机长屏识别结果需要核对。看过原图后，点每组的「勾选可信项」，也可以逐个勾选。":"")+(noVideo?"浏览器读不到录屏画面。请改用相册里的游戏截图，或导出兼容格式（H.264）后再试。":"")+(fail?fail+" 个文件比例不符或无法解码。":"")+(results.size?"点图片放大对照，点名称或方框勾选。核对数量后再点亮。底部左侧收集度、右侧分组按钮可能挡住名称，请向上滑一行补拍。":"未找到已收集项，请用清晰的游戏图鉴原图或 MP4 录屏。"))}function finish(msg){run++;stop==null?void 0:stop();busy=false;pick.disabled=false;reset.textContent="清空本次";review.hidden=false;bar.hidden=true;status.textContent=msg;show()}pick.onclick=()=>file.click();file.onchange=()=>{let list=[...file.files];file.value="";albumInput(list)};const albumInput=mxInputFiles({dialog:dlg,receive:processFiles,status,busy:()=>busy});reset.onclick=()=>{if(busy)return finish("已停止，请核对已识别的部分。");results.clear();seenCounts.clear();finish("")};save.onclick=()=>{if(busy)return;try{let ids=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(ids))throw Error();let next=new Set(ids);for(let m of results.values())if(m.checked)next.add(m.r.id);WX.album(next,WX.history("导入截图或录屏",[...next].filter(id=>!ids.includes(id))))}catch{status.textContent=mxSaveFailure;return}read();render();dlg.close()};get("#quitReader").onclick=()=>dlg.close();dlg.onclose=()=>{results.clear();seenCounts.clear();finish("");dlg.remove()};btn.onclick=()=>{document.body.append(dlg);show();dlg.showModal()}})();
+}else{headerCount(el);scan(el,add)}bar.value=(i-1+(video?t/el.duration:1))/files.length;status.textContent="第 "+i+" / "+files.length+" 个文件 · "+(video?Math.floor(t)+" / "+Math.ceil(el.duration)+" 秒 · ":"")+"找到 "+results.size+" 项";if(!video||t+.5>=el.duration)break}}catch{if(video&&!el.videoWidth)noVideo++;else fail++}finally{if(video){el.dispose?.();el.removeAttribute("src");el.load?.()}el.removeAttribute("src");URL.revokeObjectURL(url)}}if(token===run)finish((wide&&results.size?"手机长屏识别结果需要核对。看过原图后，点每组的「勾选可信项」，也可以逐个勾选。":"")+(noVideo?"浏览器读不到录屏画面。请改用相册里的游戏截图，或导出兼容格式（H.264）后再试。":"")+(fail?fail+" 个文件比例不符或无法解码。":"")+(results.size?"点图片放大对照，点名称或方框勾选。核对数量后再点亮。底部左侧收集度、右侧分组按钮可能挡住名称，请向上滑一行补拍。":"未找到已收集项，请用清晰的游戏图鉴原图或 MP4 录屏。"))}function finish(msg){run++;stop==null?void 0:stop();busy=false;pick.disabled=false;reset.textContent="清空本次";review.hidden=false;bar.hidden=true;status.textContent=msg;show()}pick.onclick=()=>file.click();file.onchange=()=>{let list=[...file.files];file.value="";albumInput(list)};const albumInput=mxInputFiles({dialog:dlg,receive:processFiles,status,busy:()=>busy});reset.onclick=()=>{if(busy)return finish("已停止，请核对已识别的部分。");results.clear();seenCounts.clear();finish("")};save.onclick=()=>{if(busy)return;try{let ids=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(ids))throw Error();let next=new Set(ids);for(let m of results.values())if(m.checked)next.add(m.r.id);WX.album(next,WX.history("导入截图或录屏",[...next].filter(id=>!ids.includes(id))))}catch{status.textContent=mxSaveFailure;return}read();render();dlg.close()};get("#quitReader").onclick=()=>dlg.close();dlg.onclose=()=>{results.clear();seenCounts.clear();finish("");dlg.remove()};btn.onclick=()=>{document.body.append(dlg);show();dlg.showModal()}})();
 </script><style>
 #communityLinks{position:absolute;bottom:3.5%;right:2.5%;z-index:4;display:flex;align-items:center;gap:7px;font-size:clamp(13px,1.08vw,18px);font-size:clamp(13px,1.08cqw,18px)}
 #communityLinks #rights{position:relative;inset:auto;font-size:inherit}
