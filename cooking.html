@@ -8,7 +8,14 @@ window.mxImportPanel=function({zone,hint,pick,video,note,steps}){
  note.replaceChildren()
  steps.forEach(([name,tip],i)=>{
   const h=document.createElement('strong'),p=document.createElement('p')
-  h.textContent=(i+1)+'　'+name;p.textContent=tip;note.append(h,p)
+  h.textContent=(i+1)+'　'+name
+  for(const part of tip.split(/(「[^」]+」)/g)){
+   if(!part.startsWith('「')){p.append(part);continue}
+   const mark=document.createElement('mark')
+   mark.style.cssText='display:inline-block;white-space:nowrap;background:#ffdbe7;color:#862044;font-weight:800;padding:0 .36em;border-radius:.4em'
+   mark.textContent=part;p.append(mark)
+  }
+  note.append(h,p)
  })
  const safe=document.createElement('small')
  safe.textContent='截图和录屏仅在本机识别，不会上传。'
