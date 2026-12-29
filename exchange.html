@@ -430,6 +430,7 @@ async function scan(file,token){
   await wait(video?'loadeddata':'load',()=>media.src=url)
   if(token!==run)return false
   if(!video){const r=inspect(media);if(r)save(r);return !!r}
+  if(!media.videoWidth||!media.videoHeight)throw Error('noVideo')
   if(!Number.isFinite(media.duration)||media.duration>180)throw Error()
   let prev='',found=false
   for(let time=.05;time<media.duration;time+=.42){
@@ -445,14 +446,14 @@ async function scan(file,token){
 }
 async function add(files){
  if(busy||!files.length)return
- const token=++run;busy=true;refresh();let errors=0
+ const token=++run;busy=true;refresh();let errors=0,noVideo=0
  for(const file of files){
   wrState.textContent='正在读取沐雪季图鉴…'
-  try{if(!await scan(file,token))errors++}catch{errors++}
+  try{if(!await scan(file,token))errors++}catch(e){if(e.message==='noVideo')noVideo++;else errors++}
   if(token!==run)return
  }
  busy=false;render()
- wrState.textContent=(errors?errors+' 个文件未识别，请用游戏内完整 16:9 原图或 3 分钟内的录屏。':'')+(results.size?'请检查各页数量。点标记或名称修正，已有收藏保持点亮。':'')
+ wrState.textContent=(noVideo?'读不到录屏画面，请改用游戏截图或兼容格式（H.264）。':'')+(errors?errors+' 个文件没认出沐雪季四页图鉴。绿色的万象收藏请用「完整录入」，背包请点「下一步」。':'')+(results.size?'请检查各页数量。点标记或名称修正，已有收藏保持点亮。':'')
 }
 function reset(){
  run++;stopMedia?.();busy=false;results.clear();wrState.textContent='';render()
@@ -940,9 +941,51 @@ function bagVote(track){
  return {best,conflict,unsure,single,count:wins.length}
 }
 
- return {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality}
+// 手机的右侧安全区和电脑不同。按选中分类的深色圆边定位背包。
+function phonePanel(source){
+ const w=source.videoWidth||source.width,h=source.videoHeight||source.height
+ if(w/h<1.8)return false
+ const c=canvas(144,540)
+ c.getContext('2d').drawImage(source,w-h*144/540,0,h*144/540,h,0,0,144,540)
+ const a=pixels(c)
+ const dark=(x,y)=>{const i=4*(Math.round(y)*144+Math.round(x));return a[i]<133&&a[i+1]<109&&a[i+2]<94}
+ for(let x=49;x<=89;x+=2)for(let y=239;y<=252;y+=2){
+  let rim=0,outer=0
+  if(dark(x,y))continue
+  for(let k=0;k<24;k++){
+   const t=k*Math.PI/12,dx=Math.cos(t),dy=Math.sin(t)
+   if(dark(x+19*dx,y+19*dy))rim++
+   if(dark(x+25*dx,y+25*dy))outer++
+  }
+  if(rim>=20&&outer<=4)return true
  }
- const {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality}=createBagCore(all)
+ return false
+}
+function albumScreen(source){
+ const w=source.videoWidth||source.width,h=source.videoHeight||source.height
+ if(w/h<1.5)return false
+ const c=canvas(100,60);c.getContext('2d').drawImage(source,0,0,100,60)
+ const a=pixels(c)
+ let green=0,paper=0,side=0
+ for(let y=0;y<60;y++)for(let x=0;x<100;x++){
+  const i=(y*100+x)*4,r=a[i],g=a[i+1],b=a[i+2]
+  if(y<6&&g>165&&g-r>24&&g>b)green++
+  if(y>10&&g>207&&r>204&&b>155)paper++
+  if(x<10&&y>8&&y<31&&r<140&&g<140&&b<135)side++
+ }
+ return green>250&&paper>2400&&side>14
+}
+function phoneFrame(source,c){
+ const w=source.videoWidth||source.width,h=source.videoHeight||source.height
+ const height=1260,width=Math.round(height*w/h)
+ const ctx=c.getContext('2d');ctx.clearRect(0,0,882,1440)
+ ctx.drawImage(source,882-width,90,width,height)
+ return c
+}
+
+ return {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality,phonePanel,phoneFrame,albumScreen}
+ }
+ const {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality,phonePanel,phoneFrame,albumScreen}=createBagCore(all)
  // 只在录屏时启动，浏览器不支持离屏画布时沿用同步路径。
  function backgroundScan(refs){
   let worker,link
@@ -1371,6 +1414,7 @@ function bagVote(track){
   for(const msg of batch.errors)counts.set(msg,(counts.get(msg)||0)+1)
   const messages=[...counts].map(([msg,n])=>{
    const many=n>1?n+' 个文件':''
+   if(msg==='收藏画面')return '这是「万象收藏」，只能看出收集过什么。\n想查缺什么？回到万象互助，选「完整录入」。\n想算能送几只？打开游戏背包，点右边的「生物」，再截一张。'
    if(msg.includes('未检测到背包格')||msg.includes('未裁切的横屏')||msg.includes('没有找到停稳')){
     return (many?many+'都':'')+'没认出背包。\n打开背包，点右边的「生物」，等画面停稳再截全屏。顶部金币和底部排序按钮都要拍到。\n请直接选游戏原图，别裁图，也别用聊天里的缩略图。'
    }
@@ -1402,7 +1446,7 @@ function bagVote(track){
   const active=()=>id===run&&!state.cancel&&box.open
   function wait(event,action){
    return new Promise((resolve,reject)=>{
-    const done=()=>finish(),bad=()=>finish(Error('浏览器无法读取这段录屏，请用 MP4 或改用截图。'))
+    const done=()=>finish(),bad=()=>finish(Error('浏览器读不到这段录屏。请改用游戏截图，或导出兼容格式（H.264）再试。'))
     const timer=setTimeout(bad,12000)
     function finish(err){
      clearTimeout(timer);v.removeEventListener(event,done);v.removeEventListener('error',bad)
@@ -1423,6 +1467,7 @@ function bagVote(track){
   let last=null,scanned=0,quiet=0,reader
   try{
    await wait('loadeddata',()=>{v.src=url;v.load()})
+   if(!v.videoWidth||!v.videoHeight)throw Error('浏览器读不到这段录屏的画面。请改用游戏截图，或把录屏导出为兼容格式（H.264）再试。')
    if(!isFinite(v.duration)||v.duration<=0)throw Error('无法读取视频长度，请换一段录屏。')
    const refs=await (state.refs??=templates(true))
    const h=Math.min(1440,v.videoHeight),w=Math.round(v.videoWidth*h/v.videoHeight)
@@ -1439,12 +1484,14 @@ function bagVote(track){
    }
    if(!active())return
    state.partial=()=>collect(true)
-   let stride=.5
+   let stride=.5,albums=0
    for(let time=0;time<v.duration&&active();time+=stride){
     if(time)await wait('seeked',()=>{v.currentTime=time})
     if(!active())break
     status.textContent='录屏识别中 '+Math.floor(100*time/v.duration)+'% · 已分析 '+scanned+' 个画面'
-    const cat=bagCategory(v)
+    if(albumScreen(v)){albums++;stride=.8;continue}
+    const phone=phonePanel(v)
+    const cat=phone?2:bagCategory(v)
     if(cat>=0&&cat!==2){stride=.8;last=null;continue}
     sc.drawImage(v,v.videoWidth-span*v.videoHeight/h,v.videoHeight*.1,span*v.videoHeight/h,v.videoHeight*.78,0,0,96,128)
     const sample=pixels(small),change=diff(sample,last)
@@ -1453,7 +1500,7 @@ function bagVote(track){
     stride=quiet>=1?.9:.5
     if(seen.some(a=>diff(a,sample)<6))continue
     seen.push(sample);if(seen.length>48)seen.shift()
-    ctx.drawImage(v,882-Math.round(1440*w/h),0,Math.round(1440*w/h),1440)
+    if(phone)phoneFrame(v,frame);else ctx.drawImage(v,882-Math.round(1440*w/h),0,Math.round(1440*w/h),1440)
     let found
     try{found=await reader.read(frame);if(!found||!active())continue}catch(e){if(e.message.includes('未检测到背包格'))continue;throw e}
     scanned++
@@ -1469,7 +1516,8 @@ function bagVote(track){
     frames.push(found);rows.push(...found)
    }
    if(!active()){if(id===run)state.errors.push('已停止，本次录屏未加入。');return}
-   if(!scanned)throw Error('没有找到停稳的背包画面，请每屏停留约 1 秒，或改用截图。')
+   if(albums&&!scanned)throw Error('收藏画面')
+   if(!scanned)throw Error('没认出录屏里的背包。请打开游戏背包，点右边的「生物」，直接截一张全屏原图试试。')
    collect(false)
   }finally{if(id===run)state.partial=null;reader?.close();v.removeAttribute('src');v.load()}
  }
@@ -1499,8 +1547,10 @@ function bagVote(track){
      const thumb=canvas(160,160);thumb.getContext('2d').drawImage(im,0,0,160,160)
      const key=thumb.toDataURL()
      if(state.images.some(v=>v.key===key)){state.errors.push('已跳过重复截图。');return}
+     if(albumScreen(im))throw Error('收藏画面')
+     const phone=phonePanel(im)
      let rows
-     try{rows=findBag(im,refs)}catch(err){
+     try{rows=phone?findBag(phoneFrame(im,canvas(882,1440)),refs,null,true):findBag(im,refs)}catch(err){
       if(!err.message.includes('未检测到背包格'))throw err
       // 截图有黑边或上下少一截时，按不同的格子大小重试。缩放后只给候选。
       for(const scale of [1.07,.93,1.15,.85]){
@@ -1982,7 +2032,7 @@ function go(mode){
   }
  }
  entryTitle.textContent=fullMode?'1 / 2　万象收藏 · 我缺的':'1 / 2　沐雪季 · 我缺的'
- guideText.textContent=fullMode?'请使用万象收藏默认分组的 16:9 横屏画面，核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'导入游戏内沐雪季四页图鉴，或手动点亮已收集的生物。核对后再整理背包。'
+ guideText.textContent=fullMode?'打开游戏「万象收藏」，保持默认分组，截下整排六个图标。核对后点「点亮所选」。手动勾选可进「生物」选「快速点亮」。':'导入游戏内沐雪季四页图鉴，或手动点亮已收集的生物。核对后再整理背包。'
  refreshCount()
  finishMx.disabled=true
  entryFrame.onload=()=>{
