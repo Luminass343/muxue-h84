@@ -184,6 +184,8 @@ window.mxInputFiles=function({dialog,parent,open,receive,status,busy,imagesOnly=
 #exchange .xcommit{position:sticky;bottom:0;background:#eff7fb;padding:8px 0;z-index:3}
 #exchange .xcommit button{width:100%;min-height:44px}
 @media(max-width:420px){#exchange .xscan{padding:6px}#exchange .xgroup{padding:6px}}
+
+#exchange .xdrop p.xuncertain{text-align:left;line-height:1.65;padding:10px 12px;font-size:15px}
 </style><meta name="viewport" content="width=device-width,initial-scale=1"><title>万象互助 · 万象星簿</title>
 <style>
 @media(max-width:365px){
@@ -651,7 +653,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
  let batch
  function resetBatch(){
   batch={images:[],custom:new Map(),keep:stock.keep,serial:0,pending:0,tail:Promise.resolve(),errors:[]}
-  chips.replaceChildren();status.textContent='';file.value=''
+  chips.replaceChildren();status.textContent='';status.className='';file.value=''
  }
  function closeScan(){
   if(box.dataset.fromBag){box.close();return}
@@ -674,16 +676,20 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   pick.textContent=b?'选择截图（可多选）':'选择对方的互助卡'
   note.replaceChildren()
   const steps=b?[
-   ['打开游戏背包','只统计沐雪季紫色和白色生物。切到「生物」分类，保留背包完整高度。多张截图可以重叠。保留格子右下角的数量，没露全的格子会跳过。'],
-   ['录屏怎么拍','从其他分类开始也可以。慢慢往下翻，最好每屏停约 1 秒，前后留一行重叠。保持背包完整入镜，识别后请检查重复格和漏项。'],
-   ['核对后再填入','三星和疑似焕彩先留在背包里。核对原图后，点「恢复」可把普通三星加入分享。']
+   ['截图怎么拍','打开背包，点右边的「生物」。按稀有度排也行，不用重新排序。直接截整个游戏画面，别裁图。'],
+   ['东西太多怎么办？','往下滑，停一秒再截下一张。前后重复一两行没关系，也可以直接录屏。'],
+   ['哪些会放进卡里？','只算沐雪季的紫色和白色生物。三星先不送。看不清数量的，填好这一格有几只，再点「加入」。']
   ]:[
    ['准备自己的记录','在「制作互助卡」里勾选想求助的生物，再到「我多的」填写多余数量。没填库存时，仍能看对方有哪些是你缺的。'],
    ['保存对方发来的图片','优先使用「保存图片」生成的完整原图。保留标题和底部，不要裁掉生物格。'],
    ['查看双方能互补什么','「我能提供」是对方求助、你有多余的生物。「我还需要」是你勾选求助、对方有多余的生物。'],
    ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后发给对方。匹配不会自动发消息、扣库存或点亮图鉴。']
   ]
-  if(b)window.mxImportPanel({zone,hint,pick,video:videoPick,note,steps})
+  if(b){
+   window.mxImportPanel({zone,hint,pick,video:videoPick,note,steps})
+   hint.textContent='背包 → 生物 → 直接截全屏，不用改排序'
+   note.append(el('small',matchMedia('(pointer:fine)').matches?'电脑上也可以按 Ctrl + V 粘贴，或把截图拖到上方。':''))
+  }
   else {
    zone.classList.remove('mxUpload');note.classList.remove('mxGuide')
   steps.forEach(([h,d],i)=>note.append(el('strong',(i+1)+'  '+h),el('p',d)))
@@ -774,6 +780,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   for(const p of candidates.sort((a,b)=>b.score-a.score))if(!cells.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<95))cells.push(p)
   function digit(x,y){
    let best=999,num
+   const errors=new Uint16Array(10).fill(999)
    const strip=new Uint32Array(27)
    for(let v=0;v<27;v++){
     let bits=0
@@ -785,10 +792,12 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
    }
    for(let dy=0;dy<9;dy++)for(let dx=0;dx<7;dx++)for(let j=0;j<10;j++){
     let err=0
-    for(let v=0;v<19&&err<best;v++)err+=bitCount[((strip[dy+v]>>>dx)&32767)^digitRows[j][v]]
+    for(let v=0;v<19&&err<errors[j];v++)err+=bitCount[((strip[dy+v]>>>dx)&32767)^digitRows[j][v]]
+    if(err<errors[j])errors[j]=err
     if(err<best){best=err;num=j}
    }
-   return [num,best]
+   errors[num]=999
+   return [num,best,Math.min(...errors)-best]
   }
   const result=[],refMap=new Map(refs),centre=[]
   result.review=[];result.other=0
@@ -859,7 +868,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   }
 
 function bagDigits(a,index,x,y,digit){
- const [one,e]=digit(x+36,y+34),[ten,f]=digit(x+28,y+34),[unit,g]=digit(x+43,y+34)
+ const [one,e,m1]=digit(x+36,y+34),[ten,f,m2]=digit(x+28,y+34),[unit,g,m3]=digit(x+43,y+34)
  // A two-digit fit must actually have ink to the left of a centred single digit.
  let ink=0
  for(let v=29;v<=41;v++)for(let u=21;u<=30;u++){
@@ -876,7 +885,16 @@ function bagDigits(a,index,x,y,digit){
   const i=index(x+u,y+v)
   if(a[i]<155||a[i+1]<145){blank=false;break}
  }
- return {amount,digitErr,digitCount:pair?2:single?1:0,blank}
+ const margin=pair?Math.min(m2,m3):g<42&&g+12<e&&unit?m3:m1
+ return {amount,digitErr,digitCount:pair?2:single?1:0,blank,marginDigits:margin}
+}
+// 字形越像、和第二候选差距越大，越可信。以字高估算缩放损失，不按图片分辨率整张拒绝。
+function bagQuality(r,height,rescaled=false){
+ const glyph=height*19/1440
+ const penalty=Math.max(0,14-glyph)
+ r.low=rescaled||r.digitErr>40-penalty*3||r.marginDigits<5+penalty
+ if(!r.digitCount)r.low=rescaled||glyph<12
+ r.suggest=r.digitCount>0&&r.amount>1&&r.amount<99&&r.digitErr<=48&&r.marginDigits>=4
 }
 
 // 每组代表一个物理格。先用同列、相邻格的滚动位移追踪，再处理回滚和重叠截图。
@@ -922,9 +940,9 @@ function bagVote(track){
  return {best,conflict,unsure,single,count:wins.length}
 }
 
- return {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote}
+ return {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality}
  }
- const {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote}=createBagCore(all)
+ const {canvas,pixels,sample,rank,bagCategory,findBag,stars,bagTracks,bagVote,bagQuality}=createBagCore(all)
  // 只在录屏时启动，浏览器不支持离屏画布时沿用同步路径。
  function backgroundScan(refs){
   let worker,link
@@ -1203,7 +1221,7 @@ function bagVote(track){
    for(const r of group){
     if(r.touched)continue
     const duplicate=r!==best
-    const reason=conflict?'星级冲突':rare?'疑似三星 · 核对焕彩':!r.star?'星级不清':r.low?'低清待核对':unsure?'读数冲突':single?'':!r.digitCount||r.amount===1||r.digitErr>40?'数量待核对':r.amount===99?'满堆待核对':''
+    const reason=conflict?'星级冲突':rare?'疑似三星 · 核对焕彩':!r.star?'星级不清':r.low||unsure?r.suggest?'请核对下方数量':'请对图填数量':single?'':!r.digitCount||r.amount===1||r.digitErr>40?'请填实际数量':r.amount===99?'满堆待核对':''
     r.needsNumber=r.low||unsure||!r.digitCount||r.amount===1||r.digitErr>40
     r.rare=rare||conflict;r.single=single;r.duplicate=duplicate;r.protected=!!reason
     r.skip=duplicate||!!reason
@@ -1224,11 +1242,11 @@ function bagVote(track){
    renderBag();report()
   }))
   for(const item of batch.images)if(item.video)chips.append(el('p',item.summary))
-  for(const item of batch.images)if(!item.rows.length)chips.append(el('p','图 '+item.id+' 未认出沐雪季紫色或白色生物，请核对原图，必要时手动添加。'))
+  if(result.length)for(const item of batch.images)if(!item.rows.length)chips.append(el('p','文件 '+item.id+' 没认出能分享的生物。'))
   const excluded=batch.images.reduce((n,item)=>n+(item.rows.other||0),0)
   const review=batch.images.flatMap(item=>(item.rows.review||[]).map(r=>({r,item})))
   if(batch.images.length){
-   const warning=el('p','只统计沐雪季紫白生物。已跳过其他物品。'+(review.length?'有未确认的格子可展开补录。':'')+'边缘或滚动时可能漏识别，请对照原图。','xuncertain')
+   const warning=el('p',result.length?'只算沐雪季的紫色和白色生物。没认全可以继续补图。':'这次没认出能分享的沐雪季紫色或白色生物。换一页试试，或手动填数量。')
    warning.setAttribute('role','status');out.append(warning)
   }
   if(review.length){
@@ -1265,7 +1283,7 @@ function bagVote(track){
   const summary=el('strong',undefined,'xcount')
   const refreshSummary=()=>summary.textContent='共 '+grouped.size+' 种 · 待核对 '+ordered.filter(pending).length+' 种 · 已折叠 '+result.filter(r=>r.duplicate&&r.skip).length+' 格'
   refreshSummary()
-  out.append(summary,el('p','只合计已选格。三星、疑似焕彩和满堆先保留。点图放大，核对后可恢复。'))
+  out.append(summary,el('p','点图可放大。数量对就点「加入」，不对就改一下。不想送的直接跳过。'))
   const compact=el('details',undefined,'xknown')
   compact.append(el('summary','查看其余生物与保护项'))
   const fields=[]
@@ -1283,7 +1301,7 @@ function bagVote(track){
     const active=parts.filter(p=>!p.skip)
     over.hidden=true
     const sum=active.reduce((n,p)=>n+p.amount,0)
-    title.textContent=name+(sum?' '+sum+' 只，可给':parts.some(r=>r.protected&&!r.touched)?' · 已暂留':' · 已排除')
+    title.textContent=name+(sum?' '+sum+' 只，可给':parts.some(r=>r.protected&&!r.touched)?' · 暂不送':' · 已排除')
     input.dataset.total=sum;input.disabled=!sum;input.value=sum?(batch.custom.get(name)??Math.max(0,sum-batch.keep)):0
    }}
    input.oninput=()=>{batch.custom.set(name,input.value);over.hidden=+input.value<=+input.dataset.total}
@@ -1296,22 +1314,22 @@ function bagVote(track){
     pic.onclick=()=>pic.classList.toggle('zoom')
     pic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic.click()}}
     const value=el('input');value.type='number';value.inputMode='numeric';value.min=1;value.max=99;value.required=true
-    value.value=r.typed||'';value.oninput=()=>{r.typed=value.value}
+    value.value=r.typed??(r.suggest?r.amount:'');value.oninput=()=>{r.typed=value.value}
     value.placeholder='数量';value.setAttribute('aria-label',name+'这一格实际数量')
     value.hidden=!(r.skip&&r.needsNumber&&!r.single)
     const toggle=button('×',()=>{
      if(r.skip&&!value.hidden&&!value.reportValidity())return
      if(r.skip&&r.rare&&!confirm('请核对'+name+'的星级和焕彩标记。确定愿意分享这一格吗？'))return
      if(r.skip&&r.duplicate&&!confirm('这可能是重复拍到的同一格。确定要额外计入吗？'))return
-     if(r.skip&&!value.hidden){r.amount=Number(value.value);r.typed='';r.needsNumber=false;r.time=r.source+' · 手填 '+r.amount+' 只';slot.querySelector('small').textContent=r.time}
+     if(r.skip&&!value.hidden){r.amount=Number(value.value);r.typed='';r.needsNumber=false;r.time=r.source+' · 已确认 '+r.amount+' 只';slot.querySelector('small').textContent=r.time}
      value.hidden=true
      r.touched=true
      r.skip=!r.skip;slot.classList.toggle('skipped',r.skip)
-     toggle.textContent=r.skip?'恢复':'×'
-     toggle.setAttribute('aria-label',(r.skip?'恢复':'排除')+name+'这格')
+     toggle.textContent=r.skip?'加入':'×'
+     toggle.setAttribute('aria-label',(r.skip?'加入':'排除')+name+'这格')
      batch.custom.delete(name);field.refresh()
     })
-    toggle.textContent=r.skip?'恢复':'×';toggle.setAttribute('aria-label',(r.skip?'恢复':'排除')+name+'这格')
+    toggle.textContent=r.skip?'加入':'×';toggle.setAttribute('aria-label',(r.skip?'加入':'排除')+name+'这格')
     slot.append(pic,toggle,el("small",r.time||"图 "+r.id),value);(dup.includes(r)?folded:strip).append(slot)
    }
    label.append(title,input);group.append(label,stale,strip,over);if(dup.length)group.append(folded)
@@ -1333,7 +1351,7 @@ function bagVote(track){
   footer.append(button(box.dataset.fromBag?'确认数量，去制卡':'确认填入互助卡',()=>{
    if(batch.pending)return
    const unconfirmed=result.find(r=>r.skip&&r.typed)
-   if(unconfirmed){alert('已填写'+unconfirmed.name+'的数量，请点该格的「恢复」加入合计，或清空填写的数量。');return}
+   if(unconfirmed){alert('已填写'+unconfirmed.name+'的数量，请点该格的「加入」加入合计，或清空填写的数量。');return}
    for(const f of fields)if(!f.input.disabled&&(!f.input.value||!f.input.checkValidity())){
     compact.open=true;f.input.required=true;f.input.focus();f.input.reportValidity();return
    }
@@ -1347,8 +1365,23 @@ function bagVote(track){
    closeScan()
   },'primary'))
  }
- function report(){stop.hidden=!bag||!batch.pending;
-  status.textContent=(batch.pending?'识别中，剩余 '+batch.pending+' 个文件':bag?'已添加 '+batch.images.length+' 张，点图号可移除。':'')+batch.errors.join(' ')
+ function report(){
+  stop.hidden=!bag||!batch.pending
+  const counts=new Map()
+  for(const msg of batch.errors)counts.set(msg,(counts.get(msg)||0)+1)
+  const messages=[...counts].map(([msg,n])=>{
+   const many=n>1?n+' 个文件':''
+   if(msg.includes('未检测到背包格')||msg.includes('未裁切的横屏')||msg.includes('没有找到停稳')){
+    return (many?many+'都':'')+'没认出背包。\n打开背包，点右边的「生物」，等画面停稳再截全屏。顶部金币和底部排序按钮都要拍到。\n请直接选游戏原图，别裁图，也别用聊天里的缩略图。'
+   }
+   if(msg.includes('【生物】'))return many+'没认出「生物」这一页。请点背包右侧的小兔子，再截全屏。'
+   return msg+(many?'（'+n+' 个）':'')
+  })
+  status.className=bag&&!batch.pending&&messages.length?'xuncertain':''
+
+  status.textContent=batch.pending?'正在识别，还剩 '+batch.pending+' 个文件':[
+   bag&&batch.images.length?'已添加 '+batch.images.length+' 个文件，点下方 × 可移除。':'',...messages
+  ].filter(Boolean).join('\n')
   if(!bag&&!batch.pending&&!batch.errors.length&&out.children.length)status.textContent=matchMedia('(pointer:coarse), (max-width: 760px)').matches?'已识别，可重新选择另一张卡。':'已识别，继续粘贴或拖入可换一张。'
   if(bag){out.inert=!!batch.pending;for(const button of out.querySelectorAll('button.primary,details button'))button.disabled=!!batch.pending}
  }
@@ -1401,7 +1434,7 @@ function bagVote(track){
     if(!scanned)return
     const number=++state.serial
     for(const r of rows)r.id=number
-    state.images.push({id:number,video:true,file:partial?null:file,rows,frames,summary:(v.videoHeight<1080?'低清录屏，数量暂不计入，请对照原图。':'')+'录屏 '+number+(partial?'（已停止）':'')+' 识别了 '+scanned+' 个画面。快速滑过的地方可能漏格，可继续补图。'})
+    state.images.push({id:number,video:true,file:partial?null:file,rows,frames,summary:'录屏 '+number+(partial?'（已停止）':'')+' 识别了 '+scanned+' 个画面。快速滑过的地方可能漏格，可继续补图。'})
     renderBag()
    }
    if(!active())return
@@ -1430,7 +1463,7 @@ function bagVote(track){
      rows.review.push(cell)
     }
     for(const r of found){
-     r.star=stars(r.pic,r);r.low=v.videoHeight<1080
+     r.star=stars(r.pic,r);bagQuality(r,v.videoHeight)
      r.source=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
     }
     frames.push(found);rows.push(...found)
@@ -1466,9 +1499,24 @@ function bagVote(track){
      const thumb=canvas(160,160);thumb.getContext('2d').drawImage(im,0,0,160,160)
      const key=thumb.toDataURL()
      if(state.images.some(v=>v.key===key)){state.errors.push('已跳过重复截图。');return}
-     const rows=findBag(im,refs),number=++state.serial
+     let rows
+     try{rows=findBag(im,refs)}catch(err){
+      if(!err.message.includes('未检测到背包格'))throw err
+      // 截图有黑边或上下少一截时，按不同的格子大小重试。缩放后只给候选。
+      for(const scale of [1.07,.93,1.15,.85]){
+       const w=Math.round(1440*im.width/im.height*scale)
+       const retry=canvas(882,1440)
+       retry.getContext('2d').drawImage(im,882-w,720*(1-scale),w,1440*scale)
+       try{
+        const found=findBag(retry,refs,null,true)
+        if(found.length&&found.length+found.other>=3){rows=found;rows.rescaled=true;break}
+       }catch(e){if(!e.message.includes('未检测到背包格'))throw e}
+      }
+      if(!rows)throw err
+     }
+     const number=++state.serial
      for(const r of rows){
-      r.id=number;r.star=stars(r.pic,r);r.low=im.height<1080;r.source='图 '+number
+      r.id=number;r.star=stars(r.pic,r);bagQuality(r,im.height,!!rows.rescaled);r.source='图 '+number
      }
      state.images.push({id:number,rows,key});renderBag()
     }catch(e){state.errors.push(e.name==='EncodingError'?'无法解码图片，请保存为 PNG 或 JPG 后重试。':e.message)}
