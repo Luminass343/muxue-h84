@@ -946,6 +946,21 @@ function show(){if(panel.hasAttribute("open"))return;example(0);panel.querySelec
 @media(max-width:420px){#exchange .xscan{padding:6px}#exchange .xgroup{padding:6px}}
 
 #exchange .xdrop p.xuncertain{text-align:left;line-height:1.65;padding:10px 12px;font-size:15px}
+
+#exchange .xinventory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:6px}
+#exchange .xinventory .xgroup{margin:0;padding:6px 8px}
+#exchange .xinventory .needs{background:#fff4df;border-color:#edc789}
+#exchange .xinventory label{display:grid;grid-template-columns:36px 1fr 68px;gap:0 6px;align-items:center;margin:0;line-height:1.3}
+#exchange .xinventory img{width:36px;grid-row:1/3}
+#exchange .xinventory input[type=number]{grid-column:3;grid-row:1/3;width:100%;min-width:0;box-sizing:border-box;height:40px}
+#exchange .xinventory small{grid-column:2;margin:0;font-weight:400;color:#326480}
+#exchange .xinventory .needs small{color:#944018}
+
+#exchange .xcardactions{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;margin-left:auto}
+#exchange .xcardactions input{font:inherit;font-size:16px;width:180px;min-width:0;height:40px;padding:0 10px;border:1px solid #abc6da;border-radius:12px;box-sizing:border-box;background:white;color:#23465b}
+#exchange .xcardactions button{flex:none;white-space:nowrap}
+#exchange .xbar>small{flex-basis:100%;margin:0;text-align:right;color:#854516}
+@media(max-width:580px){#exchange .xcardactions{width:100%}#exchange .xcardactions input{flex:1;width:0}}
 </style><script>
 ;(()=>{
 const mode=new URLSearchParams(location.search).get('setup')
