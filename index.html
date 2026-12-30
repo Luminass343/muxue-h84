@@ -1238,10 +1238,23 @@ function phoneFrame(source,c){
    return findBag(frame,refs,null,true)
   }}
  }
+ function scanRefs(state,bag){
+  return state.refs??=templates(bag).catch(()=>{
+   state.refs=null
+   throw Error('识别图标加载失败，请检查网络后重新选择原文件，无需转格式。')
+  })
+ }
  async function templates(b){
   if(!b)await Promise.all([loadExchangeIcons(),loadExchangeIcons(true)])
   return Promise.all(Object.entries(b?bagRefs:Object.fromEntries([...rows.filter(r=>map.winter.includes(r.id)),...homeGold].map(r=>[r.name,exchangeIcons[r.id]]))).map(async ([name,src])=>{
-   const im=new Image();im.src=src;await im.decode()
+   const im=new Image()
+   im.src=src
+   try{await im.decode()}catch{
+    const retry=new URL(src,document.baseURI)
+    if(retry.protocol==='https:'||retry.protocol==='http:')retry.searchParams.set('imgRetry',Date.now())
+    im.src=retry.href
+    await im.decode()
+   }
    return [name,sample(im,im.width/2,im.height/2,Math.max(im.width,im.height))]
   }))
  }
@@ -1679,7 +1692,7 @@ function phoneFrame(source,c){
    v=await mxOpenVideo(file,v,()=>wait('loadeddata',()=>{v.src=url;v.load()}),active,status)
    if(!v.videoWidth||!v.videoHeight)throw Error('浏览器读不到这段录屏的画面。请改用游戏截图，或把录屏导出为兼容格式（H.264）再试。')
    if(!isFinite(v.duration)||v.duration<=0)throw Error('无法读取视频长度，请换一段录屏。')
-   const refs=await (state.refs??=templates(true))
+   const refs=await scanRefs(state,true)
    const h=Math.min(1440,v.videoHeight),w=Math.round(v.videoWidth*h/v.videoHeight)
    if(w/h<1.1||w/h>2.77)throw Error('请保留背包完整高度，使用原始比例的录屏。')
    reader=backgroundScan(refs)
@@ -1751,7 +1764,7 @@ function phoneFrame(source,c){
      }
      im.src=url;await im.decode()
      if(id!==run)return
-     const refs=await (state.refs??=templates(bag))
+     const refs=await scanRefs(state,bag)
      if(id!==run)return
      if(!bag){matchCard(im,refs);return}
      const thumb=canvas(160,160);thumb.getContext('2d').drawImage(im,0,0,160,160)
