@@ -773,6 +773,15 @@ dialog .mxBar button,#xpreview .mxBar button,#mxVault button,#scanner .regfoot b
 #nav button,#size5,#size7,#size9,#auto,nav button[data-vault],button[aria-controls="links"]{min-height:38px}
 #clear{min-width:36px;min-height:36px}
 }
+
+dialog .mxBar button[hidden]{display:none!important}
+dialog.mxOriginal{position:fixed;inset:0;margin:auto;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100%;padding:0;border:0;background:#081623;overflow:hidden}
+dialog.mxOriginal[open]{display:flex;flex-direction:column}
+dialog.mxOriginal section{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:auto}
+dialog.mxOriginal section img{display:block;width:100%;max-width:none;height:auto;margin:auto;-webkit-touch-callout:default;pointer-events:auto}
+dialog.mxOriginal section.full img{width:auto;min-width:150%}
+dialog.mxOriginal .mxBar{flex:none;padding-top:max(8px,env(safe-area-inset-top))!important}
+@media(max-width:520px){dialog.mxPicture .mxBar button,#exchange #xpreview .mxBar button{flex:1 0 28%}}
 </style><script>;(function(){
 window.mxToolbar=function(modal,preview,caption,finish){
  const bar=document.createElement('div')
@@ -781,19 +790,73 @@ window.mxToolbar=function(modal,preview,caption,finish){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;bar.append(b);return b
  }
  const back=button('返回修改',()=>modal.close())
- const copyImage=button('复制图片',async()=>{
-  try{
+ let source='',png,raw,cycle=0
+ function file(){
+  if(source!==preview.src||!png){
    const text=atob(preview.src.split(',')[1]),bytes=new Uint8Array(text.length)
    for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i)
-   await navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([bytes],{type:'image/png'})})])
-   copyImage.textContent='已复制 ✓';caption.textContent='图片已复制，可以粘贴到聊天框。'
-  }catch{copyImage.textContent='复制图片';caption.textContent='复制失败，请长按图片或点「保存图片」。'}
+   png=new Blob([bytes],{type:'image/png'})
+   source=preview.src
+  }
+  return png
+ }
+ const copyImage=button('复制图片',async()=>{
+  const id=cycle
+  try{
+   await navigator.clipboard.write([new ClipboardItem({'image/png':file()})])
+   if(id!==cycle)return
+   copyImage.textContent='已复制 ✓';caption.textContent='已写入剪贴板。若无法粘贴，'+alternative()
+  }catch{if(id===cycle){copyImage.textContent='复制图片';caption.textContent='复制失败，'+alternative()}}
  })
  copyImage.hidden=!navigator.clipboard?.write||!window.ClipboardItem
- const download=button('保存图片',()=>{
-  const a=document.createElement('a');a.href=preview.src;a.download=preview.alt+'.png';a.click()
-  caption.textContent='已请求下载 PNG，请在浏览器下载记录中查看。'
+ function save(original){
+  const a=document.createElement('a')
+  let url
+  try{
+   if(!original)url=URL.createObjectURL(file())
+   a.href=url||preview.src;a.download=preview.alt+'.png';a.hidden=true
+   modal.append(a);a.click()
+   caption.textContent='已请求下载，请查看下载记录。找不到图片？'+alternative()
+  }catch{
+   if(!original)return save(true)
+   caption.textContent='下载未启动，'+alternative()
+  }finally{a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ }
+ const download=button('保存图片',()=>save(false))
+ const share=button('分享图片',async()=>{
+  const id=cycle
+  try{
+   const files=[new File([file()],preview.alt+'.png',{type:'image/png'})]
+   if(!navigator.canShare({files}))throw Error()
+   await navigator.share({files})
+   if(id===cycle)caption.textContent='请在接收应用中确认图片。'
+  }catch(e){
+   if(id===cycle)caption.textContent=e.name==='AbortError'?'已取消分享。':'无法分享，请保存图片或查看原图。'
+  }
  })
+ share.hidden=true
+ try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[new File(['x'],'card.png',{type:'image/png'})]}))}catch{}
+ share.className='primary'
+ function alternative(){return share.hidden?'请点「查看原图」尝试长按或备用下载。':'请试试「分享图片」或「查看原图」。'}
+ button('查看原图',()=>{
+  const box=document.createElement('dialog'),img=new Image(),tools=document.createElement('div'),area=document.createElement('section')
+  raw=box;box.className='mxOriginal';box.setAttribute('aria-label','查看原图')
+  tools.className='mxBar';img.alt=preview.alt
+  let url
+  try{url=URL.createObjectURL(file())}catch{}
+  img.onerror=()=>{img.onerror=null;img.src=preview.src}
+  img.src=url||preview.src
+  function action(label,fn){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;tools.append(b)
+  }
+  action('返回',()=>box.close())
+  action('放大',e=>{const full=area.classList.toggle('full');e.currentTarget.textContent=full?'适合屏幕':'放大'})
+  action('备用下载',()=>{box.close();save(true)})
+  area.append(img);box.append(tools,area);document.body.append(box)
+  box.onclose=()=>{if(raw===box)raw=null;img.onerror=null;img.removeAttribute('src');box.remove();if(url)URL.revokeObjectURL(url)}
+  box.showModal()
+ })
+ modal.addEventListener('close',()=>{cycle++;raw?.close();png=null;source=''})
  button('完成退出',()=>{modal.close();finish()})
  caption.setAttribute('role','status')
  return {actions:bar,back,copyImage,download}
