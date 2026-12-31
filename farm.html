@@ -163,7 +163,7 @@ function setGarden(active){
  if(active&&!frame.hasAttribute('src')){
  frame.addEventListener('load',()=>{
  const doc=frame.contentDocument,style=doc.createElement('style')
- style.textContent='.toolrail,.head>div:first-child,#toFarm{display:none!important}body{margin-top:0!important}.head{min-height:54px!important;height:auto!important;justify-content:center}'
+ style.textContent='.toolrail,body header,#wgLaunch{display:none!important}body main{margin-top:0!important}body{margin-top:0!important}.head{min-height:54px!important;height:auto!important;justify-content:center}'
  doc.head.append(style)
  },{once:true})
  frame.src='flowers.html'
@@ -241,7 +241,24 @@ function fitStrips(items,mask){
 }
 
 const tint={红:'#f6b9ae',紫:'#ddc9f8',黄:'#fbe298',青:'#a4e4df',绿:'#b4dc91',蓝:'#afcff5'}
-const pairs=new Map()
+const pairs=new Map(),farmKey='farm-inputs-v1'
+function restoreInputs(){
+ try{
+ const saved=JSON.parse(localStorage.getItem(farmKey))
+ if(!Array.isArray(saved?.rows))return
+ if(Number.isInteger(saved.mode)&&saved.mode>=0&&saved.mode<classes.length)mode=saved.mode
+ $('mirror').checked=saved.share!==false
+ const seen=new Set()
+ for(const {a,index,count} of saved.rows){
+ if(!Object.hasOwn(data,a)||!Number.isInteger(index)||!data[a][index]||!Number.isInteger(count)||count<1||count>999||seen.has(a+index))continue
+ seen.add(a+index);pairs.set(Symbol(),{a,index,count})
+ }
+ }catch{}
+}
+function cacheInputs(){
+ try{localStorage.setItem(farmKey,JSON.stringify({rows:[...pairs.values()],mode,share:$('mirror').checked}))}
+ catch{$('cost').textContent+=' 浏览器无法缓存，关闭页面后填写内容可能丢失。'}
+}
 function recipe(a,index){
  const [k,color,n]=data[a][index]
  return {a,name:k+'果王'+a,color,n}
@@ -302,7 +319,7 @@ function render(){
  const invalid=!!$('pool').querySelector('input:invalid')
  for(const el of [$('go'),$('mirrorLabel'),document.querySelector('button[onclick="print()"]')])el.hidden=invalid
  if(invalid){$('nameplate').textContent='每组数量请填 1～999 的整数';return}
- drawWork([...pairs.values()])
+ drawWork([...pairs.values()]);cacheInputs()
 }
 
 function farmMap(batches){
@@ -555,4 +572,5 @@ async function exportBoard(title,items,w,h,cells,rot){
  label(cells.some(c=>c.ids?.length>1)?'丰硕、奇异留果不摘。共享花位按贴边推算，双计待实测。':'丰硕、奇异留果不摘。玩家摆法，效果待实测。'+(rot?'  来源 Dy 策硕所长出品':''),40,c.height-35,24)
  let link=document.createElement('a');link.href=c.toDataURL();link.download=items[0].name+'-'+title+'.png';link.click()
 }
-paintPairs()</script></html>
+restoreInputs();paintPairs()
+</script></html>
