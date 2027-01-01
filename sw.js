@@ -1,5 +1,5 @@
 // stable/build.py derives this version from the pages, worker and static files.
-const VERSION = "muxue-h84-1f785304c522cba5";
+const VERSION = "muxue-h84-b5721ce552c70fc4";
 const SHELL = [
   "index.html", "flowers.html", "cooking.html", "album.html", "gifts.html",
   "1.webp", "flower.png", "exchange.html", "exchange-sky.webp","exchange-icons-57ef6ebbde1ac980.js","exchange-icons-c6b14c788f8b3705.js"
@@ -60,6 +60,10 @@ self.addEventListener("fetch", (event) => {
   if (!isSameOriginGet(request, url)) return;
 
   // 页面导航：网络优先，失败时回退到缓存
+  if (request.mode === "navigate" && url.pathname===new URL("flowers.html",self.registration.scope).pathname){
+    event.respondWith(caches.open(VERSION).then(c=>c.match("flowers.html")).then(hit=>hit||fetch(request)))
+    return
+  }
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -67,13 +71,13 @@ self.addEventListener("fetch", (event) => {
         if (fresh && fresh.ok) {
           const cache = await caches.open(VERSION);
           const path=url.pathname.slice(new URL(self.registration.scope).pathname.length)||'index.html';
-          if(SHELL.includes(path))await cache.put(path,fresh.clone()).catch(()=>{});
+          if((SHELL.includes(path)||path==="farm.html"))await cache.put(path,fresh.clone()).catch(()=>{});
         }
         if(!fresh.ok)throw Error();return fresh;
       } catch (e) {
         const cache = await caches.open(VERSION);
         const page = url.pathname.slice(new URL(self.registration.scope).pathname.length) || "index.html";
-        if (!SHELL.includes(page) || !page.endsWith(".html")) {
+        if ((!SHELL.includes(page)&&page!=="farm.html") || !page.endsWith(".html")) {
           return new Response("Offline", {status: 404});
         }
         return (await cache.match(page)) || new Response("Offline", {status: 503});
