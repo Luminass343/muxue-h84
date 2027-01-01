@@ -728,7 +728,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   })
  movie.type='file';movie.accept='video/*';movie.hidden=stop.hidden=true
  movie.onchange=()=>{add(movie.files);movie.value=''}
- const clearBatch=button('清空本次',()=>{batch.cancel=true;show(bag)})
+ const clearBatch=button('清空本次',()=>{if((batch.images.length||batch.pending)&&!confirm('清空本次素材和未保存的填写？已保存的库存不会改变。'))return;batch.cancel=true;show(bag)})
  pick.after(videoPick,movie,stop,clearBatch)
  pane.append(back,title,zone,note,out);box.append(pane)
  let bag=false,run=0
@@ -760,7 +760,7 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
   const steps=b?[
    ['截图怎么拍','打开背包，点右边的「生物」。按稀有度排也行，不用重新排序。直接截整个游戏画面，别裁图。'],
    ['东西太多怎么办？','往下滑，停一秒再截下一张。前后重复一两行没关系，也可以直接录屏。'],
-   ['哪些会放进卡里？','只算沐雪季的紫色和白色生物。三星先不送。请拍全背包，确认后会替换上次的数量。']
+   ['哪些会放进卡里？','只算沐雪季的紫色和白色生物。三星先不送。本次可混用截图和录屏，确认后整批替换旧库存。']
   ]:[
    ['准备自己的记录','在「制作互助卡」里勾选想求助的生物，再到「我多的」填写多余数量。没填库存时，仍能看对方有哪些是你缺的。'],
    ['保存对方发来的图片','优先使用「保存图片」生成的完整原图。保留标题和底部，不要裁掉生物格。'],
@@ -768,12 +768,14 @@ function installScan({replyImage,box,maker,nav,all,qty,missing,bottom,switchTo,b
    ['核对后联系对方','对照原图确认名称和数量，点「生成回复图」，复制或保存图片后发给对方。匹配不会自动发消息、扣库存或点亮图鉴。']
   ]
   if(b){
+   videoPick.textContent='导入录屏'
    window.mxImportPanel({zone,hint,pick,video:videoPick,note,steps})
-   hint.textContent='背包 → 生物 → 直接截全屏，不用改排序'
+   if(!zone.querySelector('.mixTip'))hint.after(el('small','先传截图或录屏都可以，确认前补传会合并去重。确认后整批替换旧库存，漏拍会清除。','mixTip'))
+   hint.textContent='背包 → 生物 · 只识别沐雪季紫白生物，金色不能交换，三星不计入'
    note.append(el('small',matchMedia('(pointer:fine)').matches?'电脑上也可以按 Ctrl + V 粘贴，或把截图拖到上方。':''))
   }
   else {
-   zone.classList.remove('mxUpload');note.classList.remove('mxGuide')
+   zone.querySelector('.mixTip')?.remove();zone.classList.remove('mxUpload');note.classList.remove('mxGuide')
   steps.forEach(([h,d],i)=>note.append(el('strong',(i+1)+'  '+h),el('p',d)))
   note.append(el('small','图片仅在本机识别，不会上传。'))
   }
@@ -1372,17 +1374,18 @@ function phoneFrame(source,c){
   const result=batch.images.flatMap(item=>item.rows)
   out.replaceChildren();chips.replaceChildren()
   note.hidden=!!result.length
-  title.textContent=result.length?'背包识图 · 2 / 2  核对分享数量':'背包识图 · 1 / 2  选择截图'
+  title.textContent=result.length?'背包识图 · 2 / 2  整理数量':'背包识图 · 1 / 2  选择截图'
+  videoPick.textContent=batch.images.length?'继续添加录屏':'导入录屏'
   pick.textContent=result.length?'继续添加截图':'选择截图（可多选）'
   for(const item of batch.images)chips.append(button((item.video?'录屏 ':'图 ')+item.id+' · '+new Set(item.rows.map(r=>r.name)).size+' 种 ×',()=>{
    batch.images=batch.images.filter(v=>v!==item)
-   for(const r of item.rows)batch.custom.delete(r.name)
+   for(const r of item.rows)if(!batch.images.some(v=>v.rows.some(x=>x.name===r.name)))batch.custom.delete(r.name)
    renderBag();report()
   }))
   for(const item of batch.images)if(item.video)chips.append(el('p',item.summary))
   if(result.length)for(const item of batch.images)if(!item.rows.length)chips.append(el('p','文件 '+item.id+' 没认出能分享的生物。'))
   if(!result.length){
-   if(batch.images.length)out.append(el('p','没认出沐雪季紫色或白色生物。请补图或返回手动填写。'))
+   if(batch.images.length)out.append(el('p','没认出可交换的沐雪季紫白生物。金色不能交换，三星不计入。请补图或返回手动填写。'))
    return
   }
   const grouped=new Map()
@@ -1393,32 +1396,43 @@ function phoneFrame(source,c){
   }
   if(!grouped.size){out.append(el('p','只识别到需保护的生物，未更新背包。'));return}
   const fields=[],summary=el('strong',undefined,'xcount'),list=el('div',undefined,'xinventory')
+  const auto=el('details'),autoList=el('div',undefined,'xinventory'),caption=el('summary')
+  auto.append(caption,autoList)
+  const missingOld=all.filter(r=>!grouped.has(r.name)&&(qty[r.id]||stock.totals[r.id]))
+  const omitted=missingOld.length
+  const loss='本次未拍到 '+omitted+' 种旧记录（其中 '+missingOld.filter(r=>qty[r.id]).length+' 种可给），确认后会清除这些记录。'
+  const tip=el('p')
+  out.append(summary,tip,list,auto)
   const refresh=()=>{
    let pending=0,total=0,give=0
    for(const {input,info,row} of fields){
     const valid=input.validity.valid
     row.classList.toggle('needs',!valid)
-    if(!valid){pending++;info.textContent='请填总数';continue}
+    if(!valid){pending++;info.textContent='填 0–999 的整数';continue}
     const n=+input.value
     total+=n;give+=Math.max(0,n-batch.keep)
     info.textContent='可给 '+Math.max(0,n-batch.keep)+' 只'
    }
-   summary.textContent=pending?'请补填 '+pending+' 种的背包总数':'共 '+fields.length+' 种 · '+total+' 只 · 可给 '+give+' 只'
+   summary.textContent=pending?'只需处理 '+pending+' 种数量':'本次 '+fields.length+' 种 · '+total+' 只 · 可给 '+give+' 只'
+   tip.textContent=pending?'填写一、二星合计数量，没有就填 0。其他已填好。':'数量已填好，可直接确认。需要修改可展开。'
+   caption.textContent='已填好 '+autoList.children.length+' 种 · 展开修改'
+   auto.hidden=!autoList.children.length
   }
-  out.append(summary,el('p','每种填一、二星合计数量，三星不算。没有就填 0。'),list)
-  const pending=parts=>parts.some(r=>r.pending)
-  for(const [name,parts] of [...grouped].sort((a,b)=>Number(pending(b[1]))-Number(pending(a[1])))){
+  for(const [name,parts] of grouped){
    const row=el('div',undefined,'xgroup'),label=el('label'),input=el('input'),info=el('small')
+   const guess=parts.reduce((n,r)=>n+r.amount,0)
+   const check=parts.some(r=>r.pending)&&!batch.custom.has(name)
    input.type='number';input.min=0;input.max=999;input.required=true;input.inputMode='numeric'
    input.placeholder='总数';input.setAttribute('aria-label',name+'背包总数')
-   input.value=batch.custom.get(name)??(pending(parts)?'':parts.reduce((n,r)=>n+r.amount,0))
+   input.value=batch.custom.get(name)??(check?'':guess)
    input.oninput=()=>{batch.custom.set(name,input.value);refresh()}
    const icon=el('img');icon.src=bagRefs[name];icon.alt=''
-   label.append(icon,el('span',name),input,info);row.append(label);list.append(row)
+   label.append(icon,el('span',name),input,info);row.append(label)
+   ;(check||!input.validity.valid?list:autoList).append(row)
    fields.push({name,input,info,row})
   }
   refresh()
-  out.append(el('p','确认后用本次全部数量替换上次记录，没拍到的生物也会清除。漏拍请先补图。'))
+  out.append(el('p',omitted?loss+'漏拍请先补图或补录。':'确认后以本次为准，整批替换上次的背包记录。','bagNotice'))
   const modes=[]
   for(const [title,count] of [['每种留一只',1],['全部可给',0]]){
    const btn=button(title,()=>{
@@ -1430,7 +1444,8 @@ function phoneFrame(source,c){
   const footer=el('div',undefined,'xcommit');out.append(footer)
   footer.append(button(box.dataset.fromBag?'确认数量，去制卡':'确认填入互助卡',()=>{
    if(batch.pending)return
-   for(const {input} of fields)if(!input.validity.valid){input.focus();input.reportValidity();return}
+   for(const {input} of fields)if(!input.validity.valid){if(auto.contains(input))auto.open=true;input.focus();input.reportValidity();return}
+   if(omitted&&!confirm(loss+'取消可继续补图或补录。'))return
    if(!stock.apply(batch.keep,fields,true)){alert('未能保存，请检查浏览器空间后重试。');return}
    if(box.dataset.fromBag){box.close('stored');return}
    closeScan()
@@ -1742,7 +1757,7 @@ function exchange(direct=false){
  })
  tabs.append(ask,give,third)
  const tip=el('p'),search=el('input');search.placeholder='搜索生物名称'
- const options=el('div'),hint=el('p'),totals={},stock={keep:1,apply}
+ const options=el('div'),hint=el('p'),totals={},stock={keep:1,apply,totals}
  try{
   const savedStock=JSON.parse(localStorage.getItem(key+'.stock')||'{}')
   if(savedStock.keep===0)stock.keep=0
@@ -2547,3 +2562,56 @@ main .mxDest>a,#exchange .mxDest>a{background:linear-gradient(125deg,#155884,#17
 .mxDest span{display:block;font-size:12px;font-weight:normal;user-select:text}
 .mxDest>*:hover{filter:brightness(1.07)}
 #exchange #xpreview .mxDest button{font-size:16px!important}</style>
+<style>html:has(#mxVault[open],#atlas[open],#spot[open],#file[open]),body:has(#mxVault[open],#atlas[open],#spot[open],#file[open]){overflow:hidden!important}
+dialog[open]{overscroll-behavior:contain}
+#atlas>form,#spot>form{position:sticky!important;top:0!important;z-index:9;float:right;margin:0}
+#atlas>form button,#spot>form button{background:#244774;color:white;min-height:40px;box-shadow:0 2px 6px #1234}
+#atlas>h2,#spot>h2{padding-right:64px}
+#starPicker #starToggle{display:inline-flex;align-items:center;vertical-align:middle;gap:6px;padding:8px 14px;border-radius:24px;background:#233d6d;color:#fff9dd;border:1px solid #fff6c4;box-shadow:0 2px 0 #10234788;text-shadow:none;font-weight:700}
+#starToggle svg{color:#ffda78}
+#starPicker #starToggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#345790;outline:2px solid #ffe490}
+#starPicker #starChoices{max-width:calc(100vw - 16px);max-height:65dvh;overflow:auto}
+#grid [data-complete]{padding:10px 15px;color:white;background:#25558a;border-radius:20px}
+#exchange .xinventory .xgroup{flex-wrap:wrap}
+#exchange .xscan details{background:#edf5fb;padding:0 8px;border-radius:14px}
+#exchange .xscan label[hidden]{display:none!important}
+#entryDesk[open],#winterRead[open],#exchange[open] .xscan,#reader[open]{background-color:#f6fbff!important}
+#mxVault .mxVersion{display:block;text-align:center;font-size:12px;color:#506788;padding:8px}
+@media(min-width:961px) and (max-width:1120px){
+ html body .toolrail :is(a[href],span[aria-current]){padding-inline:8px!important;min-width:0!important;font-size:14px!important}
+ html body .toolrail{padding-right:110px!important}
+}
+@media(max-width:620px){
+ #skyTitle{font-size:0!important}
+ #starPicker{font-size:13px}
+ #starPicker #starToggle{padding:8px;gap:3px}
+ #starPicker #starChoices{left:0}
+ main>header:has(#starPicker){flex-wrap:wrap;gap:4px}
+}
+@media(max-width:420px){
+ main>header:has(#starPicker)>img{display:none}
+ #starPicker{font-size:12px}
+ #starPicker #starToggle{padding:8px 6px}
+}
+@supports(padding:env(safe-area-inset-top)){
+ body{border-inline:solid transparent;border-left-width:env(safe-area-inset-left);border-right-width:env(safe-area-inset-right)}
+ body:has(#starPicker){border-top:env(safe-area-inset-top) solid transparent;border-bottom:env(safe-area-inset-bottom) solid transparent}
+ dialog:is(#atlas,#mxVault,#spot,#exchange,#entryDesk)[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));box-sizing:border-box}
+}
+
+#exchange .xinventory input{scroll-margin-block:95px}
+#exchange .mixTip{display:block;line-height:1.55;margin:6px auto;max-width:36em}
+#exchange .bagNotice{font-size:14px;color:#794214}
+#atlas,#spot{scroll-padding-top:65px}
+#atlas>form{background:#f4faff;border-radius:16px}
+</style><script>;(()=>{
+ document.addEventListener('click',e=>{
+  const a=e.target
+  if(!a.matches?.('#atlas[open],#spot[open]'))return
+  const r=a.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)a.close()
+ },true)
+ const vault=document.querySelector('#mxVault')
+ if(vault){const v=document.createElement('small');v.className='mxVersion';v.textContent='站点版本 · 2027.01.01.2';vault.append(v)}
+})()
+</script>

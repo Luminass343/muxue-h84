@@ -31,8 +31,8 @@ window.addEventListener('error', function (event) {
      note.textContent='正在加载，请稍候…'
      document.body.appendChild(note)
    }
-   if(performance.now()>9000&&!note.firstElementChild){
-     note.textContent='加载较慢，请检查网络。'
+   if(performance.now()>15000&&!note.firstElementChild){
+     note.textContent='仍在加载，长时间无响应可重试。'
      var a=document.createElement('a');a.href=location.href;a.textContent='重新加载'
      a.onclick=function(e){e.preventDefault();location.reload()}
      note.appendChild(a)
@@ -590,7 +590,7 @@ window.addEventListener('pageshow',protect)
 function view(k,f){try{return get(k,f)}catch{return f}}const empty=()=>({slot:0,slots:Array.from({length:3},()=>({ids:[],open:false}))});const linked=()=>{const l=get(L);if(Number.isInteger(l)&&l>=0&&l<3)return l;const db=get(W,empty());return Number.isInteger(db==null?void 0:db.slot)&&db.slot>=0&&db.slot<3?db.slot:0};const ids=()=>new Set(get(A,[]));const name=id=>"item-"+id.slice(1);const dish=map.dish,dishIds=new Set(Object.values(dish));const isDish=n=>Object.prototype.hasOwnProperty.call(dish,n);const droppedRecipes=new Set(["神秘的菜","神秘的果汁","神秘的烘焙","神秘的茶"]);function withDishes(values){const hasA=A in values,hasK=K in values;if(!hasA&&!hasK)return values;const curA=(hasA?values[A]:view(A))||[];const prevK=(hasK?values[K]:view(K))||null;const lit=new Set(curA);const fromA=Object.keys(dish).filter(n=>lit.has(dish[n]));const prevLearned=Array.isArray(prevK==null?void 0:prevK.learned)?prevK.learned:[];const fromK=[...new Set(prevLearned.filter(isDish))];let learn;if(hasA&&hasK)learn=[...new Set([...fromA,...fromK])];else if(hasA)learn=fromA;else learn=fromK;const learnSet=new Set(learn);const out={...values};const newA=curA.filter(id=>!dishIds.has(id)||learnSet.has(id));for(const n of learn)if(!newA.includes(dish[n]))newA.push(dish[n]);if(hasA||JSON.stringify(newA)!==JSON.stringify(curA||[]))out[A]=newA;if(prevK!==null||learn.length){const keepOld=prevLearned.filter(n=>isDish(n)?learnSet.has(n):!droppedRecipes.has(n));const learned=[...new Set([...keepOld,...learn])];out[K]={level:0,tracking:true,...prevK||{},learned,fromAlbum:[],skipAlbum:[]}}return out}function saveKitchen(state){change({[K]:state})}function change(values){assertWritable();values=withDishes(values);const before=new Map;try{for(const[k,v]of Object.entries(values)){const old=localStorage.getItem(k),next=v==null?null:JSON.stringify(v);if(old===next)continue;if(next===null)localStorage.removeItem(k);else localStorage.setItem(k,next);before.set(k,old)}if(before.size)document.getElementById("wxWriteWarning")?.remove()}catch(e){storageWarning();for(let[k,v]of[...before].reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw e}}function snapshot(){return Object.fromEntries(keys.map(k=>[k,get(k)]))}function history(title,added){const record={title,time:Date.now(),data:snapshot(),added};return{[H]:[record,...get(H,[])].slice(0,5)}}function album(set,extras={},slot=linked()){const db=get(W,empty());if(!db.slots[slot])db.slots[slot]={ids:[],open:false};db.slots[slot].ids=map.winter.filter(id=>set.has(id)).map(name);db.artFixed=2;change({...extras,[L]:slot,[A]:[...set],[W]:db})}function merge(slot=linked(),extras={}){const s=ids(),db=get(W,empty());if(!db.slots[slot])db.slots[slot]={ids:[],open:false};for(let id of map.winter)if(db.slots[slot].ids.includes(name(id)))s.add(id);album(s,extras,slot)}function saveWinter(db,batch){const slot=linked();if(!db.slots[slot])db.slots[slot]={ids:[],open:false};db.slot=slot;db.artFixed=2;const s=ids();for(let id of map.winter)db.slots[slot].ids.includes(name(id))?s.add(id):s.delete(id);change({[A]:[...s],[L]:slot,[W]:db,...(batch?history("沐雪季整页修改前"): {})})}function legacySlots(){const db=get(W,empty()),cur=linked();return db.slots.map((s,i)=>({i,ids:s.ids||[],art:s.art||0})).filter(x=>x.i!==cur&&(x.ids.length||x.art))}function useSlot(from,extras={}){const db=get(W,empty()),cur=linked();if(from===cur||!db.slots[from]||!db.slots[cur])return false;const src=db.slots[from];db.slots[cur]={ids:[...src.ids||[]],open:!!src.open,art:src.art||0,skipped:[...src.skipped||[]]};db.slot=cur;db.artFixed=2;const s=ids();for(const id of map.winter)s.delete(id);for(const id of map.winter)if(db.slots[cur].ids.includes(name(id)))s.add(id);change({...extras,[A]:[...s],[L]:cur,[W]:db});return true}function normalizeSlot(){const slot=linked(),db=get(W);if(!(db==null?void 0:db.slots))return;let changed=false;if(db.slot!==slot){db.slot=slot;changed=true}if(get(L)!==slot)change({[L]:slot,[W]:db});else if(changed)change({[W]:db})}function resetArt(){const db=get(W);if(!(db==null?void 0:db.slots)||db.artFixed)return;if(db.slots.some(s=>s==null?void 0:s.art))db.legacyArt=db.slots.map(s=>(s==null?void 0:s.art)||0);for(const s of db.slots)if(s&&s.art)s.art=0;db.artFixed=2;change({[W]:db})}try{resetArt();if(get(L)===null&&(get(A)||get(W)))merge();const a=get(A),k=get(K),w=get(W);if(a||k||w){const v={};if(a)v[A]=a;if(k)v[K]=k;if(w)v[W]=w;change(v)}normalizeSlot()}catch{}return{assertWritable,withDishes,saveKitchen,map,A,W,K,F,L,H,keys,linked,get,view,ids,change,snapshot,history,album,merge,saveWinter,legacySlots,useSlot,empty}})();
 </script><script>(()=>{const scene=document.querySelector(".folio");const media=matchMedia("(prefers-reduced-motion: reduce)");function sync(){let pref;try{pref=localStorage.getItem("h84-motion")}catch{}const on=pref?pref==="on":!media.matches;scene.classList.toggle("stop",!on||document.hidden)}media.addEventListener?media.addEventListener("change",sync):media.addListener(sync);document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);sync()})();
 </script>
-<header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　种 植 手 记</small><h1>种植规划器</h1></div>
+<header><div class="land" id="land"></div><div class="head"><div><small>✦　星 布 谷 地　 /　种 植 手 记</small><h1>花朵果王</h1></div>
 <nav><span style="padding:6px 12px;border-radius:14px;background:#20654f;color:white;font-weight:700">花朵杂交</span><button id="toFarm" onclick="location.href='farm.html'">果王种植</button></nav></div></header>
 <main><section class="panel left">
 <div id="leftTools"><div class="tabs" id="entry"><button class="on" onclick="entry(0)">杂交规划</button><button onclick="entry(1)">我的库存</button></div>
@@ -1103,4 +1103,56 @@ if(new URLSearchParams(location.search).get('backup')==='1')openMxVault()
 #branchList .parentBloom{display:grid;justify-items:center;gap:0;line-height:1.15;font-size:11px}
 #branchList .nodeBox .parentBloom img{width:30px;height:30px;object-fit:contain;position:static;margin:0}
 #branchList .nodeBox .node small{white-space:nowrap}
-</style>
+</style><style>html:has(#mxVault[open],#atlas[open],#spot[open],#file[open]),body:has(#mxVault[open],#atlas[open],#spot[open],#file[open]){overflow:hidden!important}
+dialog[open]{overscroll-behavior:contain}
+#atlas>form,#spot>form{position:sticky!important;top:0!important;z-index:9;float:right;margin:0}
+#atlas>form button,#spot>form button{background:#244774;color:white;min-height:40px;box-shadow:0 2px 6px #1234}
+#atlas>h2,#spot>h2{padding-right:64px}
+#starPicker #starToggle{display:inline-flex;align-items:center;vertical-align:middle;gap:6px;padding:8px 14px;border-radius:24px;background:#233d6d;color:#fff9dd;border:1px solid #fff6c4;box-shadow:0 2px 0 #10234788;text-shadow:none;font-weight:700}
+#starToggle svg{color:#ffda78}
+#starPicker #starToggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#345790;outline:2px solid #ffe490}
+#starPicker #starChoices{max-width:calc(100vw - 16px);max-height:65dvh;overflow:auto}
+#grid [data-complete]{padding:10px 15px;color:white;background:#25558a;border-radius:20px}
+#exchange .xinventory .xgroup{flex-wrap:wrap}
+#exchange .xscan details{background:#edf5fb;padding:0 8px;border-radius:14px}
+#exchange .xscan label[hidden]{display:none!important}
+#entryDesk[open],#winterRead[open],#exchange[open] .xscan,#reader[open]{background-color:#f6fbff!important}
+#mxVault .mxVersion{display:block;text-align:center;font-size:12px;color:#506788;padding:8px}
+@media(min-width:961px) and (max-width:1120px){
+ html body .toolrail :is(a[href],span[aria-current]){padding-inline:8px!important;min-width:0!important;font-size:14px!important}
+ html body .toolrail{padding-right:110px!important}
+}
+@media(max-width:620px){
+ #skyTitle{font-size:0!important}
+ #starPicker{font-size:13px}
+ #starPicker #starToggle{padding:8px;gap:3px}
+ #starPicker #starChoices{left:0}
+ main>header:has(#starPicker){flex-wrap:wrap;gap:4px}
+}
+@media(max-width:420px){
+ main>header:has(#starPicker)>img{display:none}
+ #starPicker{font-size:12px}
+ #starPicker #starToggle{padding:8px 6px}
+}
+@supports(padding:env(safe-area-inset-top)){
+ body{border-inline:solid transparent;border-left-width:env(safe-area-inset-left);border-right-width:env(safe-area-inset-right)}
+ body:has(#starPicker){border-top:env(safe-area-inset-top) solid transparent;border-bottom:env(safe-area-inset-bottom) solid transparent}
+ dialog:is(#atlas,#mxVault,#spot,#exchange,#entryDesk)[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));box-sizing:border-box}
+}
+
+#exchange .xinventory input{scroll-margin-block:95px}
+#exchange .mixTip{display:block;line-height:1.55;margin:6px auto;max-width:36em}
+#exchange .bagNotice{font-size:14px;color:#794214}
+#atlas,#spot{scroll-padding-top:65px}
+#atlas>form{background:#f4faff;border-radius:16px}
+</style><script>;(()=>{
+ document.addEventListener('click',e=>{
+  const a=e.target
+  if(!a.matches?.('#atlas[open],#spot[open]'))return
+  const r=a.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)a.close()
+ },true)
+ const vault=document.querySelector('#mxVault')
+ if(vault){const v=document.createElement('small');v.className='mxVersion';v.textContent='站点版本 · 2027.01.01.2';vault.append(v)}
+})()
+</script>

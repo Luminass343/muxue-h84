@@ -822,4 +822,56 @@ if(new URLSearchParams(location.search).get('backup')==='1')openMxVault()
   body .toolrail .railItems{width:100%!important;min-width:0!important;max-width:none!important;padding:1px 4px!important;height:52px!important;border-radius:15px!important}
   body .toolrail :is(a[href],span[aria-current]),body .toolrail .railItems :is(a[href],span[aria-current]){display:flex!important;justify-content:center;align-items:center;width:100%!important;min-width:0!important;height:24px!important;min-height:0!important;font-size:clamp(11px,3.3vw,13px)!important;padding:0!important;margin:0!important;letter-spacing:0!important}
   body .toolrail a[href]::after{content:none!important}body .toolrail :is(img,svg){display:none!important}
-  }</style>
+  }</style><style>html:has(#mxVault[open],#atlas[open],#spot[open],#file[open]),body:has(#mxVault[open],#atlas[open],#spot[open],#file[open]){overflow:hidden!important}
+dialog[open]{overscroll-behavior:contain}
+#atlas>form,#spot>form{position:sticky!important;top:0!important;z-index:9;float:right;margin:0}
+#atlas>form button,#spot>form button{background:#244774;color:white;min-height:40px;box-shadow:0 2px 6px #1234}
+#atlas>h2,#spot>h2{padding-right:64px}
+#starPicker #starToggle{display:inline-flex;align-items:center;vertical-align:middle;gap:6px;padding:8px 14px;border-radius:24px;background:#233d6d;color:#fff9dd;border:1px solid #fff6c4;box-shadow:0 2px 0 #10234788;text-shadow:none;font-weight:700}
+#starToggle svg{color:#ffda78}
+#starPicker #starToggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#345790;outline:2px solid #ffe490}
+#starPicker #starChoices{max-width:calc(100vw - 16px);max-height:65dvh;overflow:auto}
+#grid [data-complete]{padding:10px 15px;color:white;background:#25558a;border-radius:20px}
+#exchange .xinventory .xgroup{flex-wrap:wrap}
+#exchange .xscan details{background:#edf5fb;padding:0 8px;border-radius:14px}
+#exchange .xscan label[hidden]{display:none!important}
+#entryDesk[open],#winterRead[open],#exchange[open] .xscan,#reader[open]{background-color:#f6fbff!important}
+#mxVault .mxVersion{display:block;text-align:center;font-size:12px;color:#506788;padding:8px}
+@media(min-width:961px) and (max-width:1120px){
+ html body .toolrail :is(a[href],span[aria-current]){padding-inline:8px!important;min-width:0!important;font-size:14px!important}
+ html body .toolrail{padding-right:110px!important}
+}
+@media(max-width:620px){
+ #skyTitle{font-size:0!important}
+ #starPicker{font-size:13px}
+ #starPicker #starToggle{padding:8px;gap:3px}
+ #starPicker #starChoices{left:0}
+ main>header:has(#starPicker){flex-wrap:wrap;gap:4px}
+}
+@media(max-width:420px){
+ main>header:has(#starPicker)>img{display:none}
+ #starPicker{font-size:12px}
+ #starPicker #starToggle{padding:8px 6px}
+}
+@supports(padding:env(safe-area-inset-top)){
+ body{border-inline:solid transparent;border-left-width:env(safe-area-inset-left);border-right-width:env(safe-area-inset-right)}
+ body:has(#starPicker){border-top:env(safe-area-inset-top) solid transparent;border-bottom:env(safe-area-inset-bottom) solid transparent}
+ dialog:is(#atlas,#mxVault,#spot,#exchange,#entryDesk)[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));box-sizing:border-box}
+}
+
+#exchange .xinventory input{scroll-margin-block:95px}
+#exchange .mixTip{display:block;line-height:1.55;margin:6px auto;max-width:36em}
+#exchange .bagNotice{font-size:14px;color:#794214}
+#atlas,#spot{scroll-padding-top:65px}
+#atlas>form{background:#f4faff;border-radius:16px}
+</style><script>;(()=>{
+ document.addEventListener('click',e=>{
+  const a=e.target
+  if(!a.matches?.('#atlas[open],#spot[open]'))return
+  const r=a.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)a.close()
+ },true)
+ const vault=document.querySelector('#mxVault')
+ if(vault){const v=document.createElement('small');v.className='mxVersion';v.textContent='站点版本 · 2027.01.01.2';vault.append(v)}
+})()
+</script>
